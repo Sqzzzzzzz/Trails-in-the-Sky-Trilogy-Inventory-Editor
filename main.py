@@ -8,9 +8,11 @@ import sys
 import tempfile
 from pathlib import Path
 
+from PySide6.QtGui import QImageReader
 from PySide6.QtWidgets import QApplication, QMessageBox
 
 from sky_editor import GAMES, TITLE, VERSION
+from sky_editor.banner import skyline
 from sky_editor.catalog import load_catalog
 from sky_editor.descriptions import description
 from sky_editor.documents import validate_documents
@@ -18,12 +20,20 @@ from sky_editor.game_icons import GameIcons
 from sky_editor.hud import concept
 from sky_editor.installations import installation_folders
 from sky_editor.names import item_name
+from sky_editor.steam_art import load_artwork
 from sky_editor.storage import Preferences
 from sky_editor.window import MainWindow
 
 
 def self_test(app: QApplication):
     """Check resources, Qt, all three codecs and file transactions in isolation."""
+    # A missing chapter image must fail the unattended check before the GUI
+    # can open its interactive error dialog when switching games.
+    try:
+        for game in GAMES:
+            load_artwork(game)
+    except ValueError:
+        return 1
     with tempfile.TemporaryDirectory(prefix="sky-check-") as directory:
         root = Path(directory)
         prefs = Preferences(root)
@@ -33,8 +43,18 @@ def self_test(app: QApplication):
         app.processEvents()
         if concept().isNull() or window.windowIcon().isNull() or not validate_documents():
             return 1
+        if not skyline().isValid() or b"jpeg" not in QImageReader.supportedImageFormats():
+            return 1
         for game in GAMES:
             window.switch_game(game)
+            banner = window.banner
+            if (
+                banner.game != game
+                or banner.hero.isNull()
+                or banner.logo.isNull()
+                or banner.grab().isNull()
+            ):
+                return 1
             core = window.core
             adapter = core.adapter
             images = window.game_icons

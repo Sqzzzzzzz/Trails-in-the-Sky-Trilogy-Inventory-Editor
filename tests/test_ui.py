@@ -2,9 +2,11 @@
 
 import sys
 from collections import deque
+from itertools import pairwise
 
 import pytest
 from PySide6.QtCore import QCoreApplication, QEvent, Qt, QTimer
+from PySide6.QtGui import QColor, QImage
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QCheckBox, QFileDialog, QPushButton, QTableWidget
 
@@ -100,6 +102,95 @@ def click_row(table, row, modifier=Qt.KeyboardModifier.NoModifier):
     point = table.visualRect(index).center()
     assert table.viewport().rect().contains(point)
     QTest.mouseClick(table.viewport(), Qt.MouseButton.LeftButton, modifier, point)
+
+
+def test_banner_tracks_chapter_and_language_without_reloading_on_paint(window, monkeypatch):
+    from sky_editor import hud
+
+    calls = []
+    colors = {"fc": "#0084ad", "sc": "#efab52", "3rd": "#af4f39"}
+
+    def artwork(game):
+        calls.append(game)
+        hero = QImage(960, 310, QImage.Format.Format_RGB32)
+        hero.fill(QColor(colors[game]))
+        return hero, hero
+
+    monkeypatch.setattr(hud, "load_artwork", artwork)
+    banner = window.banner
+    for game in ("sc", "3rd", "fc"):
+        window.games[game].click()
+        assert banner.game == window.core.game == game
+        for language, title in (("en", "Inventory Editor"), ("ru", "Редактор инвентаря")):
+            banner.buttons[language].click()
+            pixmap = banner.grab()
+            assert title in banner.accessibleName()
+            assert pixmap.toImage().pixelColor(pixmap.rect().center()) == QColor(colors[game])
+            key = banner.background.cacheKey()
+            banner.grab()
+            assert banner.background.cacheKey() == key
+    assert calls == ["sc", "3rd", "fc"]
+
+
+def test_missing_bundled_artwork_preserves_the_open_slot(loaded, monkeypatch, answer):
+    def broken(game):
+        raise ValueError("Invalid bundled image")
+
+    monkeypatch.setattr("sky_editor.hud.load_artwork", broken)
+    original = loaded.core
+    before = loaded.banner.grab().toImage()
+    answer("close")
+    loaded.games["sc"].click()
+    assert loaded.core is original and loaded.core.source
+    assert loaded.prefs.game == loaded.banner.game == "fc"
+    assert loaded.games["fc"].isChecked() and not loaded.games["sc"].isChecked()
+    assert before == loaded.banner.grab().toImage()
+
+
+@pytest.mark.parametrize("filename", ["fc.jpg", "sc-logo.png", "3rd.jpg"])
+def test_missing_banner_fails_unattended_self_test_without_dialog(app, monkeypatch, filename):
+    from main import self_test
+    from sky_editor import steam_art
+
+    read = steam_art.read_limited
+
+    def missing(path, size):
+        if path.name == filename:
+            raise FileNotFoundError(filename)
+        return read(path, size)
+
+    monkeypatch.setattr(steam_art, "read_limited", missing)
+    monkeypatch.setattr(Dialog, "exec", lambda *_: pytest.fail("Interactive self-test error"))
+    assert self_test(app) == 1
+
+
+@pytest.mark.parametrize("size", [(900, 464), (1500, 856), (1920, 1080), (2560, 600)])
+def test_embedded_banner_and_controls_without_steam_at_window_limits(window, size):
+    from sky_editor.banner import skyline
+
+    window.resize(*size)
+    banner = window.banner
+    assert skyline().isValid()
+    artwork = []
+    for game in ("fc", "sc", "3rd"):
+        window.games[game].click()
+        QApplication.processEvents()
+        assert banner.game == game
+        assert not banner.hero.isNull() and not banner.logo.isNull()
+        frame = banner.grab().toImage()
+        assert not frame.isNull()
+        panorama = frame.copy(frame.width() * 2 // 5, 0, frame.width() // 5, frame.height())
+        assert all(panorama != previous for previous in artwork)
+        artwork.append(panorama)
+    assert banner.background.size() == banner.size() * banner.devicePixelRatioF()
+    assert banner.background.devicePixelRatio() == banner.devicePixelRatioF()
+    controls = (banner.languages, banner.settings, banner.about)
+    assert all(banner.rect().contains(widget.geometry()) for widget in controls)
+    assert all(a.geometry().right() < b.x() for a, b in pairwise(controls))
+    for code, widget in banner.buttons.items():
+        assert banner.languages.rect().contains(widget.geometry())
+        QTest.mouseClick(widget, Qt.MouseButton.LeftButton)
+        assert window.t.language == code and widget.isChecked()
 
 
 @pytest.mark.parametrize("game", ["fc", "sc", "3rd"])
@@ -241,6 +332,7 @@ def test_switch_game_or_close_requires_discard(loaded, answer):
     answer("cancel")
     w.games["sc"].click()
     assert w.core.game == "fc" and w.games["fc"].isChecked() and not w.games["sc"].isChecked()
+    assert w.banner.game == "fc"
     assert w.quantity.value() == 6 and w.pending
     w.apply_btn.click()
     answer("cancel")
@@ -249,6 +341,7 @@ def test_switch_game_or_close_requires_discard(loaded, answer):
     answer("discard")
     w.games["sc"].click()
     assert w.core.game == "sc" and w.core.source is None and not w.stars
+    assert w.banner.game == "sc"
     assert Preferences(w.prefs.root).game == "sc"
     w.games["fc"].click()
     assert w.stars == {501} and original.read_bytes() == sample(w.core.adapter)

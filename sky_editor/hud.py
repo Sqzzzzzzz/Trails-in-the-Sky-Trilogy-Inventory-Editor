@@ -22,7 +22,9 @@ from PySide6.QtSvg import QSvgRenderer
 from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QPushButton, QSizePolicy, QVBoxLayout, QWidget
 
 from . import GAMES
+from .banner import render_banner
 from .catalog import ASSETS
+from .steam_art import load_artwork
 
 GOLD = "#ffcf70"
 WHITE = "#daebff"
@@ -207,11 +209,14 @@ class Panel(QFrame):
 
 
 class Banner(QWidget):
-    """Use only the supplied banner artwork. Locale and actions are native controls."""
+    """Keep the chapter art independent of the interactive controls."""
 
     def __init__(self):
         super().__init__()
         self.setObjectName("banner")
+        self.game = None
+        self.caption = ""
+        self.background = QPixmap()
         self.languages = QFrame(self)
         self.languages.setObjectName("languageBox")
         lang = box(self.languages, margins=4)
@@ -228,31 +233,38 @@ class Banner(QWidget):
         for w in (self.settings, self.about):
             w.setParent(self)
 
+    def set_title(self, game, caption):
+        if (game, caption) == (self.game, self.caption):
+            return
+        if game != self.game:
+            self.hero, self.logo = load_artwork(game)
+        self.game, self.caption = game, caption
+        self.background = QPixmap()
+        self.setAccessibleName(f"Trails in the Sky {GAMES[game]} · {caption}")
+        self.update()
+
     def resizeEvent(self, event):
         width, height = self.width(), self.height()
-        s = width / 1672
-        y = int(height * 0.114)
-        size = max(34, int(height * 0.278))
-        margin = max(7, round(16 * s))
+        size = max(34, min(48, round(height * 0.28)))
+        y = (height - size) // 2
+        margin = max(16, min(80, round(width * 0.036)))
         self.about.setGeometry(width - margin - size, y, size, size)
-        self.settings.setGeometry(width - margin - size * 2 - 7, y, size, size)
-        self.languages.setGeometry(
-            min(int(width * 0.836), self.settings.x() - 124),
-            y,
-            self.settings.x() - min(int(width * 0.836), self.settings.x() - 124) - 16,
-            size,
-        )
+        self.settings.setGeometry(width - margin - size * 2 - 9, y, size, size)
+        language_width = round(size * 3.1)
+        self.languages.setGeometry(self.settings.x() - language_width - 14, y, language_width, size)
         for w in (self.settings, self.about):
             w.setIconSize(QSize(int(size * 0.58), int(size * 0.58)))
 
     def paintEvent(self, event):
+        if self.game is None:
+            return
+        dpr = self.devicePixelRatioF()
+        if self.background.size() != self.size() * dpr or self.background.devicePixelRatio() != dpr:
+            self.background = render_banner(
+                self.size(), dpr, self.game, self.hero, self.logo, self.caption
+            )
         with QPainter(self) as p:
-            p.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
-            p.setRenderHint(QPainter.RenderHint.Antialiasing)
-            p.drawPixmap(QRectF(self.rect()), concept(), QRectF(0, 32, 1672, 164))
-            # Cover the original mock controls with a unified interactive dock.
-            r = self.languages.geometry().united(self.about.geometry()).adjusted(-6, -5, 6, 5)
-            rounded(p, QRectF(r), 14, QColor("#142841"), "#8eaac2")
+            p.drawPixmap(0, 0, self.background)
 
 
 class GameButton(QPushButton):

@@ -38,6 +38,10 @@ def test_standalone_release_and_separate_developer_artifacts(release_tree):
         ".work/format/FC/SVDAT001.SAV",
         "config/settings.json",
         "assets/draft.png",
+        "assets/library_hero.jpg",
+        "assets/logo.png",
+        "assets/banners/other.jpg",
+        "assets/banners/temp.png",
         "assets/catalog/fc.png",
         "assets/catalog/sc.png",
         "assets/catalog/3rd.png",
@@ -77,11 +81,19 @@ def test_standalone_release_and_separate_developer_artifacts(release_tree):
         assert set(z.namelist()) == docs | set(build.SOURCE_FILES)
         assert {name for name in z.namelist() if name.endswith(".png")} == {
             "assets/concept.png",
+            "assets/banners/fc-logo.png",
+            "assets/banners/sc-logo.png",
+            "assets/banners/3rd-logo.png",
             "docs/screenshots/fc-en.png",
             "docs/screenshots/sc-ru.png",
             "docs/screenshots/3rd-en.png",
             "docs/screenshots/3rd-ru.png",
             "docs/screenshots/orbment.png",
+        }
+        assert {name for name in z.namelist() if name.endswith(".jpg")} == {
+            "assets/banners/fc.jpg",
+            "assets/banners/sc.jpg",
+            "assets/banners/3rd.jpg",
         }
         for name in (
             "README.md",
@@ -90,6 +102,8 @@ def test_standalone_release_and_separate_developer_artifacts(release_tree):
             "sky_editor/game_archives.py",
             "sky_editor/game_icons.py",
             "sky_editor/game_text.py",
+            "sky_editor/banner.py",
+            "sky_editor/steam_art.py",
             "sky_editor/resources.py",
             "sky_editor/installations.py",
             "sky_editor/documents.py",
@@ -98,12 +112,14 @@ def test_standalone_release_and_separate_developer_artifacts(release_tree):
             "tests/test_game_text.py",
             "tests/test_resources.py",
             "tests/test_installations.py",
+            "tests/test_steam_art.py",
             "tests/test_documents.py",
             "scripts/build.py",
             "scripts/catalog_fallback.py",
             "scripts/catalog_import.py",
             "assets/app.svg",
             "assets/app-small.svg",
+            "assets/skyline.svg",
             "assets/names_ru.json",
             "docs/VALIDATION.md",
             "docs/OVERVIEW.md",
@@ -139,6 +155,13 @@ def test_exact_embedded_documents_and_catalog_data(release_tree):
         "licenses/sources.json",
         *(name for name in build.documents() if name.startswith("licenses/")),
         "assets/app.ico",
+        "assets/skyline.svg",
+        "assets/banners/fc.jpg",
+        "assets/banners/fc-logo.png",
+        "assets/banners/sc.jpg",
+        "assets/banners/sc-logo.png",
+        "assets/banners/3rd.jpg",
+        "assets/banners/3rd-logo.png",
         "assets/concept.png",
         "assets/descriptions_ru.json",
         "assets/names_ru.json",
@@ -159,6 +182,8 @@ def test_exact_embedded_documents_and_catalog_data(release_tree):
         "docs/RELEASE_GITHUB.md",
         "docs/screenshots/3rd-ru.png",
         "assets/catalog/fc.png",
+        "assets/library_hero.jpg",
+        "assets/logo.png",
         "copy/3rd.PNG",
         "game/ED6_DT22.dat",
         "ED6_DT00.dir",
@@ -226,7 +251,14 @@ def test_installed_self_test_rejects_an_empty_library(tmp_path):
 
 
 @pytest.mark.parametrize(
-    "missing", ["assets/names_ru.json", "docs/screenshots/fc-en.png", "docs/OVERVIEW.md"]
+    "missing",
+    [
+        "assets/names_ru.json",
+        "assets/banners/fc.jpg",
+        "assets/banners/sc-logo.png",
+        "docs/screenshots/fc-en.png",
+        "docs/OVERVIEW.md",
+    ],
 )
 def test_missing_source_stops_packaging(release_tree, missing):
     (build.ROOT / missing).unlink()

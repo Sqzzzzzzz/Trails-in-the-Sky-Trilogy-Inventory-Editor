@@ -4,10 +4,12 @@
 
 ## Start here
 
-1. Download the Windows x64 `.exe` under **Assets** in [Releases](https://github.com/Sqzzzzzzz/Trails-in-the-Sky-Trilogy-Inventory-Editor/releases/tag/v1.0.0). Run the file directly. Python and Qt are included. No account is needed to use the editor. Press **F1 → Help and licenses** for the embedded manuals and notices.
+1. Download the Windows x64 `.exe` under **Assets** in [Releases](https://github.com/Sqzzzzzzz/Trails-in-the-Sky-Trilogy-Inventory-Editor/releases/tag/v1.0.1). Run the file directly. Python and Qt are included. No account is needed to use the editor. Press **F1 → Help and licenses** for the embedded manuals and notices.
 2. Select **FC**, **SC** or **the 3rd**. The most recent compatible file is opened in memory. Confirm its name, date and play time in the top panel. Hover over the panel to see the full path. A clock replaces a blank saved screenshot.
 3. For a different slot, click **Find saves** or **Open save**. You can also drop one `.SAV` or `.bak` file onto the window. Select the corresponding game first. Use the gear to turn off automatic opening on startup and game switch.
 4. Before writing, close the game and let Steam finish syncing. For your first try, press **Ctrl+Shift+S** and use a new numbered slot.
+
+The EXE includes the original illustration and logo for each game. Switching between FC, SC and the 3rd changes the banner immediately, even without Steam, a game installation or an internet connection.
 
 ## Original item names, descriptions and icons
 

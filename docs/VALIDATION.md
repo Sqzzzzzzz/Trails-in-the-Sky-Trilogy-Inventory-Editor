@@ -1,6 +1,18 @@
 # Validation / Проверка редактора
 
-**GitHub v1.0.0 · 13 December 2026 · Windows 11 x64 · Python 3.12.10 · PySide6 6.12.1**
+**Windows 11 x64 · Python 3.12.10 · PySide6 6.12.1**
+
+## 1.0.1 · 13 December 2026
+
+All **277 automated tests** passed. File diagnostics passed on the same 300 save copies with 44,063 inventory entries. The save adapters are unchanged. The in-game New Game+ results below are from 1.0.0.
+
+The six bundled images passed SHA-256 and dimension checks. We compared the banner in the Windows UI with the games available and with game discovery disabled. All 54 pairs matched pixel for pixel across FC, SC and the 3rd, English and Russian, three window sizes (900×464, 1500×856, 2560×600) and three display scales (100%, 150%, 200%). The language, settings and help buttons remained accessible.
+
+Пройдены все **277 автоматических тестов**. Диагностика прошла на тех же 300 копиях сохранений с 44 063 записями инвентаря. Адаптеры сохранений не изменились. Приведённые ниже результаты проверки «Новой игры+» в самих играх получены на версии 1.0.0.
+
+Проверены размеры и SHA-256 шести встроенных изображений. В интерфейсе Windows сравнили баннеры с доступом к играм и с отключённым поиском установок. Все 54 пары совпали пиксель в пиксель. Проверили FC, SC и the 3rd, оба языка, три размера окна (900×464, 1500×856, 2560×600) и три масштаба (100%, 150%, 200%). Кнопки выбора языка, настроек и справки остались доступны.
+
+## 1.0.0 · 13 December 2026
 
 ## New Game+
 

@@ -1,5 +1,19 @@
 # Trails in the Sky Trilogy Inventory Editor
 
+## [1.0.1](https://github.com/Sqzzzzzzz/Trails-in-the-Sky-Trilogy-Inventory-Editor/releases/tag/v1.0.1) · 2026-12-13
+
+### English
+
+- Each game now has its own banner. All three illustrations and logos are built into the Windows EXE and work offline without Steam.
+- The banner adapts to the window and display scale. Its caption switches between English and Russian. The README shows all three games with the new design.
+- The build verifies the six images and checks that every game can display its banner. Save formats, inventory editing and profile locations are unchanged.
+
+### Русский
+
+- У каждой игры появился свой баннер. Все три иллюстрации и логотипы встроены в EXE и отображаются без Steam и интернета.
+- Баннер подстраивается под размер окна и масштаб экрана. Подпись переключается между русским и английским. В README обновлены скриншоты всех трёх игр.
+- При сборке проверяются все шесть изображений и показ баннера в каждой игре. Форматы сохранений, редактирование инвентаря и расположение профиля остались прежними.
+
 ## [1.0.0](https://github.com/Sqzzzzzzz/Trails-in-the-Sky-Trilogy-Inventory-Editor/releases/tag/v1.0.0) · 2026-12-13
 
 ### English

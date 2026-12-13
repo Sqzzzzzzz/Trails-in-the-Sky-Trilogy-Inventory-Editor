@@ -19,6 +19,9 @@ from sky_editor import GAMES, TITLE, VERSION
 
 ASSETS = (
     "app.ico",
+    "skyline.svg",
+    *(f"banners/{game}.jpg" for game in GAMES),
+    *(f"banners/{game}-logo.png" for game in GAMES),
     "concept.png",
     "descriptions_ru.json",
     "names_ru.json",
@@ -38,6 +41,7 @@ SOURCE_FILES = (
     "sky_editor/__init__.py",
     "sky_editor/adapters.py",
     "sky_editor/backend.py",
+    "sky_editor/banner.py",
     "sky_editor/catalog.py",
     "sky_editor/descriptions.py",
     "sky_editor/dialogs.py",
@@ -52,6 +56,7 @@ SOURCE_FILES = (
     "sky_editor/layout.py",
     "sky_editor/names.py",
     "sky_editor/resources.py",
+    "sky_editor/steam_art.py",
     "sky_editor/storage.py",
     "sky_editor/tables.py",
     "sky_editor/theme.py",
@@ -73,6 +78,7 @@ SOURCE_FILES = (
     "tests/test_installations.py",
     "tests/test_names.py",
     "tests/test_resources.py",
+    "tests/test_steam_art.py",
     "tests/test_ui.py",
     "requirements.txt",
     "requirements-dev.txt",

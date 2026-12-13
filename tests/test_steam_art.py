@@ -1,0 +1,58 @@
+"""The game's banner is part of the editor, independent of any Steam installation."""
+
+import pytest
+from PySide6.QtGui import QImage
+
+from sky_editor import installations, steam_art
+from sky_editor.catalog import ASSETS
+from sky_editor.steam_art import load_artwork
+
+
+@pytest.mark.parametrize("game,logo_size", [("fc", (626, 360)), ("sc", (552, 298)), ("3rd", (562, 360))])
+def test_load_packaged_artwork_without_steam(monkeypatch, tmp_path, game, logo_size):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.delenv("SKY_STEAM_COMMON", raising=False)
+    monkeypatch.setattr(installations, "_steam_roots", lambda: pytest.fail("unexpected Steam lookup"))
+    hero, logo = load_artwork(game)
+    assert hero.size().toTuple() == (1920, 620)
+    assert logo.size().toTuple() == logo_size and logo.hasAlphaChannel()
+    assert hero == QImage(str(ASSETS / "banners" / f"{game}.jpg"))
+    assert logo == QImage(str(ASSETS / "banners" / f"{game}-logo.png"))
+    assert not list(tmp_path.iterdir())
+
+
+def test_cache_cannot_override_embedded_images(tmp_path, monkeypatch):
+    monkeypatch.setenv("SKY_STEAM_COMMON", str(tmp_path / "steamapps" / "common"))
+    cache = tmp_path / "appcache" / "librarycache" / "251150"
+    cache.mkdir(parents=True)
+    for source, target in (("sc.jpg", "library_hero.jpg"), ("sc-logo.png", "logo.png")):
+        (cache / target).write_bytes((ASSETS / "banners" / source).read_bytes())
+    hero, logo = load_artwork("fc")
+    assert hero == QImage(str(ASSETS / "banners" / "fc.jpg"))
+    assert logo == QImage(str(ASSETS / "banners" / "fc-logo.png"))
+
+
+@pytest.mark.parametrize("game", ["", "FC", "../fc", "tc"])
+def test_invalid_chapter(game):
+    with pytest.raises(ValueError):
+        load_artwork(game)
+
+
+@pytest.mark.parametrize("name", ["fc.jpg", "fc-logo.png"])
+@pytest.mark.parametrize("fault", ["absent", "truncated", "wrong_game"])
+def test_bad_packaged_resource(tmp_path, monkeypatch, name, fault):
+    monkeypatch.setattr(steam_art, "ASSETS", tmp_path)
+    folder = tmp_path / "banners"
+    folder.mkdir()
+    for filename in ("fc.jpg", "fc-logo.png"):
+        data = (ASSETS / "banners" / filename).read_bytes()
+        if filename == name:
+            if fault == "absent":
+                continue
+            if fault == "truncated":
+                data = data[: len(data) // 2]
+            else:
+                data = (ASSETS / "banners" / name.replace("fc", "sc")).read_bytes()
+        (folder / filename).write_bytes(data)
+    with pytest.raises(ValueError, match=name):
+        load_artwork("fc")

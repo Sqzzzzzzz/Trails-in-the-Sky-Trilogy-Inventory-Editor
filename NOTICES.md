@@ -2,13 +2,17 @@
 
 ## Происхождение компонентов
 
+В папке `assets/banners` и в EXE находятся три иллюстрации и три логотипа из библиотеки Steam для FC (251150), SC (251290) и the 3rd (436670). Права на эти изображения остаются у их правообладателей. Лицензия MIT редактора на них не распространяется. Векторная панорама на фоне создана для редактора.
+
 Код редактора распространяется на условиях [MIT](LICENSE). Основа архитектуры, некоторые элементы интерфейса и процедура сборки заимствованы из [Cold Steel IV Inventory Editor](https://github.com/Sqzzzzzzz/Cold-Steel-IV-Save-Editor/tree/224d381a1bd8dd055ef4ada0b37fb2451a56d0db). Информация о полях сверена с [модулями Stormwave/SaveEditor](https://github.com/Stormwave/SaveEditor/tree/68ec0b794d3a4e304f55a72b33537fa6f5fbbda2/public/modules) и с образцами сохранений. JavaScript, таблицы и атласы из этого GPL-3.0-проекта в сборку не входят.
 
-Редактор читает оригинальные описания и иконки из локальных ПК-версий Nihon Falcom и XSEED. Архивов игр, полных исходных таблиц описаний, атласов и кэша в пакете нет. Встроенный каталог содержит названия предметов, характеристики, краткие сводки и русские переводы. Оформление основано на концепте, предоставленном автором проекта. Права на сторонние названия, изображения и тексты сохраняются за их владельцами. Неофициальный проект. Лицензия на код не предоставляет прав на сторонние материалы.
+Редактор читает оригинальные описания и иконки из локальных ПК-версий Nihon Falcom и XSEED. Архивов игр, полных исходных таблиц описаний, атласов и кэша игровых иконок в пакете нет. Встроенный каталог содержит названия предметов, характеристики, краткие сводки и русские переводы. Оформление основано на концепте, предоставленном автором проекта. Права на сторонние названия, изображения и тексты сохраняются за их владельцами. Неофициальный проект. Лицензия на код не предоставляет прав на сторонние материалы.
 
 Тексты лицензий библиотек доступны в EXE через **F1 → Помощь и лицензии** и в папке `licenses` исходного проекта. Приложение использует динамические библиотеки Qt, PySide6 и Shiboken. В комплекте исходников редактора доступны инструкции для повторной сборки с изменёнными библиотеками. Пользователь вправе отлаживать свои изменения в этих библиотеках.
 
 ## Sources and licenses
+
+The EXE and `assets/banners` include three illustrations and three logos from the Steam library artwork for FC (251150), SC (251290) and the 3rd (436670). The artwork belongs to its respective owners and is excluded from the editor’s MIT license. The vector landscape was drawn for the editor.
 
 The [MIT license](LICENSE) covers the editor code. The architecture, some interface assets and the build procedure draw on [Cold Steel IV Inventory Editor](https://github.com/Sqzzzzzzz/Cold-Steel-IV-Save-Editor/tree/224d381a1bd8dd055ef4ada0b37fb2451a56d0db). The Python adapters were written separately, using file layout information checked against [Stormwave/SaveEditor](https://github.com/Stormwave/SaveEditor/tree/68ec0b794d3a4e304f55a72b33537fa6f5fbbda2/public/modules) and sample saves. This package contains no source, tables or artwork from that GPL-3.0 project.
 

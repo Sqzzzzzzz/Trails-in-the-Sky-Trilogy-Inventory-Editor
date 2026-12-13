@@ -12,6 +12,7 @@ TEXT = {
         "Select an item in the catalog and enter the quantity on the right. Press Enter to apply.",
     ),
     "inventory": ("Инвентарь", "Inventory"),
+    "inventory_editor": ("Редактор инвентаря", "Inventory Editor"),
     "open": ("Открыть сохранение", "Open save"),
     "open_short": ("Открыть файл", "Open save"),
     "find_short": ("Автопоиск", "Find saves"),

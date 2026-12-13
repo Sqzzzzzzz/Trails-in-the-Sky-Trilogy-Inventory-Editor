@@ -160,6 +160,7 @@ class MainWindow(QMainWindow, MainLayout):
 
     def retranslate(self):
         t = self.t
+        self.banner.set_title(self.core.game, t("inventory_editor"))
         for key, w in self.navigation.items():
             short = self.narrow_nav and key in ("open", "find")
             w.setText("" if self.compact else "  " + t(key + "_short" if short else key))
@@ -264,6 +265,8 @@ class MainWindow(QMainWindow, MainLayout):
             return
         try:
             core = EditorCore(game, self.prefs.root)
+            # Keep the current slot open if a required resource is missing in a source checkout.
+            self.banner.set_title(game, self.t("inventory_editor"))
         except (OSError, ValueError) as exc:
             self.retranslate()
             self.show_error(exc)
