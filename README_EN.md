@@ -62,7 +62,17 @@ The supported layouts belong to the three original PC games. Remakes, console ed
 
 The editor reserves one terminator in a verified range of 1,024 entries. The actual engine capacity is unconfirmed. Stack limits come from game tables. Existing over-limit amounts are preserved when other stacks change. Unknown IDs and 34 reserved or uncertain entries in the 3rd are read-only.
 
-Tested on Windows 11 x64 with the three original English Steam games. During development, edited copies made with the same save adapters were loaded and the Tear Balm quantities were checked in game. Clear Data was tested at file level. There was no separate test of confirmed NG+ saves, GOG builds, Windows 10 or cross-device Steam synchronization.
+Tested on Windows 11 x64 with the three original English Steam games (DX9). GOG builds, Windows 10 and Steam Cloud transfers between computers remain untested.
+
+### New Game+ (NG+)
+
+**FC, SC and the 3rd support inventory editing in New Game+.** Start NG+ in the game using its own Clear Data, then save to a regular slot. Open that slot in the editor. Use **Ctrl+Shift+S** to try your changes in a separate copy and keep the original.
+
+Each game loaded the edited copy, wrote a new save and loaded it again after a restart. All 354 inventory entries matched the expected item IDs and quantities.
+
+- **FC** — All 148 entries matched. We also checked the changes in the inventory menu.
+- **SC** — All four entries matched, including three items added before the scripted handover. We did not test what happens to those items at the later handover.
+- **The 3rd** — The game locks the Items tab early on the Lusitania. We verified all 202 entries in the save written by the game.
 
 ## Shortcuts
 

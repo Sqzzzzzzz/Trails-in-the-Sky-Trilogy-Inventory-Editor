@@ -9,7 +9,7 @@
 A bilingual inventory editor for the original PC trilogy.  
 Двуязычный редактор инвентаря для оригинальной трилогии на ПК.
 
-<kbd>Windows x64</kbd>　<kbd>v1.0.0</kbd>　<kbd>EN / RU</kbd>　<kbd>Offline</kbd>
+<kbd>Windows x64</kbd>　<kbd>v1.0.0</kbd>　<kbd>EN / RU</kbd>　<kbd>New Game+</kbd>　<kbd>Offline</kbd>
 
 ### [Download EXE · Скачать EXE](https://github.com/Sqzzzzzzz/Trails-in-the-Sky-Trilogy-Inventory-Editor/releases/download/v1.0.0/Trails-in-the-Sky-Trilogy-Inventory-Editor-v1.0.0-x64.exe)
 
@@ -22,6 +22,8 @@ A bilingual inventory editor for the original PC trilogy.
 ## English
 
 Find an item, check what it does in the selected game, and set the quantity you want. The same item can work differently across the trilogy. For example, **Tear Balm** restores 200 HP in FC, 800 HP in SC and 2,000 HP in the 3rd.
+
+**New Game+ (NG+) saves are supported in FC, SC and the 3rd.** Open a save from your NG+ playthrough and edit it like any other slot. All three Steam games loaded the edited saves, saved them to new slots and loaded those slots again after a restart. In SC, the test covered the opening sequence before the scripted item handover. [See the results for each game](docs/VALIDATION.md#new-game).
 
 ### First edit
 
@@ -44,6 +46,8 @@ Only inventory records are edited. Character data, equipped gear, levels, story 
 ## Русский
 
 Найдите предмет, проверьте его действие в выбранной игре и укажите нужное количество. Один и тот же предмет может работать по-разному. Например, **бальзам «Тиар»** восстанавливает 200 HP в FC, 800 HP в SC и 2 000 HP в the 3rd.
+
+**Сохранения «Новой игры+» (NG+) поддерживаются в FC, SC и the 3rd.** Откройте сохранение из повторного прохождения и редактируйте его как обычный слот. Все три Steam-версии загрузили изменённые сохранения, записали их в новые слоты и снова загрузили после перезапуска. В SC проверили начало игры до сюжетной выдачи перенесённых предметов. [Результаты по каждой игре](docs/VALIDATION.md#new-game).
 
 [![Trails in the Sky SC — русские названия, фильтр кварцев и избранное](docs/screenshots/sc-ru.png)](docs/screenshots/sc-ru.png)
 

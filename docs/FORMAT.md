@@ -47,7 +47,7 @@ All offsets are absolute byte offsets. End offsets are exclusive.
   Признаки SC и TC в последнем столбце эмпирические, их смысл не установлен.
   При несовпадении редактор отклоняет файл. Иные издания могут отличаться.
 
-## Выборка / Sample coverage
+## Исходная выборка / Initial sample
 
 | Game | Local Steam copies | Public copies | Distinct item IDs observed | Stacks per save | Largest observed quantity |
 |---|---:|---:|---:|---:|---:|
@@ -92,10 +92,11 @@ CRC-32 или Adler-32 ни в одном порядке байтов. Перв�
 файлов также не совпали с такими суммами оставшейся части. В коде сохранения
 Stormwave для этих игр пересчёта нет. Другие схемы этим не исключены.
 Редактор не пересчитывает контрольные суммы и не меняет байты вне списка.
-Точный номер сборки, создавшей каждый файл, неизвестен. Образцы NG+ с явной
-маркировкой для оригинальной трилогии не подтверждены. Проверка структуры
-файлов не устанавливает, как игра обработает любой набор предметов или
-недоступные на данном этапе сюжетные предметы.
+Для исходной выборки из 290 файлов точные версии игр и режим прохождения
+неизвестны. Отдельно в каждой из трёх игр начали «Новую игру+» из Clear Data
+и проверили загрузку и повторную запись изменённых сохранений.
+[Результаты проверки NG+](VALIDATION.md#new-game) относятся к указанным этапам
+игры. Выдача недоступных по сюжету предметов может повлиять на прохождение.
 
 ## English notes
 
@@ -126,5 +127,8 @@ were rejected.
 No separate CRC-32 or Adler-32 of the live list or the full window was found
 in either byte order. Neither end of the files held either checksum of the
 remaining bytes. This does not rule out other schemes. No checksum is rewritten.
-The original save-producing builds and NG+ status were not independently
-identified. These file-level checks do not confirm in-game behavior.
+The exact builds and playthrough modes of the initial 290 files are unknown.
+In a separate [New Game+ test](VALIDATION.md#new-game), we started each game
+from its own Clear Data, loaded an edited save and saved again in game.
+These results cover the stages listed. Adding quest items out of sequence
+can affect progression.
