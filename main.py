@@ -27,12 +27,12 @@ from sky_editor.window import MainWindow
 
 def self_test(app: QApplication):
     """Check resources, Qt, all three codecs and file transactions in isolation."""
-    # A missing chapter image must fail the unattended check before the GUI
-    # can open its interactive error dialog when switching games.
+    # Check every chapter before the GUI can open an interactive error dialog.
     try:
         for game in GAMES:
+            load_catalog(game)
             load_artwork(game)
-    except ValueError:
+    except (OSError, ValueError):
         return 1
     with tempfile.TemporaryDirectory(prefix="sky-check-") as directory:
         root = Path(directory)

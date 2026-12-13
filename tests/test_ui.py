@@ -164,6 +164,33 @@ def test_missing_banner_fails_unattended_self_test_without_dialog(app, monkeypat
     assert self_test(app) == 1
 
 
+@pytest.mark.parametrize("game", ["fc", "sc", "3rd"])
+@pytest.mark.parametrize("missing", [False, True])
+def test_unusable_catalog_fails_self_test_without_opening_a_dialog(
+    app, tmp_path, monkeypatch, game, missing
+):
+    from pathlib import Path
+
+    from main import self_test
+    from sky_editor.catalog import ASSETS, load_catalog
+
+    source = ASSETS / "catalog" / f"{game}.json"
+    bad = tmp_path / source.name
+    if not missing:
+        bad.write_bytes(b"[{}]")
+    read = Path.read_text
+    monkeypatch.setenv("SKY_STEAM_COMMON", "")
+    monkeypatch.setattr(
+        Path, "read_text", lambda path, *a, **kw: read(bad if path == source else path, *a, **kw)
+    )
+    monkeypatch.setattr(Dialog, "exec", lambda *_: pytest.fail("Interactive self-test error"))
+    load_catalog.cache_clear()
+    try:
+        assert self_test(app) == 1
+    finally:
+        load_catalog.cache_clear()
+
+
 @pytest.mark.parametrize("size", [(900, 464), (1500, 856), (1920, 1080), (2560, 600)])
 def test_embedded_banner_and_controls_without_steam_at_window_limits(window, size):
     from sky_editor.banner import skyline
@@ -548,6 +575,179 @@ def test_keyboard_undo_right_after_apply(loaded, app):
     assert app.focusWidget() is w.active
     QTest.keyClick(app.focusWidget(), Qt.Key.Key_Z, CTRL)
     assert w.core.items[501] == 3
+
+
+@pytest.mark.parametrize("text", ["", "0", "100", "1234", "-5"])
+def test_invalid_batch_input_is_never_applied_or_truncated(loaded, text):
+    w = loaded
+    w.categories["consumable"].click()
+    click_row(w.catalog, 0)
+    click_row(w.catalog, 2, SHIFT)
+    w.focus_quantity()
+    if text:
+        QTest.keyClicks(w.quantity, text)
+    else:
+        QTest.keyClick(w.quantity, Qt.Key.Key_Backspace)
+    QTest.keyClick(w.quantity, Qt.Key.Key_Return)
+    assert w.core.items == {501: 3, 502: 2} and not w.core.undo_stack
+    assert w.pending and not w.quantity.hasAcceptableInput()
+    assert w.quantity.text() == text and not w.apply_btn.isEnabled()
+    w.search.setFocus()
+    assert w.quantity.text() == text
+    w.apply_btn.click()
+    assert not w.confirm_quantity()
+    assert not w.core.dirty and w.core.payload() == w.core.source.read_bytes()
+    w.focus_quantity()
+    QTest.keyClicks(w.quantity, "40")
+    QTest.keyClick(w.quantity, Qt.Key.Key_Enter)
+    assert w.core.items == {501: 40, 502: 40, 503: 40}
+    assert not w.pending and len(w.core.undo_stack) == 1
+
+
+def test_invalid_quantity_on_focus_loss_does_not_add_or_redirect(loaded, answer, app):
+    w = loaded
+    w.search.setText("0503")
+    w.focus_quantity()
+    QTest.keyClicks(w.quantity, "0")
+    QTest.mouseClick(w.apply_btn, Qt.MouseButton.LeftButton)
+    assert 503 not in w.core.items and w.pending
+    w.banner.buttons["en"].click()
+    w.resize(980, 570)
+    app.processEvents()
+    assert w.quantity.text() == "0" and not w.save.isEnabled()
+    answer("cancel", assert_no_apply)
+    w.search.setText("0501")
+    assert w.card_ids == {503} and w.quantity.text() == "0"
+    answer("discard")
+    w.search.setText("0502")
+    assert w.card_ids == {502} and w.quantity.value() == 2
+    assert not w.pending and not w.core.dirty
+
+
+def assert_no_apply(dialog):
+    assert dialog.findChild(QPushButton, "apply") is None
+
+
+@pytest.mark.parametrize("batch", [False, True])
+def test_explicit_one_is_a_real_change_when_saving_a_copy(loaded, batch, tmp_path, answer, monkeypatch):
+    w = loaded
+    expected = {501: 3, 502: 2, 503: 1}
+    if batch:
+        w.categories["consumable"].click()
+        click_row(w.catalog, 0)
+        click_row(w.catalog, 2, SHIFT)
+        expected.update({501: 1, 502: 1})
+    else:
+        w.search.setText("0503")
+    assert w.quantity.value() == 1 and not w.pending
+    w.focus_quantity()
+    QTest.keyClicks(w.quantity, "1")
+    assert w.pending and w.save.isEnabled()
+    destination = tmp_path / "SVDAT006.SAV"
+    monkeypatch.setattr(QFileDialog, "getSaveFileName", lambda *a, **kw: (str(destination), ""))
+    answer("apply")
+    QTest.keyClick(w.quantity, Qt.Key.Key_S, CTRL | SHIFT)
+    assert w.core.adapter.read(destination.read_bytes()) == expected
+    assert w.core.items == expected and not w.pending
+    assert w.core.source.read_bytes() == sample(w.core.adapter)
+
+
+def test_quantity_arrows_use_visible_typed_value(loaded):
+    w = loaded
+    w.search.setText("0503")
+    w.focus_quantity()
+    QTest.keyClicks(w.quantity, "15")
+    QTest.keyClick(w.quantity, Qt.Key.Key_Down)
+    assert w.quantity.value() == 14
+    assert w.pending and not w.core.dirty
+
+
+@pytest.mark.parametrize("event", ["minimize", "locale"])
+@pytest.mark.parametrize("draft", ["100", "17"])
+def test_window_events_do_not_substitute_the_default_batch_value(loaded, app, event, draft):
+    from PySide6.QtCore import QLocale
+
+    w = loaded
+    w.categories["consumable"].click()
+    click_row(w.catalog, 0)
+    click_row(w.catalog, 2, SHIFT)
+    w.focus_quantity()
+    QTest.keyClicks(w.quantity, draft)
+    if event == "minimize":
+        w.showMinimized()
+        app.processEvents()
+        w.showNormal()
+    else:
+        w.quantity.setLocale(
+            QLocale("de_DE") if w.quantity.locale().name() != "de_DE" else QLocale("en_US")
+        )
+    app.processEvents()
+    w.set_language("en")
+    w.resize(900, 600)
+    app.processEvents()
+    assert w.quantity.text() == draft and w.pending
+    QTest.keyClick(w.quantity, Qt.Key.Key_Return)
+    if draft == "100":
+        assert not w.apply_btn.isEnabled() and not w.core.dirty
+    else:
+        assert w.core.items == {501: 17, 502: 17, 503: 17}
+
+
+def test_old_sc_stack_steps_to_limit_and_rejects_intermediate_values(window, tmp_path):
+    w = window
+    w.switch_game("sc")
+    path = tmp_path / "Auto0.sav"
+    path.write_bytes(sample(w.core.adapter, {982: 999}))
+    assert w.open_path(path)
+    w.quantity.stepDown()
+    assert w.quantity.value() == 99 and w.quantity.hasAcceptableInput()
+    w.quantity.stepUp()
+    assert w.quantity.value() == 99
+    w.focus_quantity()
+    QTest.keyClicks(w.quantity, "998")
+    assert not w.quantity.hasAcceptableInput() and not w.apply_btn.isEnabled()
+    QTest.keyClick(w.quantity, Qt.Key.Key_Return)
+    assert w.core.items == {982: 999} and not w.core.dirty
+    w.undo.click()
+    assert w.quantity.value() == 999 and not w.pending and w.quantity.hasAcceptableInput()
+
+
+@pytest.mark.parametrize("ext", [".SAV", ".bak"])
+def test_dragged_file_never_requests_a_move(window, tmp_path, ext):
+    from PySide6.QtCore import QMimeData, QPointF, QUrl
+    from PySide6.QtGui import QDragEnterEvent, QDragMoveEvent, QDropEvent
+
+    w = window
+    slot = tmp_path / ("slot" + ext)
+    slot.write_bytes(sample(w.core.adapter))
+    mime = QMimeData()
+    mime.setUrls([QUrl.fromLocalFile(str(slot))])
+    actions = Qt.DropAction.CopyAction | Qt.DropAction.MoveAction
+    for event_type, handler in (
+        (QDragEnterEvent, w.dragEnterEvent),
+        (QDragMoveEvent, w.dragMoveEvent),
+        (QDropEvent, w.dropEvent),
+    ):
+        event = event_type(QPointF(1, 1), actions, mime, Qt.MouseButton.LeftButton, SHIFT)
+        assert event.proposedAction() == Qt.DropAction.MoveAction
+        handler(event)
+        assert event.isAccepted() and event.dropAction() == Qt.DropAction.CopyAction
+    assert w.core.source == slot and w.core.original == slot.read_bytes()
+
+
+@pytest.mark.parametrize("name, action", [("slot.sav", "MoveAction"), ("slot.txt", "CopyAction")])
+def test_unacceptable_drop_cannot_change_active_file(loaded, tmp_path, name, action):
+    from PySide6.QtCore import QMimeData, QPointF, QUrl
+    from PySide6.QtGui import QDropEvent
+
+    original = loaded.core.source
+    slot = tmp_path / name
+    slot.write_bytes(sample(loaded.core.adapter))
+    mime = QMimeData()
+    mime.setUrls([QUrl.fromLocalFile(str(slot))])
+    event = QDropEvent(QPointF(1, 1), Qt.DropAction[action], mime, Qt.MouseButton.LeftButton, SHIFT)
+    loaded.dropEvent(event)
+    assert not event.isAccepted() and loaded.core.source == original
 
 
 def test_pending_on_filter_change(loaded, answer):

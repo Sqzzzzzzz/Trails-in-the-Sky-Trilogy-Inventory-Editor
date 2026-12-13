@@ -4,7 +4,7 @@
 
 ## Start here
 
-1. Download the Windows x64 `.exe` under **Assets** in [Releases](https://github.com/Sqzzzzzzz/Trails-in-the-Sky-Trilogy-Inventory-Editor/releases/tag/v1.0.1). Run the file directly. Python and Qt are included. No account is needed to use the editor. Press **F1 → Help and licenses** for the embedded manuals and notices.
+1. Download the Windows x64 `.exe` under **Assets** in [Releases](https://github.com/Sqzzzzzzz/Trails-in-the-Sky-Trilogy-Inventory-Editor/releases/tag/v1.0.2). Run the file directly. Python and Qt are included. No account is needed to use the editor. Press **F1 → Help and licenses** for the embedded manuals and notices.
 2. Select **FC**, **SC** or **the 3rd**. The most recent compatible file is opened in memory. Confirm its name, date and play time in the top panel. Hover over the panel to see the full path. A clock replaces a blank saved screenshot.
 3. For a different slot, click **Find saves** or **Open save**. You can also drop one `.SAV` or `.bak` file onto the window. Select the corresponding game first. Use the gear to turn off automatic opening on startup and game switch.
 4. Before writing, close the game and let Steam finish syncing. For your first try, press **Ctrl+Shift+S** and use a new numbered slot.
@@ -26,6 +26,8 @@ The EXE unpacks its libraries into a temporary directory on launch. Preferences,
 
 The left table shows the opened inventory. The central table contains the game catalog. The right card shows the description, ID, stack limit, owned quantity and input field. Values are **absolute**. Entering 10 when you have 3 sets the stack to 10.
 
+Enter a whole number from 1 to the limit shown on the card. If the field is empty or outside that range, the editor keeps your input visible and asks you to correct it. To remove an item, use **Delete**. When you select several items, typing **1** explicitly sets each editable stack to one.
+
 - **Add** an absent item by selecting it in the catalog, entering the quantity and clicking **Add to inventory** or pressing Enter.
 - **Edit** a row in either table. Double-click to focus the quantity. Click **Set quantity** or press Enter.
 - **Remove** inventory rows by selecting them and pressing Delete. The lower card button removes selected items you already have.
@@ -46,7 +48,7 @@ Existing inventory entries stay visible. The editor will not add or remove prote
 
 **Save a copy** suggests an unused local `SVDATnnn.SAV` number and refuses to replace an existing file. Your open source file and the staged changes stay in place. Open the copy to continue editing it. After successfully writing a copy, you can discard the staged changes to the original when closing.
 
-**Save** opens a review with the path and the item changes. Replacement verifies the original, writes a checked backup, checks the source bytes again and atomically replaces the file. Other instances of this editor cannot overwrite that slot concurrently. If the game or Steam changes the file, reopen the new version or write your changes to a separate copy. The editor lock does not control external programs.
+**Save** opens a review with the path and the item changes. You can copy the full path, even when it is shortened on screen. The editor checks the original file, writes and verifies a backup, then rechecks the file identity and contents before replacing it atomically. If the slot was changed, replaced or deleted, use **Ctrl+Shift+S** to keep your edits in a separate copy. The editor locks the slot against simultaneous writes from other editor windows. The game and Steam can still write to it.
 
 A manual backup contains the original bytes as opened. Backups are in `%LOCALAPPDATA%\Trails in the Sky Trilogy Inventory Editor\Backups\<game>`. To restore one, select the game, open the `.bak` file and press Ctrl+Shift+S. Try the restored copy in a new slot. Archives cannot be overwritten in place.
 

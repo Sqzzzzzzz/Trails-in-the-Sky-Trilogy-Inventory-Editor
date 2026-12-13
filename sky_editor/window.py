@@ -42,6 +42,9 @@ class MainWindow(QMainWindow, MainLayout):
         self.frame_image = None
         self._building = True
         self.make_ui()
+        # A dropped slot belongs to the window even over an editable text field.
+        for field in (self.search, self.inv_search, self.description, self.description.viewport()):
+            field.setAcceptDrops(False)
         self.active = self.catalog
         self.shortcuts = []
         for shortcut, callback in (
@@ -134,7 +137,9 @@ class MainWindow(QMainWindow, MainLayout):
         self.status_icon.setPixmap(icon("ok" if color == GREEN else "about", color).pixmap(21, 21))
 
     def status_default(self):
-        if self.pending:
+        if self._invalid_quantity():
+            self.status_message(self.t("quantity_range", limit=self.quantity.limit), GOLD)
+        elif self.pending:
             self.status_message(self.t("pending"), GOLD)
         elif self.core.dirty:
             self.status_message(self.t("edited"), GOLD)
@@ -459,6 +464,13 @@ class MainWindow(QMainWindow, MainLayout):
     def _resolve_selection(self):
         # A draft always belongs to the exact original selection, even if a filter
         # or a click has already moved the current index before this signal.
+        if self._invalid_quantity():
+            choice = ask(self, self.t("qty"), self.t("discard_invalid"), "cancel", "discard")
+            if choice == "discard":
+                self.pending = False
+            else:
+                self._restore_selection()
+            return
         self.quantity.interpretText()
         if not self.pending:
             return
@@ -482,6 +494,9 @@ class MainWindow(QMainWindow, MainLayout):
         if choice == "discard":
             self.pending = False
             return
+        self._restore_selection()
+
+    def _restore_selection(self):
         self.active = self.card_table
         if not self.card_ids.issubset(self.active.rows.ids):
             if self.active is self.catalog:
@@ -521,7 +536,9 @@ class MainWindow(QMainWindow, MainLayout):
         self.redo.setEnabled(bool(core.redo_stack) and not self.pending)
         self.reset.setEnabled(dirty or self.pending)
         self.backup.setEnabled(loaded)
-        self.save.setEnabled(loaded and (dirty or self.pending))
+        invalid = self._invalid_quantity()
+        self.save.setEnabled(loaded and (dirty or self.pending) and not invalid)
+        self.apply_btn.setEnabled(self.quantity.isEnabled() and not invalid)
         self.add.setEnabled(loaded)
         selected = any(core.limits.get(i) for i in self.inventory.selected_ids())
         self.edit.setEnabled(selected)
@@ -603,16 +620,22 @@ class MainWindow(QMainWindow, MainLayout):
         self.fields["limit"][1].setText(str(limit) if limit else "—")
         self.fields["inbag"][1].setText(have)
         self.apply_btn.setIcon(icon("edit" if in_bag else "add"))
-        self.apply_btn.setEnabled(bool(limit and core.source))
         self.delete_btn.setEnabled(bool(in_bag))
-        self.quantity.setEnabled(self.apply_btn.isEnabled())
+        self.quantity.setEnabled(bool(limit and core.source))
         if not preserve or not self.pending:
+            # The displayed default of 1 is not the previous count for a new
+            # item or a mixed batch. Explicitly typing 1 is an edit in both.
+            counts = {core.items.get(i, 0) for i in editable}
+            self.initial_quantity = counts.pop() if len(counts) == 1 else None
+            if many and self.initial_quantity and self.initial_quantity <= limit:
+                value = self.initial_quantity
             with QSignalBlocker(self.quantity):
-                self.quantity.setRange(1, max(value, limit, 1))
-                self.quantity.setValue(value)
+                self.quantity.configure(value, limit)
             self.pending = False
-            self.initial_quantity = value
         self.refresh_actions()
+
+    def _invalid_quantity(self):
+        return self.quantity.isEnabled() and not self.quantity.hasAcceptableInput()
 
     def quantity_changed(self, value):
         self.pending = value != getattr(self, "initial_quantity", value)
@@ -620,7 +643,9 @@ class MainWindow(QMainWindow, MainLayout):
         self.status_default()
 
     def quantity_typed(self, text):
-        self.pending = text.strip() != str(self.initial_quantity)
+        self.pending = (
+            self._invalid_quantity() or self.quantity.valueFromText(text) != self.initial_quantity
+        )
         self.refresh_actions()
         self.status_default()
 
@@ -671,7 +696,7 @@ class MainWindow(QMainWindow, MainLayout):
         return True
 
     def apply_selection(self):
-        if not self.apply_btn.isEnabled():
+        if not self.apply_btn.isEnabled() or self._invalid_quantity():
             return False
         if self.card_ids != set(self.active.selected_ids()):
             return False
@@ -728,6 +753,10 @@ class MainWindow(QMainWindow, MainLayout):
         return True
 
     def confirm_quantity(self):
+        if self._invalid_quantity():
+            self.status_default()
+            self.focus_quantity()
+            return False
         if self.pending:
             response = ask(self, self.t("qty"), self.t("pending"), "cancel", "apply")
             if response != "apply" or not self.apply_selection():
@@ -1026,19 +1055,30 @@ class MainWindow(QMainWindow, MainLayout):
         if ask(self, TITLE + "   ·   " + VERSION, self.t("about_body"), "close", "help") == "help":
             show_documents(self)
 
-    def dragEnterEvent(self, event):
+    def _accept_slot_drop(self, event, *, opening=False):
+        # A MoveAction tells a drag source it can remove the original file.
+        # This editor only opens the file in place, even when Shift is held.
+        event.ignore()
+        if not event.possibleActions() & Qt.DropAction.CopyAction:
+            return
         urls = event.mimeData().urls()
-        if (
-            len(urls) == 1
-            and urls[0].isLocalFile()
-            and Path(urls[0].toLocalFile()).suffix.lower() in (".sav", ".bak")
-        ):
-            event.acceptProposedAction()
+        if len(urls) != 1 or not urls[0].isLocalFile():
+            return
+        path = Path(urls[0].toLocalFile())
+        if path.suffix.lower() not in (".sav", ".bak"):
+            return
+        if not opening or self.open_path(path):
+            event.setDropAction(Qt.DropAction.CopyAction)
+            event.accept()
+
+    def dragEnterEvent(self, event):
+        self._accept_slot_drop(event)
+
+    def dragMoveEvent(self, event):
+        self._accept_slot_drop(event)
 
     def dropEvent(self, event):
-        urls = event.mimeData().urls()
-        if len(urls) == 1 and urls[0].isLocalFile() and self.open_path(Path(urls[0].toLocalFile())):
-            event.acceptProposedAction()
+        self._accept_slot_drop(event, opening=True)
 
     def closeEvent(self, event):
         if self.confirm_discard():

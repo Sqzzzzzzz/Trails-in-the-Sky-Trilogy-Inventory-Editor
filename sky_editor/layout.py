@@ -8,7 +8,6 @@ from PySide6.QtWidgets import (
     QFrame,
     QLineEdit,
     QPlainTextEdit,
-    QSpinBox,
     QWidget,
 )
 
@@ -31,6 +30,7 @@ from .hud import (
     icon,
     label,
 )
+from .quantity import QuantityInput
 from .tables import ItemTable
 from .theme import stylesheet
 
@@ -255,7 +255,7 @@ class MainLayout:
             field = label(key, shrink=True)
             row.addWidget(field, 1)
             if key == "qty":
-                self.quantity = QSpinBox()
+                self.quantity = QuantityInput()
                 self.quantity.setRange(1, 99)
                 self.quantity.setObjectName("quantity")
                 self.quantity.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -307,10 +307,19 @@ class MainLayout:
         small = h < 750
         self.setStyleSheet(stylesheet(scale))
         self.top.setFixedHeight(68 if tiny else 81 if small else round(117 * scale))
-        self.top_row.setContentsMargins(15 if small else 24, 5 if small else 8, 14, 6 if small else 14)
+        if tiny:
+            self.top_row.setContentsMargins(15, 3, 14, 3)
+        else:
+            self.top_row.setContentsMargins(
+                15 if small else 24, 5 if small else 8, 14, 6 if small else 14
+            )
         self.top_row.setSpacing(10 if compact else 16)
-        self.slot_row.setStretch(1, 59 if scale == 1 else 50)
-        self.slot_row.setStretch(2, 41 if scale == 1 else 50)
+        self.slot_row.setContentsMargins(9, 2 if small else 4, 12, 2 if small else 4)
+        self.slot_row.setSpacing(6 if self.slim else 12)
+        # Reserve enough room for both "the 3rd" and a three-digit autosave number.
+        info_share = 61 if scale == 1 else 57 if compact else 50
+        self.slot_row.setStretch(1, info_share)
+        self.slot_row.setStretch(2, 100 - info_share)
         self.bottom.setFixedHeight(45 if tiny else 53 if small else round(72 * scale))
         self.bottom_row.setSpacing(6 if small or compact else 12)
         self.status.setFixedHeight(25 if tiny else 30 if small else round(42 * scale))

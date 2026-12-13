@@ -6,7 +6,16 @@ from datetime import datetime
 
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QPixmap
-from PySide6.QtWidgets import QAbstractItemView, QDialog, QHeaderView, QTableWidget, QTableWidgetItem
+from PySide6.QtWidgets import (
+    QAbstractItemView,
+    QDialog,
+    QHeaderView,
+    QLineEdit,
+    QPlainTextEdit,
+    QTableWidget,
+    QTableWidgetItem,
+    QWidget,
+)
 
 from . import GAMES
 from .discovery import playtime, preview
@@ -80,11 +89,32 @@ class Dialog(QDialog):
 
 def ask(owner, title, text, *keys):
     dialog = Dialog(owner, title)
-    dialog.message(text)
+    dialog.ensurePolished()
+    metrics = dialog.fontMetrics()
+    # QLabel wraps at spaces, so even one long directory can push the close
+    # button off the screen. Keep the complete error selectable and scrollable.
+    if any(metrics.horizontalAdvance(word) > dialog.minimumWidth() - 40 for word in text.split()):
+        details = dialog.append(QPlainTextEdit())
+        details.setReadOnly(True)
+        details.setTabChangesFocus(True)
+        details.setPlainText(text)
+        details.setFixedHeight(metrics.lineSpacing() * 5 + 20)
+    else:
+        dialog.message(text)
     for k in keys:
         dialog.action(k, "normal" if k in ("close", "cancel", "discard") else "primary")
     dialog.exec()
     return dialog.choice
+
+
+def _slot_path(dialog):
+    """Keep long filenames visible at the end and the full path available for copying."""
+    field = QLineEdit()
+    field.setObjectName("slotPath")
+    field.setAccessibleName(dialog.t("file"))
+    field.setReadOnly(True)
+    field.textChanged.connect(field.setToolTip)
+    return field
 
 
 def slot_picker(owner, candidates):
@@ -114,16 +144,17 @@ def slot_picker(owner, candidates):
             cell = QTableWidgetItem(value)
             cell.setToolTip(str(match.path))
             table.setItem(n, col, cell)
-    from PySide6.QtWidgets import QWidget
-
     summary = dlg.append(QWidget())
     row = box(summary, spacing=16)
     thumb = label("", "preview", CENTER)
     thumb.setFixedSize(116, 87)
     row.addWidget(thumb)
+    info = box(vertical=True, spacing=4)
+    row.addLayout(info, 1)
     text = label("", shrink=True)
-    text.setWordWrap(True)
-    row.addWidget(text, 1)
+    info.addWidget(text)
+    path_field = _slot_path(dlg)
+    info.addWidget(path_field)
     dlg.action("cancel")
     choose = dlg.action("choose", "primary", "open")
     choose.setDefault(True)
@@ -131,9 +162,13 @@ def slot_picker(owner, candidates):
     def update_preview():
         index = table.currentRow()
         if index < 0:
+            path_field.clear()
+            thumb.clear()
+            text.clear()
             choose.setEnabled(False)
             return
         path = candidates[index].path
+        path_field.setText(str(path))
         thumb.clear()
         try:
             data = read_limited(path, owner.core.adapter.size)
@@ -150,7 +185,7 @@ def slot_picker(owner, candidates):
             else:
                 thumb.setText(GAMES[game])
             text.setText(
-                f"{t('time')}   {playtime(game, data)}      ·      {t('inventory')}   {len(items)}\n{path}"
+                f"{t('time')}   {playtime(game, data)}      ·      {t('inventory')}   {len(items)}"
             )
             choose.setEnabled(True)
         except (OSError, ValueError):
@@ -173,7 +208,8 @@ def review(owner, changes, *, compare_to=None, save=False):
     dlg = Dialog(owner, f"{title}   ·   {GAMES[core.game]}   ·   {len(changes)}", width=700)
     dlg.setObjectName("review")
     dlg.resize(740, min(owner.height() - 40, 560))
-    dlg.message(str(compare_to or core.source), "muted")
+    path_field = dlg.append(_slot_path(dlg))
+    path_field.setText(str(compare_to or core.source))
     headers = [
         "ID",
         t("name"),

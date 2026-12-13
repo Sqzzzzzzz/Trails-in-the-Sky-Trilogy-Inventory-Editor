@@ -2,12 +2,13 @@
 
 import csv
 import hashlib
+import json
 import os
 from pathlib import Path
 
 import pytest
 
-from sky_editor import GAMES
+from sky_editor import GAMES, catalog
 from sky_editor.backend import EditorCore
 from sky_editor.catalog import load_catalog
 from sky_editor.descriptions import description
@@ -17,6 +18,47 @@ from sky_editor.names import item_name, name_tip, searchable_names
 from sky_editor.resources import GameResources, load_resources
 from tests.test_adapters import sample
 from tests.test_game_text import _tables, _write
+
+
+@pytest.mark.parametrize(
+    "fault",
+    [
+        "wrong-game",
+        "missing-row",
+        "bad-limit",
+        "non-object",
+        "missing-key",
+        "name",
+        "description",
+        "root",
+    ],
+)
+def test_damaged_bundled_catalog_never_supplies_editing_rules(tmp_path, monkeypatch, fault):
+    source = "fc" if fault == "wrong-game" else "sc"
+    rows = json.loads((catalog.ASSETS / "catalog" / f"{source}.json").read_text(encoding="utf-8"))
+    if fault == "missing-row":
+        rows.pop()
+    elif fault == "bad-limit":
+        next(row for row in rows if row["id"] == 337)["limit"] = 99
+    elif fault == "non-object":
+        rows[0] = None
+    elif fault == "missing-key":
+        del rows[0]["id"]
+    elif fault in ("name", "description"):
+        rows[0][fault] = None
+    elif fault == "root":
+        rows = None
+    path = tmp_path / "catalog" / "sc.json"
+    path.parent.mkdir()
+    path.write_text(json.dumps(rows), encoding="utf-8")
+    monkeypatch.setattr(catalog, "ASSETS", tmp_path)
+    load_catalog.cache_clear()
+    try:
+        # Both the startup and game-switch UI have a ValueError recovery path.
+        with pytest.raises(ValueError):
+            EditorCore("sc", tmp_path)
+    finally:
+        load_catalog.cache_clear()
 
 
 @pytest.mark.parametrize("game", GAMES)

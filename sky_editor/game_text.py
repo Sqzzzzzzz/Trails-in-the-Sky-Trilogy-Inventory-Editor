@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import re
 import struct
 import unicodedata
@@ -99,6 +100,7 @@ def _pair(game: str, ids, records: bytes, strings: bytes, result: dict[int, tupl
     order = sorted(pointers)
     ends = dict(zip(order, [*order[1:], len(strings)], strict=True))
     catalog = load_catalog(game)
+    stock = {(row.name, row.source_hash) for row in catalog.values()}
     for item, offset, start in zip(ids, offsets, pointers, strict=True):
         stored, flags, kind, limit = _RECORD.unpack_from(records, offset)
         if stored != item or kind > 31 or limit > 99:
@@ -133,6 +135,11 @@ def _pair(game: str, ids, records: bytes, strings: bytes, result: dict[int, tupl
             raise ValueError("Incompatible item metadata")
         label = _decode(title)
         description = _description(_decode(body))
+        # Repacked text can be in any physical order. Reject a displaced
+        # stock card even when its pointers and numeric record ID look valid.
+        signature = label, hashlib.sha256(description.encode()).hexdigest()[:16]
+        if signature != (row.name, row.source_hash) and signature in stock:
+            raise ValueError("Mismatched ED6 text ID")
         # The same names can appear in both Qt tooltips and exported CSV.
         if (
             not label

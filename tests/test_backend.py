@@ -4,6 +4,7 @@ import csv
 import json
 import os
 from dataclasses import replace
+from pathlib import Path
 
 import pytest
 
@@ -316,3 +317,212 @@ def test_parallel_editors_must_not_lose_an_update(editor, tmp_path, monkeypatch)
     assert not list(first.source.parent.glob(".sky-*.lock"))
     with pytest.raises(StorageError, match="changed_file"):
         second.overwrite_with_backup()
+
+
+def _replace_with_matching_copy(slot):
+    """Model a restored slot or a swapped profile with matching contents and time."""
+    initial = slot.stat()
+    replacement = slot.with_suffix(".new")
+    replacement.write_bytes(slot.read_bytes())
+    os.utime(replacement, ns=(initial.st_atime_ns, initial.st_mtime_ns))
+    replacement.replace(slot)
+    if os.path.samestat(initial, slot.stat()):
+        pytest.skip("This filesystem cannot distinguish the two files")
+
+
+def test_replacement_during_open_with_matching_timestamp_keeps_previous_work(
+    editor, tmp_path, monkeypatch
+):
+    old_slot = editor.source
+    editor.change({501: 12})
+    new_slot = tmp_path / "other.sav"
+    new_slot.write_bytes(sample(editor.adapter, {501: 30}))
+    read = backend.read_limited
+
+    def replace_after_read(path, size):
+        blob = read(path, size)
+        _replace_with_matching_copy(path)
+        return blob
+
+    monkeypatch.setattr(backend, "read_limited", replace_after_read)
+    with pytest.raises(StorageError, match="changed_file"):
+        editor.open_file(new_slot)
+    assert editor.source == old_slot and editor.dirty and editor.items[501] == 12
+
+
+@pytest.mark.parametrize("during_backup", [False, True])
+def test_identical_replacement_is_not_the_opened_slot(editor, monkeypatch, during_backup):
+    source = editor.source
+    editor.change({501: 9})
+    original_backup = editor.backup
+
+    def restore_after_backup():
+        path = original_backup()
+        _replace_with_matching_copy(source)
+        return path
+
+    if during_backup:
+        monkeypatch.setattr(editor, "backup", restore_after_backup)
+    else:
+        _replace_with_matching_copy(source)
+    with pytest.raises(StorageError, match="changed_file"):
+        editor.overwrite_with_backup()
+    assert editor.dirty and editor.items[501] == 9
+    assert source.read_bytes() == editor.original
+    assert len(list(editor.backup_dir.glob("*.bak"))) == int(during_backup)
+    assert not list(source.parent.glob(".sky-*"))
+
+
+def test_external_in_place_write_during_final_check_is_preserved(editor, monkeypatch):
+    source = editor.source
+    editor.change({501: 21})
+    external = sample(editor.adapter, {501: 71})
+    read = storage.read_limited
+    reads = 0
+
+    def update_during_read(path, size):
+        nonlocal reads
+        data = read(path, size)
+        if path == source:
+            reads += 1
+            if reads == 2:
+                # The editor has read the old bytes while another writer commits new ones.
+                stamp = source.stat().st_mtime_ns + 5_000_000_000
+                source.write_bytes(external)
+                os.utime(source, ns=(stamp, stamp))
+        return data
+
+    monkeypatch.setattr(storage, "read_limited", update_during_read)
+    with pytest.raises(StorageError, match="changed_file"):
+        editor.overwrite_with_backup()
+    assert source.read_bytes() == external and editor.dirty and editor.items[501] == 21
+    assert [b.read_bytes() for b in editor.backup_dir.iterdir()] == [editor.original]
+    assert not list(source.parent.glob(".sky-*"))
+
+
+def test_successful_overwrites_track_the_new_slot_and_each_backup(editor):
+    for quantity in (5, 6):
+        before = editor.original
+        editor.change({501: quantity})
+        backup = editor.overwrite_with_backup()
+        assert backup.read_bytes() == before
+        assert (
+            editor.source.read_bytes()
+            == editor.original
+            == sample(editor.adapter, {501: quantity, 502: 2})
+        )
+        assert not editor.dirty
+
+
+def test_missing_source_can_only_be_recovered_to_a_separate_path(editor, tmp_path):
+    slot = editor.source.rename(tmp_path / "missing.sav")
+    editor.open_file(slot)
+    editor.change({501: 17})
+    slot.unlink()
+    with pytest.raises(StorageError, match="changed_file"):
+        editor.overwrite_with_backup()
+    for invalid in [slot, tmp_path / "subdir" / ".." / slot.name, slot.with_suffix("")]:
+        with pytest.raises(StorageError, match="changed_file"):
+            editor.save_copy(invalid)
+    assert not slot.exists() and not (tmp_path / "subdir").exists()
+    assert editor.backup().read_bytes() == editor.original
+    assert editor.save_copy(tmp_path / "Recovered.sav").read_bytes() == editor.payload()
+    assert editor.source == slot and editor.dirty and not slot.exists()
+
+
+def test_destination_directory_cannot_turn_into_a_sibling_file(editor, tmp_path):
+    directory = tmp_path / "Existing"
+    directory.mkdir()
+    for action in (editor.save_copy, editor.export_csv):
+        for path in (directory, directory / ".."):
+            with pytest.raises(IsADirectoryError):
+                action(path)
+    assert not list(tmp_path.glob("Existing.*")) and not list(directory.iterdir())
+
+
+def test_unexpandable_source_is_a_handled_file_error(editor, monkeypatch):
+    source = editor.source
+    editor.change({501: 10})
+
+    def unknown_user(path):
+        raise RuntimeError("Cannot determine home directory")
+
+    monkeypatch.setattr(Path, "expanduser", unknown_user)
+    with pytest.raises(OSError, match="home directory"):
+        editor.open_file(Path("~no-user/unavailable.sav"))
+    assert editor.source == source and editor.dirty and editor.items[501] == 10
+
+
+def test_malformed_paths_must_not_break_all_future_settings_writes(tmp_path):
+    config = {
+        "language": "en",
+        "fc": {"folder": "invalid\ud800", "game_folder": "invalid\udfff"},
+        "sc": {"folder": "s" * 32768, "game_folder": "i" * 32768},
+        "3rd": {"folder": "Valid", "favorites": [501, 99999]},
+    }
+    (tmp_path / "settings.json").write_text(json.dumps(config), encoding="utf-8")
+    settings = Preferences(tmp_path)
+    assert settings.folders == {"3rd": "Valid"} and not settings.game_folders
+    settings.favorites["fc"].add(502)
+    settings.save()
+    assert not settings.warning
+    saved = Preferences(tmp_path)
+    assert saved.language == "en" and saved.favorites == {"fc": {502}, "sc": set(), "3rd": {501}}
+
+
+def test_independent_windows_merge_settings_without_losing_favorites(tmp_path):
+    first = Preferences(tmp_path)
+    first.favorites["fc"].update({501, 502})
+    first.game_folders["3rd"] = "old"
+    first.save()
+    second = Preferences(tmp_path)
+    first.favorites["fc"].difference_update({501})
+    first.favorites["fc"].add(512)
+    first.folders["fc"] = "saves"
+    first.game_folders.pop("3rd")
+    first.language = "en"
+    first.save()
+    second.favorites["fc"].add(510)
+    second.favorites["sc"].add(606)
+    second.autoload = False
+    second.save()
+    first.show_readonly = True
+    first.save()
+    result = Preferences(tmp_path)
+    assert result.favorites == {"fc": {502, 510, 512}, "sc": {606}, "3rd": set()}
+    assert result.language == "en" and not result.autoload and result.show_readonly
+    assert result.folders == {"fc": "saves"} and not result.game_folders
+
+
+def test_read_failure_cannot_overwrite_other_window_preferences(tmp_path, monkeypatch):
+    first, second = Preferences(tmp_path), Preferences(tmp_path)
+    first.favorites["fc"].update({501, 502})
+    first.folders["fc"] = "primary"
+    first.save()
+    previous = first.path.read_bytes()
+    second.favorites["fc"].add(606)
+    read = storage.read_limited
+
+    def deny_settings_file(path, size):
+        if path == first.path:
+            raise PermissionError("locked")
+        return read(path, size)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(storage, "read_limited", deny_settings_file)
+        second.save()
+        assert first.path.read_bytes() == previous
+        assert "locked" in second.warning
+    second.save()
+    result = Preferences(tmp_path)
+    assert not second.warning and result.favorites["fc"] == {501, 502, 606}
+    assert result.folders == first.folders
+
+
+def test_bad_json_can_be_replaced_by_valid_preferences(tmp_path):
+    (tmp_path / "settings.json").write_bytes(b"{broken")
+    prefs = Preferences(tmp_path)
+    assert prefs.warning
+    prefs.favorites["sc"].add(606)
+    prefs.save()
+    assert not prefs.warning and Preferences(tmp_path).favorites["sc"] == {606}

@@ -91,6 +91,14 @@ TEXT = {
     "name": ("Предмет", "Item"),
     "category": ("Категория", "Category"),
     "qty": ("Количество", "Quantity"),
+    "quantity_range": (
+        "Введите целое число от 1 до {limit}. Для удаления используйте кнопку «Удалить».",
+        "Enter a whole number from 1 to {limit}. To delete items, use Remove.",
+    ),
+    "discard_invalid": (
+        "Количество указано неверно. Отбросить введённое значение и сменить выбор?",
+        "The quantity is invalid. Discard this value and change the selection?",
+    ),
     "limit": ("Макс. количество", "Max. quantity"),
     "inbag": ("В инвентаре", "In inventory"),
     "add_item": ("Добавить в инвентарь", "Add to inventory"),

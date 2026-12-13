@@ -9,11 +9,11 @@
 A bilingual inventory editor for the original PC trilogy.  
 Двуязычный редактор инвентаря для оригинальной трилогии на ПК.
 
-<kbd>Windows x64</kbd>　<kbd>v1.0.1</kbd>　<kbd>EN / RU</kbd>　<kbd>New Game+</kbd>　<kbd>Offline</kbd>
+<kbd>Windows x64</kbd>　<kbd>v1.0.2</kbd>　<kbd>EN / RU</kbd>　<kbd>New Game+</kbd>　<kbd>Offline</kbd>
 
-### [Download EXE · Скачать EXE](https://github.com/Sqzzzzzzz/Trails-in-the-Sky-Trilogy-Inventory-Editor/releases/download/v1.0.1/Trails-in-the-Sky-Trilogy-Inventory-Editor-v1.0.1-x64.exe)
+### [Download EXE · Скачать EXE](https://github.com/Sqzzzzzzz/Trails-in-the-Sky-Trilogy-Inventory-Editor/releases/download/v1.0.2/Trails-in-the-Sky-Trilogy-Inventory-Editor-v1.0.2-x64.exe)
 
-[English](#english)　·　[Русский](#русский)　·　[Release notes / О выпуске](https://github.com/Sqzzzzzzz/Trails-in-the-Sky-Trilogy-Inventory-Editor/releases/tag/v1.0.1)
+[English](#english)　·　[Русский](#русский)　·　[Release notes / О выпуске](https://github.com/Sqzzzzzzz/Trails-in-the-Sky-Trilogy-Inventory-Editor/releases/tag/v1.0.2)
 
 </div>
 
@@ -25,11 +25,11 @@ Find an item, check what it does in the selected game, and set the quantity you 
 
 **New Game+ (NG+) saves are supported in FC, SC and the 3rd.** Open a save from your NG+ playthrough and edit it like any other slot. All three Steam games loaded the edited saves, saved them to new slots and loaded those slots again after a restart. In SC, the test covered the opening sequence before the scripted item handover. [See the results for each game](docs/VALIDATION.md#new-game).
 
-**New in 1.0.1** · Switch games to see each chapter’s original illustration and logo. The single EXE includes all three banners, so they also work offline without Steam or the games installed.
+**Fixed in 1.0.2** · A blank or out-of-range quantity can no longer silently change an entire selection. The editor also checks whether another file has taken the place of the open save before overwriting it. If the slot has changed, use **Ctrl+Shift+S** to keep your edits in a separate copy. [See all fixes](CHANGELOG.md).
 
 ### First edit
 
-1. Close the game and let Steam finish syncing. Run the [single Windows executable](https://github.com/Sqzzzzzzz/Trails-in-the-Sky-Trilogy-Inventory-Editor/releases/download/v1.0.1/Trails-in-the-Sky-Trilogy-Inventory-Editor-v1.0.1-x64.exe). Python and Qt are included.
+1. Close the game and let Steam finish syncing. Run the [single Windows executable](https://github.com/Sqzzzzzzz/Trails-in-the-Sky-Trilogy-Inventory-Editor/releases/download/v1.0.2/Trails-in-the-Sky-Trilogy-Inventory-Editor-v1.0.2-x64.exe). Python and Qt are included.
 2. Select **FC**, **SC** or **the 3rd**. Check the slot, date and play time. You can also use **Find saves**, open a file, or drop a save onto the window.
 3. Search for `Tear Balm`, `тиар` or `0501`. Select the item, enter the **final quantity** and press **Enter**.
 4. Review **Changes**. Press **Ctrl+Shift+S** to try your edit in a new slot. Load that copy in the game to check the result.
@@ -38,6 +38,7 @@ Find an item, check what it does in the selected game, and set the quantity you 
 
 - **Edit individual stacks or batches.** Use Ctrl or Shift to select rows. Undo and redo up to 100 operations, including batch edits.
 - **Browse the full catalog.** Search in either language, sort by name or ID, filter categories and keep separate favorites for each game.
+- **Switch games offline.** The single EXE includes each game’s original banner and logo.
 - **Read the game's item text and icons.** The app detects local Steam libraries. Use **Settings → Item text and icons** to check the source, select a folder or refresh it. Without a compatible installation, the editor uses short descriptions and category icons.
 - **Check a save before writing.** Compare inventories, export CSV and review the exact quantity changes. Overwriting a slot creates a verified backup and checks whether the source changed.
 
@@ -53,11 +54,11 @@ Only inventory records are edited. Character data, equipped gear, levels, story 
 
 [![Trails in the Sky SC — русские названия, фильтр кварцев и избранное](docs/screenshots/sc-ru.png)](docs/screenshots/sc-ru.png)
 
-**Новое в 1.0.1** · При выборе игры меняются иллюстрация и логотип. Все три баннера встроены в EXE и отображаются даже без Steam, установленных игр и интернета.
+**Исправлено в 1.0.2** · Пустое поле или число вне допустимого диапазона больше не приводят к незаметной замене количества у всех выделенных предметов. Перед перезаписью редактор также проверяет, не подменился ли открытый файл. Если слот изменился, нажмите **Ctrl+Shift+S**, чтобы записать правки в отдельную копию. [Все исправления](CHANGELOG.md).
 
 ### Первая правка
 
-1. Закройте игру и дождитесь завершения синхронизации Steam. Запустите [EXE для Windows](https://github.com/Sqzzzzzzz/Trails-in-the-Sky-Trilogy-Inventory-Editor/releases/download/v1.0.1/Trails-in-the-Sky-Trilogy-Inventory-Editor-v1.0.1-x64.exe). Python и Qt уже включены.
+1. Закройте игру и дождитесь завершения синхронизации Steam. Запустите [EXE для Windows](https://github.com/Sqzzzzzzz/Trails-in-the-Sky-Trilogy-Inventory-Editor/releases/download/v1.0.2/Trails-in-the-Sky-Trilogy-Inventory-Editor-v1.0.2-x64.exe). Python и Qt уже включены.
 2. Выберите **FC**, **SC** или **the 3rd**. Проверьте номер слота, дату и время в игре. Можно воспользоваться автопоиском, открыть файл вручную или перетащить сохранение в окно.
 3. Введите `тиар`, `Tear Balm` или `0501`. Выберите предмет, укажите **итоговое количество** и нажмите **Enter**.
 4. Откройте **Изменения**. Нажмите **Ctrl+Shift+S**, чтобы записать копию в свободный слот. Загрузите её в игре и проверьте результат.
@@ -66,6 +67,7 @@ Only inventory records are edited. Character data, equipped gear, levels, story 
 
 - **Правка одного или нескольких предметов.** Выделяйте строки с помощью Ctrl и Shift. Можно отменить и повторить до 100 действий, включая массовые правки.
 - **Полный каталог.** Поиск работает на обоих языках. Доступны сортировка по названию и ID, фильтры категорий и отдельное избранное для каждой игры.
+- **Переключение игр без интернета.** Баннеры и логотипы всех трёх игр встроены в EXE.
 - **Названия, описания и иконки из игры.** Редактор сам находит библиотеки Steam. В разделе **Настройки → Тексты и иконки** можно проверить источник, выбрать папку или обновить данные. Без совместимой установки остаются краткие описания и значки категорий.
 - **Проверка перед записью.** Можно сравнить два инвентаря, экспортировать CSV и просмотреть изменения количества. При замене слота редактор проверяет исходный файл и создаёт резервную копию.
 

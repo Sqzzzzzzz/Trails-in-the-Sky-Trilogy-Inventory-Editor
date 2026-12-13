@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import io
+import os
 from collections import deque
 from dataclasses import dataclass
 from datetime import datetime
@@ -12,7 +13,15 @@ from pathlib import Path
 from .adapters import ADAPTERS, SaveError
 from .catalog import Item, load_catalog
 from .names import item_name
-from .storage import StorageError, ensure_original, local_dir, publish, read_limited, transaction_lock
+from .storage import (
+    StorageError,
+    ensure_original,
+    local_dir,
+    publish,
+    read_limited,
+    transaction_lock,
+    unchanged,
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -30,6 +39,17 @@ def differences(before: dict[int, int], after: dict[int, int]) -> list[ItemChang
     ]
 
 
+def _destination(path: Path, extension: str, error: str) -> Path:
+    path = Path(path)
+    if path.name in ("", "..") or path.is_dir():
+        raise IsADirectoryError(path)
+    if not path.suffix:
+        path = path.with_suffix(extension)
+    if path.suffix.lower() != extension:
+        raise StorageError(error)
+    return path
+
+
 class EditorCore:
     def __init__(self, game: str, root: Path | None = None):
         self.game = game
@@ -39,6 +59,7 @@ class EditorCore:
         self.editable_ids = frozenset(i for i, limit in self.limits.items() if limit)
         self.backup_dir = (root or local_dir()) / "Backups" / game
         self.source: Path | None = None
+        self._source_stat: os.stat_result | None = None
         self.original = b""
         self.before: dict[int, int] = {}
         self.items: dict[int, int] = {}
@@ -57,9 +78,10 @@ class EditorCore:
     def changes(self) -> list[ItemChange]:
         return differences(self.before, self.items)
 
-    def _accept(self, path: Path, data: bytes) -> None:
+    def _accept(self, path: Path, data: bytes, identity: os.stat_result) -> None:
         items = self.adapter.read(data)
         self.source = path
+        self._source_stat = identity
         self.original = data
         self.before = items
         self.items = items.copy()
@@ -67,14 +89,18 @@ class EditorCore:
         self.redo_stack.clear()
 
     def open_file(self, path: Path) -> None:
-        path = Path(path).expanduser().absolute()
+        try:
+            path = Path(path).expanduser().absolute()
+        except RuntimeError as exc:
+            raise OSError(str(exc)) from exc
         start = path.stat()
         if start.st_size != self.adapter.size:
             raise StorageError("save_size")
         data = read_limited(path, self.adapter.size)
-        if path.stat().st_mtime_ns != start.st_mtime_ns:
+        end = path.stat()
+        if not unchanged(start, end):
             raise StorageError("changed_file")
-        self._accept(path, data)
+        self._accept(path, data, end)
 
     def _loaded(self) -> Path:
         if self.source is None:
@@ -155,20 +181,20 @@ class EditorCore:
             return None
         data = self.payload()
         with transaction_lock(source):
-            ensure_original(source, self.original)
+            ensure_original(source, self.original, self._source_stat)
             backup = self.backup()
-            publish(source, data, expected=self.original)
-            self._accept(source, data)
+            identity = publish(source, data, expected=self.original, identity=self._source_stat)
+            self._accept(source, data, identity)
         return backup
 
     def save_copy(self, destination: Path) -> Path:
-        destination = Path(destination).absolute()
-        if not destination.suffix:
-            destination = destination.with_suffix(".sav")
-        if destination.suffix.lower() != ".sav":
-            raise StorageError("copy_extension")
+        source = self._loaded()
+        destination = _destination(destination, ".sav", "copy_extension").absolute()
         if destination.exists():
             raise FileExistsError(destination)
+        # A disappeared original must not be silently recreated as its own copy.
+        if Path(os.path.realpath(destination)) == Path(os.path.realpath(source)):
+            raise StorageError("changed_file")
         publish(destination, self.payload())
         return destination
 
@@ -179,11 +205,7 @@ class EditorCore:
 
     def export_csv(self, destination: Path, *, language: str = "en") -> Path:
         self._loaded()
-        destination = Path(destination)
-        if not destination.suffix:
-            destination = destination.with_suffix(".csv")
-        if destination.suffix.lower() != ".csv":
-            raise StorageError("csv_extension")
+        destination = _destination(destination, ".csv", "csv_extension")
         out = io.StringIO(newline="")
         writer = csv.writer(out)
         writer.writerow(

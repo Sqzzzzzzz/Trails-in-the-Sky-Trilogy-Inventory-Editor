@@ -1,5 +1,23 @@
 # Trails in the Sky Trilogy Inventory Editor
 
+## [1.0.2](https://github.com/Sqzzzzzzz/Trails-in-the-Sky-Trilogy-Inventory-Editor/releases/tag/v1.0.2) · 2026-12-13
+
+### English
+
+- Fixed a batch edit that could turn an empty field or zero into 1, or truncate 100 to 10. Invalid quantities stay visible for correction. Changing focus, language or window size keeps the input with its selection.
+- Typing 1 explicitly now counts as an edit. The arrows use the number shown in the field. In SC, editing another item preserves an existing stack of 999. One step down on that stack sets it to 99.
+- Overwriting checks the identity and contents of the source file again before replacement. If the file changed or disappeared, you can still save a separate copy. Dragging a file into the editor with Shift no longer requests a move.
+- Multiple windows merge changes to favorites and settings. Temporary read failures no longer cause the editor to overwrite preferences with defaults.
+- Improved checks for invalid item IDs, stack limits and mismatched descriptions. Fixed clipped slot details, long paths and stale previews.
+
+### Русский
+
+- При массовой правке пустое поле или ноль могли превратиться в 1, а 100 — в 10. Теперь редактор оставляет ошибочное значение на экране для исправления. При смене фокуса, языка или размера окна ввод остаётся связан с выбранными предметами.
+- Явно введённая единица учитывается при сохранении. Стрелки меняют видимое число. В SC запас в 999 единиц сохраняется при правке другого предмета. Одно нажатие стрелки вниз для такого запаса устанавливает 99.
+- Перед заменой редактор повторно проверяет, что исходный файл и его содержимое остались прежними. Если файл изменился или исчез, правки можно записать в отдельную копию. При перетаскивании файла с Shift редактор больше не запрашивает его перемещение.
+- При работе в нескольких окнах изменения избранного и настроек объединяются. Временная ошибка чтения больше не приводит к перезаписи настроек значениями по умолчанию.
+- Усилена проверка ID, лимитов и соответствия описаний предметам. Исправлены обрезанные сведения о слоте, отображение длинных путей и зависший предпросмотр.
+
 ## [1.0.1](https://github.com/Sqzzzzzzz/Trails-in-the-Sky-Trilogy-Inventory-Editor/releases/tag/v1.0.1) · 2026-12-13
 
 ### English

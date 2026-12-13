@@ -4,6 +4,7 @@ import hashlib
 import os
 import shutil
 import struct
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -115,6 +116,43 @@ def test_mixed_installations_never_substitute_another_game(game, other, tmp_path
     _write(tmp_path, game, _tables(game, (b"Name", b"Description")))
     with pytest.raises(ValueError):
         read_game_text(other, tmp_path)
+
+
+@pytest.mark.parametrize("game", ["fc", "sc"])
+def test_text_pointer_cannot_substitute_another_known_item(game, tmp_path, monkeypatch):
+    # FC and SC have no ID in the text record. A swapped pair of pointers
+    # still satisfies all the range, length and NUL checks.
+    rows = dict(load_catalog(game))
+    for key in (501, 502):
+        rows[key] = replace(
+            rows[key], name=f"ID {key}", source_hash=hashlib.sha256(b"Text").hexdigest()[:16]
+        )
+    monkeypatch.setattr(game_text, "load_catalog", lambda _: rows)
+    tables = _tables(game, (b"ID 501", b"Text"))
+    text = tables["T_ITEM2"]
+    pos = 501 * 2
+    a, b = struct.unpack_from("<HH", text, pos)
+    struct.pack_into("<HH", text, pos, b, a)
+    _write(tmp_path, game, tables)
+    with pytest.raises(ValueError):
+        read_game_text(game, tmp_path, refresh=True)
+
+    # An independently repacked patch can store strings in another order.
+    # Keep the new names as long as they do not alias another stock record.
+    tables["T_ITEM2"] = text.replace(b"ID 501", b"Item B").replace(b"ID 502", b"Item A")
+    _write(tmp_path, game, tables)
+    translated = read_game_text(game, tmp_path, refresh=True)
+    assert translated.rows[501] == ("Item A", "Text")
+    assert translated.rows[502] == ("Item B", "Text")
+
+
+@pytest.mark.parametrize("game", ["sc", "3rd"])
+def test_repacked_table_cannot_present_hp_quartz_as_tear_balm(game, tmp_path):
+    pair = b"HP 1", b"Max HP+3%"
+    assert load_catalog(game)[600].source_hash == hashlib.sha256(pair[1]).hexdigest()[:16]
+    _write(tmp_path, game, _tables(game, pair))
+    with pytest.raises(ValueError, match="Mismatched ED6 text ID"):
+        read_game_text(game, tmp_path, refresh=True)
 
 
 @pytest.mark.parametrize("member", ["T_ITEM", "T_ITEM2", "T_ITTXT", "T_ITTXT2"])

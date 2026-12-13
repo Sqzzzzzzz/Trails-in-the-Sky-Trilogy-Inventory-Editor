@@ -2,6 +2,16 @@
 
 **Windows 11 x64 · Python 3.12.10 · PySide6 6.12.1**
 
+## 1.0.2 · 13 December 2026
+
+All **346 automated tests** passed, including 69 new checks. Diagnostics covered 300 save copies from FC (159), SC (64) and the 3rd (77), with 44,063 inventory entries in total. The set includes 10 files from the NG+ tests. Unedited saves matched byte for byte. After edits, every byte outside the expected changes matched the original.
+
+The 24 Qt scenarios covered both languages, all three games, regular and NG+ slots, writing a copy, backup and restore, and rejection of incompatible files. The single EXE passed its self-test with the local game archives and with an empty library. The save layouts are unchanged. We did not repeat the in-game tests for this patch. The [in-game NG+ results](#new-game) below are from 1.0.0.
+
+Пройдены все **346 автоматических тестов**, включая 69 новых проверок. Диагностика охватила 300 копий сохранений FC (159), SC (64) и the 3rd (77) с 44 063 записями инвентаря. В выборку вошли 10 файлов из проверок NG+. Без правок файлы совпали побайтно. После редактирования все байты за пределами ожидаемых изменений совпали с оригиналами.
+
+В 24 сценариях Qt проверили оба языка, три игры, обычные слоты и NG+, запись копии, резервное копирование, восстановление и отказ при открытии несовместимых файлов. Однофайловый EXE прошёл самопроверку с локальными архивами игр и с пустой библиотекой. Форматы сохранений остались прежними. Для этого обновления игры повторно не запускали. [Результаты проверки NG+ в самих играх](#new-game) ниже относятся к версии 1.0.0.
+
 ## 1.0.1 · 13 December 2026
 
 All **277 automated tests** passed. File diagnostics passed on the same 300 save copies with 44,063 inventory entries. The save adapters are unchanged. The in-game New Game+ results below are from 1.0.0.
