@@ -1,0 +1,6320 @@
+[
+  {
+    "id": 100,
+    "name": "Step Shoes",
+    "category": "armor",
+    "icon": 12,
+    "limit": 99,
+    "description": "[DEF+50 / MOV+2]",
+    "source_hash": "426167aa2da4c957"
+  },
+  {
+    "id": 101,
+    "name": "Gryps Boots",
+    "category": "armor",
+    "icon": 12,
+    "limit": 99,
+    "description": "[DEF+60 / MOV+2]",
+    "source_hash": "3089aecae2d2cd29"
+  },
+  {
+    "id": 102,
+    "name": "Royal Spikes",
+    "category": "armor",
+    "icon": 12,
+    "limit": 99,
+    "description": "[DEF+70 / AGL+10 / MOV+3]",
+    "source_hash": "2b2dd1d6234b20f3"
+  },
+  {
+    "id": 103,
+    "name": "Trekking Gear",
+    "category": "armor",
+    "icon": 12,
+    "limit": 99,
+    "description": "[DEF+80 / MOV+2]",
+    "source_hash": "5b79e7a07cf8e32d"
+  },
+  {
+    "id": 104,
+    "name": "Composites III",
+    "category": "armor",
+    "icon": 12,
+    "limit": 99,
+    "description": "[DEF+90 / MOV+3]",
+    "source_hash": "f3b377f673da4532"
+  },
+  {
+    "id": 105,
+    "name": "Gaia Greaves",
+    "category": "armor",
+    "icon": 12,
+    "limit": 99,
+    "description": "[DEF+100 / AGL+15 / MOV+4]",
+    "source_hash": "8e1464b010a3d6d8"
+  },
+  {
+    "id": 106,
+    "name": "Soldier Tabi",
+    "category": "armor",
+    "icon": 12,
+    "limit": 99,
+    "description": "[DEF+110 / MOV+3]",
+    "source_hash": "8e2c6ca20069b5b9"
+  },
+  {
+    "id": 107,
+    "name": "Force Gaiters",
+    "category": "armor",
+    "icon": 12,
+    "limit": 99,
+    "description": "[DEF+120 / MOV+4]",
+    "source_hash": "6b0214789075046a"
+  },
+  {
+    "id": 108,
+    "name": "Strega-O",
+    "category": "armor",
+    "icon": 12,
+    "limit": 99,
+    "description": "[DEF+130 / AGL+20 / MOV+5]",
+    "source_hash": "f86b2bad6fe0e612"
+  },
+  {
+    "id": 109,
+    "name": "Synchrotrons",
+    "category": "armor",
+    "icon": 12,
+    "limit": 99,
+    "description": "[DEF+140 / MOV+4]",
+    "source_hash": "c3e858eadeaffa2f"
+  },
+  {
+    "id": 110,
+    "name": "Dragon Boots",
+    "category": "armor",
+    "icon": 12,
+    "limit": 99,
+    "description": "[DEF+150 / MOV+5]",
+    "source_hash": "fbe04f2f3cc0b9af"
+  },
+  {
+    "id": 112,
+    "name": "Ninja Tabi",
+    "category": "armor",
+    "icon": 12,
+    "limit": 99,
+    "description": "[DEF+105 / AGL+100 / SPD+10 / MOV+5]",
+    "source_hash": "550ae2844654420b"
+  },
+  {
+    "id": 113,
+    "name": "Knight's Sabatons",
+    "category": "armor",
+    "icon": 12,
+    "limit": 99,
+    "description": "[DEF+180 / ADF+30 / AGL-50 / SPD-5 / MOV+3]",
+    "source_hash": "77e2ce13ac97eabc"
+  },
+  {
+    "id": 114,
+    "name": "Shaman's Sandals",
+    "category": "armor",
+    "icon": 12,
+    "limit": 99,
+    "description": "[DEF+95 / ATS+25 / ADF+100 / MOV+3]",
+    "source_hash": "872bc425252b3005"
+  },
+  {
+    "id": 115,
+    "name": "Kitty Slippers",
+    "category": "armor",
+    "icon": 12,
+    "limit": 99,
+    "description": "[DEF+100 / AGL+10 / SPD+10 / MOV+8]",
+    "source_hash": "ddd1b63283cf8045"
+  },
+  {
+    "id": 116,
+    "name": "Heat-Resistant Boots",
+    "category": "armor",
+    "icon": 12,
+    "limit": 99,
+    "description": "[DEF+10 / AGL-20 / SPD+15 / MOV+2]",
+    "source_hash": "d946a897bee181ee"
+  },
+  {
+    "id": 127,
+    "name": "Leather Boots",
+    "category": "armor",
+    "icon": 12,
+    "limit": 99,
+    "description": "[DEF+2]",
+    "source_hash": "e08db02da948a33c"
+  },
+  {
+    "id": 128,
+    "name": "Reinforced Boots",
+    "category": "armor",
+    "icon": 12,
+    "limit": 99,
+    "description": "[DEF+30 / MOV+1]",
+    "source_hash": "13d16d02a1ba94d7"
+  },
+  {
+    "id": 170,
+    "name": "Superior Shoes",
+    "category": "armor",
+    "icon": 12,
+    "limit": 99,
+    "description": "[DEF+75 / ATS-5 / ADF-5 / AGL+5 / SPD+5 / MOV+2 / Men Only]",
+    "source_hash": "5ec186798146940f"
+  },
+  {
+    "id": 171,
+    "name": "Superior Shoes+1",
+    "category": "armor",
+    "icon": 12,
+    "limit": 99,
+    "description": "[DEF+105 / ATS-15 / ADF-15 / AGL+15 / SPD+10 / MOV+3 / Men Only]",
+    "source_hash": "41d27a3144523a01"
+  },
+  {
+    "id": 172,
+    "name": "Superior Shoes+2",
+    "category": "armor",
+    "icon": 12,
+    "limit": 99,
+    "description": "[DEF+140 / ATS-25 / ADF-25 / AGL+25 / SPD+15 / MOV+4 / Men Only]",
+    "source_hash": "8f02cf7d11ecb2d7"
+  },
+  {
+    "id": 173,
+    "name": "Superior Shoes+3",
+    "category": "armor",
+    "icon": 12,
+    "limit": 99,
+    "description": "[DEF+165 / ATS-35 / ADF-35 / AGL+35 / SPD+20 / MOV+5 / Men Only]",
+    "source_hash": "64bff301ec985660"
+  },
+  {
+    "id": 174,
+    "name": "Titan's Sandals",
+    "category": "armor",
+    "icon": 12,
+    "limit": 99,
+    "description": "[DEF+160 / DEX+25 / AGL+25 / SPD+5 / MOV+5 / Men Only]",
+    "source_hash": "bf41653b27cc7c64"
+  },
+  {
+    "id": 190,
+    "name": "Spiritual Boots",
+    "category": "armor",
+    "icon": 12,
+    "limit": 99,
+    "description": "[DEF+75 / ATS+10 / ADF+10 / AGL-5 / MOV+3 / Women Only]",
+    "source_hash": "c2e3140ab08d4dba"
+  },
+  {
+    "id": 191,
+    "name": "Spiritual Boots+1",
+    "category": "armor",
+    "icon": 12,
+    "limit": 99,
+    "description": "[DEF+105 / ATS+25 / ADF+25 / AGL-10 / MOV+4 / Women Only]",
+    "source_hash": "ec7ac6f3fa6211a9"
+  },
+  {
+    "id": 192,
+    "name": "Spiritual Boots+2",
+    "category": "armor",
+    "icon": 12,
+    "limit": 99,
+    "description": "[DEF+140 / ATS+50 / ADF+50 / AGL-15 / MOV+5 / Women Only]",
+    "source_hash": "2499d7a997caf9d1"
+  },
+  {
+    "id": 193,
+    "name": "Spiritual Boots+3",
+    "category": "armor",
+    "icon": 12,
+    "limit": 99,
+    "description": "[DEF+165 / ATS+75 / ADF+75 / AGL-20 / MOV+6 / Women Only]",
+    "source_hash": "4843ca7d1d41e331"
+  },
+  {
+    "id": 194,
+    "name": "Artemis Heels",
+    "category": "armor",
+    "icon": 12,
+    "limit": 99,
+    "description": "[DEF+160 / ATS+30 / ADF+30 / AGL+15 / MOV+5 / Women Only]",
+    "source_hash": "b2a38afe75e705ad"
+  },
+  {
+    "id": 210,
+    "name": "Liberl News - Issue 1",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Newspaper · Queen's birthday",
+    "source_hash": "12081daaad9de405"
+  },
+  {
+    "id": 211,
+    "name": "Liberl News - Issue 2",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Newspaper · Lost airliner",
+    "source_hash": "28d042c922a03056"
+  },
+  {
+    "id": 212,
+    "name": "Liberl News - Issue 3",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Newspaper · Linde search",
+    "source_hash": "1466d1237d335f5a"
+  },
+  {
+    "id": 213,
+    "name": "Liberl News - Issue 4",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Newspaper · Linde case resolution",
+    "source_hash": "b9ff893b413114b8"
+  },
+  {
+    "id": 214,
+    "name": "Liberl News - Issue 5",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Newspaper · Interview with Richard",
+    "source_hash": "d69fb6a1bb476119"
+  },
+  {
+    "id": 215,
+    "name": "Liberl News - Issue 6",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Newspaper · Ruan arson case",
+    "source_hash": "27b3a478ad701223"
+  },
+  {
+    "id": 216,
+    "name": "Liberl News - Issue 7",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Newspaper · Zeiss factory incident",
+    "source_hash": "e3bee9e56da2bd74"
+  },
+  {
+    "id": 217,
+    "name": "Liberl News - Issue 8",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Newspaper · Sedition rumors",
+    "source_hash": "ffd5ca11a5bb654c"
+  },
+  {
+    "id": 218,
+    "name": "Liberl News - Issue 9",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Newspaper · Tournament results",
+    "source_hash": "07bac69b6dc4b669"
+  },
+  {
+    "id": 219,
+    "name": "Liberl News - Special",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Newspaper · Failed coup",
+    "source_hash": "538707ec4a11a4c4"
+  },
+  {
+    "id": 220,
+    "name": "Hundred Days War",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Military history of Liberl",
+    "source_hash": "6232bcfb262a724f"
+  },
+  {
+    "id": 221,
+    "name": "Ruan Economics I",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Royal Academy · economics trilogy",
+    "source_hash": "f846282985b124e7"
+  },
+  {
+    "id": 222,
+    "name": "Ruan Economics II",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Royal Academy · economics trilogy",
+    "source_hash": "bc2ffdf8b2e6aac7"
+  },
+  {
+    "id": 223,
+    "name": "Ruan Economics III",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Royal Academy · economics trilogy",
+    "source_hash": "177f1c4775e878d3"
+  },
+  {
+    "id": 224,
+    "name": "Septium Optic Annals",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Zeiss archives · research periodical",
+    "source_hash": "ea926676a004bf0c"
+  },
+  {
+    "id": 225,
+    "name": "Kitty-Talk for Dummies",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Zeiss archives · cat language",
+    "source_hash": "48ccf269138e9c63"
+  },
+  {
+    "id": 226,
+    "name": "The Erbe Woodpecker",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Archive book found at Elmo's pond",
+    "source_hash": "317599da72210ca6"
+  },
+  {
+    "id": 227,
+    "name": "Hertz's Adventure I",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Zeiss archives · reading copy",
+    "source_hash": "55b0612a077061ad"
+  },
+  {
+    "id": 228,
+    "name": "Hertz's Adventure II",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Archive book found on Tratt Plains Road",
+    "source_hash": "eb31949f65b1ff74"
+  },
+  {
+    "id": 229,
+    "name": "31 Cypress Trees",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Archive book found at Sanktheim Gate",
+    "source_hash": "587db1f02f47fc8b"
+  },
+  {
+    "id": 230,
+    "name": "Carnelia - Chapter 1",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Serialized fiction from Liberl",
+    "source_hash": "f8eecbb1b7fafaf7"
+  },
+  {
+    "id": 231,
+    "name": "Carnelia - Chapter 2",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Serialized fiction from Liberl",
+    "source_hash": "bb801163574a71e5"
+  },
+  {
+    "id": 232,
+    "name": "Carnelia - Chapter 3",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Serialized fiction from Liberl",
+    "source_hash": "578a0999548e0df6"
+  },
+  {
+    "id": 233,
+    "name": "Carnelia - Chapter 4",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Serialized fiction from Liberl",
+    "source_hash": "d3402bd6a03e8466"
+  },
+  {
+    "id": 234,
+    "name": "Carnelia - Chapter 5",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Serialized fiction from Liberl",
+    "source_hash": "3c7384cce379a8fa"
+  },
+  {
+    "id": 235,
+    "name": "Carnelia - Chapter 6",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Serialized fiction from Liberl",
+    "source_hash": "8e44b9006565bd5b"
+  },
+  {
+    "id": 236,
+    "name": "Carnelia - Chapter 7",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Serialized fiction from Liberl",
+    "source_hash": "1e6d59633f7004e2"
+  },
+  {
+    "id": 237,
+    "name": "Carnelia - Chapter 8",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Serialized fiction from Liberl",
+    "source_hash": "fd945f6a93bf996e"
+  },
+  {
+    "id": 238,
+    "name": "Carnelia - Chapter 9",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Serialized fiction from Liberl",
+    "source_hash": "475403d03758065d"
+  },
+  {
+    "id": 239,
+    "name": "Carnelia - Chapter 10",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Serialized fiction from Liberl",
+    "source_hash": "891753bb064f743a"
+  },
+  {
+    "id": 240,
+    "name": "Carnelia - Finale",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Serialized fiction from Liberl",
+    "source_hash": "b80a39ca06ed2032"
+  },
+  {
+    "id": 241,
+    "name": "Liberl News - Issue 1",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Newspaper · Army reforms",
+    "source_hash": "8872125dffba3388"
+  },
+  {
+    "id": 242,
+    "name": "Liberl News - Issue 2",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Newspaper · Ruan mayoral vote",
+    "source_hash": "4ad4b8541a86a581"
+  },
+  {
+    "id": 243,
+    "name": "Liberl News - Issue 3",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Newspaper · Ruan candidates",
+    "source_hash": "d804a342dfa68149"
+  },
+  {
+    "id": 244,
+    "name": "Liberl News - Issue 4",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Newspaper · Earthquakes",
+    "source_hash": "8e545e4f2197a181"
+  },
+  {
+    "id": 245,
+    "name": "Liberl News - Issue 5",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Newspaper · Ruan election results",
+    "source_hash": "f2bd3a614269f4d3"
+  },
+  {
+    "id": 246,
+    "name": "Liberl News - Issue 6",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Newspaper · Intelligence Division",
+    "source_hash": "fbc591cd16c34d78"
+  },
+  {
+    "id": 247,
+    "name": "Liberl News - Issue 7",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Newspaper · Diplomatic agreement",
+    "source_hash": "38da79b1cb986ead"
+  },
+  {
+    "id": 248,
+    "name": "Liberl News - Special",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Newspaper · Dragon sighting",
+    "source_hash": "a1f79df6c0260c3e"
+  },
+  {
+    "id": 249,
+    "name": "Liberl News - Issue 8",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Newspaper · Dragon operation",
+    "source_hash": "6f5f34f5352de949"
+  },
+  {
+    "id": 250,
+    "name": "Liberl News - Issue 9",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Newspaper · Royal Army",
+    "source_hash": "a94e24d2e4ccdbc5"
+  },
+  {
+    "id": 251,
+    "name": "Liberl News - Issue 10",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Newspaper · Kingdom attacked",
+    "source_hash": "c1b727e74ad4a6e2"
+  },
+  {
+    "id": 252,
+    "name": "Liberl News - Issue 11",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Newspaper · Crimson invasion",
+    "source_hash": "954ed483df5460bc"
+  },
+  {
+    "id": 253,
+    "name": "Gambler Jack - Vol.1",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Serialized fiction from Liberl",
+    "source_hash": "d4fd31064940114c"
+  },
+  {
+    "id": 254,
+    "name": "Gambler Jack - Vol.2",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Serialized fiction from Liberl",
+    "source_hash": "0a65ee12b086271c"
+  },
+  {
+    "id": 255,
+    "name": "Gambler Jack - Vol.3",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Serialized fiction from Liberl",
+    "source_hash": "58f5972f700138ee"
+  },
+  {
+    "id": 256,
+    "name": "Gambler Jack - Vol.4",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Serialized fiction from Liberl",
+    "source_hash": "84836fc99a3998c9"
+  },
+  {
+    "id": 257,
+    "name": "Gambler Jack - Vol.5",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Serialized fiction from Liberl",
+    "source_hash": "69e000f96682dac5"
+  },
+  {
+    "id": 258,
+    "name": "Gambler Jack - Vol.6",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Serialized fiction from Liberl",
+    "source_hash": "d9177954eae14a6f"
+  },
+  {
+    "id": 259,
+    "name": "Gambler Jack - Vol.7",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Serialized fiction from Liberl",
+    "source_hash": "6f89718cfc396f66"
+  },
+  {
+    "id": 260,
+    "name": "Gambler Jack - Vol.8",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Serialized fiction from Liberl",
+    "source_hash": "301a2a9cb0bdc006"
+  },
+  {
+    "id": 261,
+    "name": "Gambler Jack - Vol.9",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Serialized fiction from Liberl",
+    "source_hash": "708feab2fcb01afe"
+  },
+  {
+    "id": 262,
+    "name": "Gambler Jack - Vol.10",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Serialized fiction from Liberl",
+    "source_hash": "e26b9ca40ba73776"
+  },
+  {
+    "id": 263,
+    "name": "Gambler Jack - Vol.11",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Serialized fiction from Liberl",
+    "source_hash": "f58a43cc5fc8b29d"
+  },
+  {
+    "id": 264,
+    "name": "Gambler Jack - Vol.12",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Serialized fiction from Liberl",
+    "source_hash": "7cb7d306205a45f4"
+  },
+  {
+    "id": 265,
+    "name": "Gambler Jack - Vol.13",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Serialized fiction from Liberl",
+    "source_hash": "5008794273c01324"
+  },
+  {
+    "id": 266,
+    "name": "Gambler Jack - Vol.14",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Serialized fiction from Liberl",
+    "source_hash": "4272634ee494e038"
+  },
+  {
+    "id": 267,
+    "name": "The Doll Knight Ch. 1",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Republican Embassy reading copy",
+    "source_hash": "551033a4dede2dc9"
+  },
+  {
+    "id": 268,
+    "name": "The Doll Knight Ch. 2",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Republican Embassy reading copy",
+    "source_hash": "551033a4dede2dc9"
+  },
+  {
+    "id": 269,
+    "name": "The Doll Knight Ch. 3",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Republican Embassy reading copy",
+    "source_hash": "551033a4dede2dc9"
+  },
+  {
+    "id": 270,
+    "name": "The Doll Knight Ch. 4",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Republican Embassy reading copy",
+    "source_hash": "551033a4dede2dc9"
+  },
+  {
+    "id": 271,
+    "name": "The Doll Knight Ch. 5",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Republican Embassy reading copy",
+    "source_hash": "551033a4dede2dc9"
+  },
+  {
+    "id": 272,
+    "name": "The Doll Knight Ch. 6",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Republican Embassy reading copy",
+    "source_hash": "551033a4dede2dc9"
+  },
+  {
+    "id": 273,
+    "name": "The Doll Knight Ch. 7",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Republican Embassy reading copy",
+    "source_hash": "551033a4dede2dc9"
+  },
+  {
+    "id": 274,
+    "name": "The Doll Knight Ch. 8",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Republican Embassy reading copy",
+    "source_hash": "551033a4dede2dc9"
+  },
+  {
+    "id": 275,
+    "name": "The Doll Knight Ch. 9",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Republican Embassy reading copy",
+    "source_hash": "551033a4dede2dc9"
+  },
+  {
+    "id": 276,
+    "name": "The Doll Knight Ch. 10",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Republican Embassy reading copy",
+    "source_hash": "551033a4dede2dc9"
+  },
+  {
+    "id": 277,
+    "name": "The Doll Knight Ch. 11",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Republican Embassy reading copy",
+    "source_hash": "551033a4dede2dc9"
+  },
+  {
+    "id": 278,
+    "name": "The Doll Knight Ch. 12",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Republican Embassy reading copy",
+    "source_hash": "551033a4dede2dc9"
+  },
+  {
+    "id": 279,
+    "name": "The Doll Knight Ch. 13",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Republican Embassy reading copy",
+    "source_hash": "551033a4dede2dc9"
+  },
+  {
+    "id": 280,
+    "name": "The Doll Knight Ch. 14",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Republican Embassy reading copy",
+    "source_hash": "551033a4dede2dc9"
+  },
+  {
+    "id": 281,
+    "name": "The Doll Knight Ch. 15",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Republican Embassy reading copy",
+    "source_hash": "551033a4dede2dc9"
+  },
+  {
+    "id": 282,
+    "name": "The Doll Knight Ch. 16",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Republican Embassy reading copy",
+    "source_hash": "551033a4dede2dc9"
+  },
+  {
+    "id": 283,
+    "name": "The Doll Knight Ch. 17",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Republican Embassy reading copy",
+    "source_hash": "551033a4dede2dc9"
+  },
+  {
+    "id": 284,
+    "name": "The Doll Knight Ch. 18",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Republican Embassy reading copy",
+    "source_hash": "551033a4dede2dc9"
+  },
+  {
+    "id": 285,
+    "name": "The Doll Knight Ch. 19",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Republican Embassy reading copy",
+    "source_hash": "551033a4dede2dc9"
+  },
+  {
+    "id": 286,
+    "name": "The Doll Knight Ch. 20",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Republican Embassy reading copy",
+    "source_hash": "551033a4dede2dc9"
+  },
+  {
+    "id": 287,
+    "name": "The Doll Knight Ch. 21",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Republican Embassy reading copy",
+    "source_hash": "551033a4dede2dc9"
+  },
+  {
+    "id": 288,
+    "name": "The Doll Knight Finale",
+    "category": "book",
+    "icon": 21,
+    "limit": 99,
+    "description": "Republican Embassy reading copy",
+    "source_hash": "551033a4dede2dc9"
+  },
+  {
+    "id": 300,
+    "name": "Fisherman's Emblem",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[STR+50 / RNG+1 / MOV-3 / Estelle Only]",
+    "source_hash": "409d3eb58bfe0355"
+  },
+  {
+    "id": 301,
+    "name": "Happiness Stone",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[SPD-20 / Obtain Sepith]",
+    "source_hash": "de10a7bae61e53d8"
+  },
+  {
+    "id": 302,
+    "name": "Phantom Thief's Cape",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[AGL+20 / MOV+3 / Drop Rate Up]",
+    "source_hash": "fa91f6e311c0712b"
+  },
+  {
+    "id": 303,
+    "name": "Destiny Card",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[Guards against Deathblows]",
+    "source_hash": "01a1f1787b8bfe9e"
+  },
+  {
+    "id": 318,
+    "name": "Cat Tail",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[MOV+2]",
+    "source_hash": "69fd9dced63bb58e"
+  },
+  {
+    "id": 320,
+    "name": "Emergency Puppet",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[Guards against K.O., restoring HP / EP / CP fully]",
+    "source_hash": "1ee7ba40ef3c5e76"
+  },
+  {
+    "id": 325,
+    "name": "Proxy Puppet",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[Guards against K.O.]",
+    "source_hash": "bad88e273165612d"
+  },
+  {
+    "id": 326,
+    "name": "Gladiator Headband",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[STR+5 / DEF-5 / CP Recovery Up]",
+    "source_hash": "8b55f0839ab34bb0"
+  },
+  {
+    "id": 327,
+    "name": "Gladiator Belt",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[STR+10 / DEF-10 / Auto-CP Up]",
+    "source_hash": "ed607cf728883928"
+  },
+  {
+    "id": 328,
+    "name": "Super Gladiator Headband",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[STR+25 / DEF-25 / CP Recovery Up]",
+    "source_hash": "a4e246f997c61dd5"
+  },
+  {
+    "id": 329,
+    "name": "Super Gladiator Belt",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[STR+50 / DEF-50 / Auto-CP Up]",
+    "source_hash": "e545a436b7ebef9b"
+  },
+  {
+    "id": 330,
+    "name": "Long Barrel",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[RNG+2]",
+    "source_hash": "5c21c71fed27059b"
+  },
+  {
+    "id": 331,
+    "name": "Long Barrel+",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[DEX+10 / RNG+2 / SPD+3]",
+    "source_hash": "3ff462f425534a95"
+  },
+  {
+    "id": 332,
+    "name": "Long Barrel 2",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[RNG+3]",
+    "source_hash": "57ee7dc5783652c3"
+  },
+  {
+    "id": 333,
+    "name": "Long Barrel 2+",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[DEX+20 / RNG+3 / SPD+3]",
+    "source_hash": "d1c4ac26fe5eee67"
+  },
+  {
+    "id": 334,
+    "name": "Long Barrel 3",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[RNG+4]",
+    "source_hash": "2054e5f935aa808e"
+  },
+  {
+    "id": 335,
+    "name": "Long Barrel 3+",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[DEX+30 / RNG+4 / SPD+3]",
+    "source_hash": "7001f08e70bf67a2"
+  },
+  {
+    "id": 336,
+    "name": "Night Goggles",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "Night vision",
+    "source_hash": "7ab862af69cd24d0"
+  },
+  {
+    "id": 339,
+    "name": "Long Barrel EX",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[STR+20 / RNG+2 / Tita Only]",
+    "source_hash": "17853939c287e833"
+  },
+  {
+    "id": 347,
+    "name": "Lunar Seal",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[STR+5 / DEF-5 / CP Recovery Up]",
+    "source_hash": "218f8bc3afd74db0"
+  },
+  {
+    "id": 348,
+    "name": "Solar Seal",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[STR+10 / DEF-10 / Auto-CP Up]",
+    "source_hash": "1509788eb34c8ffd"
+  },
+  {
+    "id": 349,
+    "name": "Esmelas Circlet",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[Various Stats Up / Guards against Ailments (except K.O.)]",
+    "source_hash": "170e83392a81e709"
+  },
+  {
+    "id": 350,
+    "name": "Silver Earring",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[Guards against Poison]",
+    "source_hash": "1d012d1dfbef2297"
+  },
+  {
+    "id": 351,
+    "name": "Silver Earring+",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[DEF+50 / ADF+600 / Guards against Poison]",
+    "source_hash": "61b90b4c053b9b6e"
+  },
+  {
+    "id": 352,
+    "name": "Lighter",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[Guards against Freeze]",
+    "source_hash": "641abb957615417d"
+  },
+  {
+    "id": 353,
+    "name": "Lighter+",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[STR+50 / MOV-1 / Guards against Freeze]",
+    "source_hash": "a3dca6ae05d3464a"
+  },
+  {
+    "id": 354,
+    "name": "Mirage Ring",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[Guards against Petrify]",
+    "source_hash": "b5d9c7fdeea469da"
+  },
+  {
+    "id": 355,
+    "name": "Mirage Ring+",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[DEF+50 / ADF+600 / AGL+10 / Guards against Petrify]",
+    "source_hash": "bf8a6c1237123e48"
+  },
+  {
+    "id": 356,
+    "name": "Black Bangle",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[Guards against Sleep]",
+    "source_hash": "218bbdc0d5ada5ce"
+  },
+  {
+    "id": 357,
+    "name": "Black Bangle+",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[DEX+100 / AGL+10 / Guards against Sleep]",
+    "source_hash": "ee252c9f81a3e19b"
+  },
+  {
+    "id": 358,
+    "name": "Glam Choker",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[Guards against Mute]",
+    "source_hash": "73f8f5ba284986bb"
+  },
+  {
+    "id": 359,
+    "name": "Glam Choker+",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[ADF+600 / SPD+5 / Guards against Mute]",
+    "source_hash": "8fd41fd45e43d63a"
+  },
+  {
+    "id": 360,
+    "name": "White Bracelet",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[Guards against Blind]",
+    "source_hash": "6e08e6b3c39dc39e"
+  },
+  {
+    "id": 361,
+    "name": "White Bracelet+",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[ATS+100 / MOV-1 / Guards against Blind]",
+    "source_hash": "9c2d7965b501d03a"
+  },
+  {
+    "id": 362,
+    "name": "Pearl Earring",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[Guards against Seal]",
+    "source_hash": "8ff26e067cc7459a"
+  },
+  {
+    "id": 363,
+    "name": "Pearl Earring+",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[DEF+50 / AGL+10 / MOV+1 / Guards against Seal]",
+    "source_hash": "77210b4a8cf1d848"
+  },
+  {
+    "id": 364,
+    "name": "Lily Necklace",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[Guards against Confuse]",
+    "source_hash": "e7a65303a53fca52"
+  },
+  {
+    "id": 365,
+    "name": "Lily Necklace+",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[STR+50 / ADF+400 / AGL-5 / Guards against Confuse]",
+    "source_hash": "56246b791b436c37"
+  },
+  {
+    "id": 366,
+    "name": "Feather Brooch",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[Guards against Faint]",
+    "source_hash": "497576a0e8b338c3"
+  },
+  {
+    "id": 367,
+    "name": "Feather Brooch+",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[Various Stats Up / Guards against Faint]",
+    "source_hash": "736ff3fe6f949be4"
+  },
+  {
+    "id": 368,
+    "name": "Skull Pendant",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[Guards against Deathblows]",
+    "source_hash": "8145896f8b48819b"
+  },
+  {
+    "id": 369,
+    "name": "Skull Pendant+",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[ATS+50 / SPD+5 / Guards against Deathblows]",
+    "source_hash": "b93ca55bb05c0db7"
+  },
+  {
+    "id": 370,
+    "name": "T-Anklet",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[Guards against Freeze / Petrify]",
+    "source_hash": "9b71ecb3ac5c4934"
+  },
+  {
+    "id": 371,
+    "name": "T-Anklet+",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[Various Stats Up / Guards against Freeze / Petrify]",
+    "source_hash": "7a677c2c544c5022"
+  },
+  {
+    "id": 372,
+    "name": "Crest Charm",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[Guards against Sleep / Faint]",
+    "source_hash": "08fbf5524603f53b"
+  },
+  {
+    "id": 373,
+    "name": "Crest Charm+",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[ATS+50 / ADF+50 / Guards against Sleep / Faint]",
+    "source_hash": "22e8383ab031874a"
+  },
+  {
+    "id": 374,
+    "name": "Master Beads",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[Guards against Sleep / Confuse]",
+    "source_hash": "8a4b1c26451586d8"
+  },
+  {
+    "id": 375,
+    "name": "Master Beads+",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[DEX+100 / AGL+10 / Guards against Sleep / Confuse]",
+    "source_hash": "8dcda2d95a8e09c6"
+  },
+  {
+    "id": 376,
+    "name": "Tornado Fan",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[Guards against Poison / Freeze]",
+    "source_hash": "bedc8c76a2c31378"
+  },
+  {
+    "id": 377,
+    "name": "Tornado Fan+",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[STR+50 / DEF+50 / Guards against Poison / Freeze]",
+    "source_hash": "ccb690515f2fba92"
+  },
+  {
+    "id": 378,
+    "name": "Moonglasses",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[Guards against Poison / Blind]",
+    "source_hash": "af95de63d2af0b58"
+  },
+  {
+    "id": 379,
+    "name": "Moonglasses+",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[ATS+50 / ADF+400 / Guards against Poison / Blind]",
+    "source_hash": "5c7f99681074b022"
+  },
+  {
+    "id": 380,
+    "name": "Lebensborn",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[Guards against Petrify / Deathblows]",
+    "source_hash": "d4741e8a1662f480"
+  },
+  {
+    "id": 381,
+    "name": "Lebensborn+",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[Various Stats Up / MOV-1 / Guards against Petrify / Deathblows]",
+    "source_hash": "448b24ceead8d870"
+  },
+  {
+    "id": 382,
+    "name": "Vajra",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[DEF+25 / ADF+400 / AGL+10 / Guards against Seal / Mute]",
+    "source_hash": "18a013aef2901861"
+  },
+  {
+    "id": 383,
+    "name": "Vajra+",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[STR+50 / DEF+50 / ADF+800 / AGL+10 / Guards against Seal / Mute]",
+    "source_hash": "7c1ef4a208d12c29"
+  },
+  {
+    "id": 384,
+    "name": "Shine Sphere",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[STR+50 / Guards against Sleep / Blind / Freeze]",
+    "source_hash": "913777bcb97e60ef"
+  },
+  {
+    "id": 385,
+    "name": "Shine Sphere+",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[Various Stats Up / Guards against Sleep / Blind / Freeze]",
+    "source_hash": "352695e2bf2c9a4b"
+  },
+  {
+    "id": 386,
+    "name": "Grail Locket",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[Guards against all abnormal status (except K.O.)]",
+    "source_hash": "de3daba1116cf2ab"
+  },
+  {
+    "id": 387,
+    "name": "Shining Emblem",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[Various Stats Up / Guards against Ailments (except K.O.)]",
+    "source_hash": "736d30a43e2b3c33"
+  },
+  {
+    "id": 388,
+    "name": "Divine Blade's Emblem",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[All Stats Up (except RNG)]",
+    "source_hash": "68842ee671ed1b3e"
+  },
+  {
+    "id": 389,
+    "name": "Bladelord's Emblem",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[All Stats Up (except RNG)]",
+    "source_hash": "6b632207071cb76b"
+  },
+  {
+    "id": 390,
+    "name": "Quinty Ribbon",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[DEF+50 / ATS+50 / ADF+400 / SPD+10 / AGL+10 / MOV+1]",
+    "source_hash": "55b73accc486da87"
+  },
+  {
+    "id": 391,
+    "name": "Quinty Ribbon+1",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[DEF+50 / ATS+100 / ADF+800 / SPD+20 / AGL+20 / MOV+1]",
+    "source_hash": "d7fe4f521f1a1103"
+  },
+  {
+    "id": 392,
+    "name": "Tiger Heart",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[STR+200 / DEF+100 / ATS-100 / ADF-100 / Guards against Seal]",
+    "source_hash": "db4b84e9c125832f"
+  },
+  {
+    "id": 394,
+    "name": "Crimson Eye",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[ATS+300 / ADF+400 / MOV-1 / SPD-5 / Guards against Mute]",
+    "source_hash": "cd595616d7d0b8e4"
+  },
+  {
+    "id": 395,
+    "name": "Fool's Emblem",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[Various Stats Up / Various Stats Down]",
+    "source_hash": "8a5ac158c293a047"
+  },
+  {
+    "id": 396,
+    "name": "Carnelia Bracelet",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[Guards against STR / DEF / ADF Down]",
+    "source_hash": "c1132df3060cd849"
+  },
+  {
+    "id": 397,
+    "name": "Amberl Bracelet",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[Guards against MOV / SPD Down]",
+    "source_hash": "71b8010060fef201"
+  },
+  {
+    "id": 398,
+    "name": "Sapphirl Necklace",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[Guards against Ailments (except K.O.)]",
+    "source_hash": "fe7ef23b608e2750"
+  },
+  {
+    "id": 399,
+    "name": "Brilliant Crown",
+    "category": "accessory",
+    "icon": 13,
+    "limit": 99,
+    "description": "[Guards against Ailments & Stat Down / Various Stats Up]",
+    "source_hash": "c89f8cb89d506ff8"
+  },
+  {
+    "id": 402,
+    "name": "Castel Castella",
+    "category": "food",
+    "icon": 19,
+    "limit": 99,
+    "description": "[Restore 5500 HP / Removes Petrify]",
+    "source_hash": "269cd91ab3742dd1"
+  },
+  {
+    "id": 403,
+    "name": "Egg Salad Sandwich",
+    "category": "food",
+    "icon": 19,
+    "limit": 99,
+    "description": "[Restore 1500 HP]",
+    "source_hash": "578f75f36e48dfd2"
+  },
+  {
+    "id": 404,
+    "name": "Repellent Dish",
+    "category": "food",
+    "icon": 19,
+    "limit": 99,
+    "description": "[Restore 4100 HP / DEF+10%]",
+    "source_hash": "90cbee8ae66e293a"
+  },
+  {
+    "id": 406,
+    "name": "UF Pie",
+    "category": "food",
+    "icon": 19,
+    "limit": 99,
+    "description": "[Restore 8000 HP / Removes Confuse]",
+    "source_hash": "545cbcbde41df462"
+  },
+  {
+    "id": 408,
+    "name": "Extra Spicy Fries",
+    "category": "food",
+    "icon": 19,
+    "limit": 99,
+    "description": "[Restore 2000 HP / Removes Freeze]",
+    "source_hash": "cc78ac41b9cd357d"
+  },
+  {
+    "id": 409,
+    "name": "Swingwich",
+    "category": "food",
+    "icon": 19,
+    "limit": 99,
+    "description": "[Restore 3000 HP / Restore 50 CP]",
+    "source_hash": "d42737500be454fd"
+  },
+  {
+    "id": 410,
+    "name": "Amar Spiritus",
+    "category": "food",
+    "icon": 19,
+    "limit": 99,
+    "description": "[Restore 5500 HP / Removes K.O.]",
+    "source_hash": "66cfa90ac494c2bd"
+  },
+  {
+    "id": 411,
+    "name": "Fresh Water",
+    "category": "food",
+    "icon": 19,
+    "limit": 99,
+    "description": "[Restore 2000 HP / Removes K.O.]",
+    "source_hash": "a20561f929e1c9c0"
+  },
+  {
+    "id": 412,
+    "name": "Brain Roast",
+    "category": "food",
+    "icon": 19,
+    "limit": 99,
+    "description": "[Restore 4000 HP / Removes Sleep]",
+    "source_hash": "7ab586b0e813074b"
+  },
+  {
+    "id": 413,
+    "name": "Tasty Medicine",
+    "category": "food",
+    "icon": 19,
+    "limit": 99,
+    "description": "[Restore 12000 HP / Removes K.O.]",
+    "source_hash": "04efeff1d2d7fb17"
+  },
+  {
+    "id": 418,
+    "name": "Fragrant Juice",
+    "category": "food",
+    "icon": 19,
+    "limit": 99,
+    "description": "[Restore 8000 HP / STR+20% / DEF+20%]",
+    "source_hash": "b43ad9bb6a78f5fa"
+  },
+  {
+    "id": 419,
+    "name": "Spiral Grill",
+    "category": "food",
+    "icon": 19,
+    "limit": 99,
+    "description": "[Restore 8200 HP / Removes Faint / Sleep / Petrify]",
+    "source_hash": "e5e2e7a2e08454e7"
+  },
+  {
+    "id": 420,
+    "name": "Fruity Temptation",
+    "category": "food",
+    "icon": 19,
+    "limit": 99,
+    "description": "[Restore 12000 HP / Removes Abnormal Status]",
+    "source_hash": "694121a75bb77e5d"
+  },
+  {
+    "id": 423,
+    "name": "Springed Egg",
+    "category": "food",
+    "icon": 19,
+    "limit": 99,
+    "description": "[Restore 10000 HP / Removes Poison / Blind / Freeze]",
+    "source_hash": "0e6286ad744e17f4"
+  },
+  {
+    "id": 424,
+    "name": "Napalm Meat",
+    "category": "food",
+    "icon": 19,
+    "limit": 99,
+    "description": "[Restore 16000 HP / DEF+20%]",
+    "source_hash": "7200ce6b05f5858e"
+  },
+  {
+    "id": 425,
+    "name": "Crab Special",
+    "category": "food",
+    "icon": 19,
+    "limit": 99,
+    "description": "[Restore 18000 HP / DEF+20%]",
+    "source_hash": "106b5e1e90ccca12"
+  },
+  {
+    "id": 427,
+    "name": "Plate of Excellence",
+    "category": "food",
+    "icon": 19,
+    "limit": 99,
+    "description": "[Restore 10000 HP / Removes Faint / Sleep / Petrify]",
+    "source_hash": "6547c4de4a7c3df8"
+  },
+  {
+    "id": 428,
+    "name": "Fried Phoenix",
+    "category": "food",
+    "icon": 19,
+    "limit": 99,
+    "description": "[Restore 4000 HP / STR+20%]",
+    "source_hash": "9534297dbaa8d950"
+  },
+  {
+    "id": 436,
+    "name": "Miso Fish",
+    "category": "food",
+    "icon": 19,
+    "limit": 99,
+    "description": "[Restore 5400 HP / Removes Seal]",
+    "source_hash": "c7961f44e1b6d964"
+  },
+  {
+    "id": 437,
+    "name": "Fishy Finale",
+    "category": "food",
+    "icon": 19,
+    "limit": 99,
+    "description": "[Restore 2500 HP / Removes Faint / Sleep / Petrify]",
+    "source_hash": "428ff7e43e7059f9"
+  },
+  {
+    "id": 438,
+    "name": "Fish Skewers",
+    "category": "food",
+    "icon": 19,
+    "limit": 99,
+    "description": "[Restore 14000 HP / SPD+20%]",
+    "source_hash": "371ed3101c60c3fe"
+  },
+  {
+    "id": 440,
+    "name": "Cased-in-Jelly",
+    "category": "food",
+    "icon": 19,
+    "limit": 99,
+    "description": "[Restore 13000 HP / Removes Seal / Mute / Confuse]",
+    "source_hash": "1a6b7abec9249547"
+  },
+  {
+    "id": 441,
+    "name": "Tomato Fondue",
+    "category": "food",
+    "icon": 19,
+    "limit": 99,
+    "description": "[Restore 13000 HP / Removes Poison / Blind / Freeze]",
+    "source_hash": "0326d50294f63375"
+  },
+  {
+    "id": 444,
+    "name": "Fluffy Crepe",
+    "category": "food",
+    "icon": 19,
+    "limit": 99,
+    "description": "[Restore 4300 HP / MOV+1 / SPD+10%]",
+    "source_hash": "a250ba34e3182b88"
+  },
+  {
+    "id": 446,
+    "name": "Triplet Ice",
+    "category": "food",
+    "icon": 19,
+    "limit": 99,
+    "description": "[Restore 8200 HP / Restore 20 CP]",
+    "source_hash": "b04e5d43cbf6a965"
+  },
+  {
+    "id": 452,
+    "name": "Amazing & Sparkling",
+    "category": "food",
+    "icon": 19,
+    "limit": 99,
+    "description": "[Restore 14000 HP / STR+20% / DEF+20%]",
+    "source_hash": "b7c51776d6d0eea4"
+  },
+  {
+    "id": 455,
+    "name": "Beastly Stew",
+    "category": "food",
+    "icon": 19,
+    "limit": 99,
+    "description": "[Restore 12000 HP / Restore 60 CP]",
+    "source_hash": "e6859682ef59bdc8"
+  },
+  {
+    "id": 456,
+    "name": "Wobbly Rainbow",
+    "category": "food",
+    "icon": 19,
+    "limit": 99,
+    "description": "[Restore 24000 HP / Removes K.O.]",
+    "source_hash": "52c605c32804ee57"
+  },
+  {
+    "id": 457,
+    "name": "Blood Extract",
+    "category": "food",
+    "icon": 19,
+    "limit": 99,
+    "description": "[Full HP recovery / Removes Ailments]",
+    "source_hash": "e4bc884e5207e98e"
+  },
+  {
+    "id": 470,
+    "name": "Hot-Hot Potato Fry",
+    "category": "food",
+    "icon": 19,
+    "limit": 99,
+    "description": "[Restore 400 HP / Removes Freeze]",
+    "source_hash": "4ba94a6f9b047904"
+  },
+  {
+    "id": 471,
+    "name": "Sweeeeet Crepe",
+    "category": "food",
+    "icon": 19,
+    "limit": 99,
+    "description": "[Restore 1300 HP / MOV+1 / SPD+10%]",
+    "source_hash": "73cfcd5081b9606a"
+  },
+  {
+    "id": 472,
+    "name": "Flower Milkshake",
+    "category": "food",
+    "icon": 19,
+    "limit": 99,
+    "description": "[Restore 1600 HP / Removes Poison / Blind / Freeze]",
+    "source_hash": "40fd6533ac99978f"
+  },
+  {
+    "id": 473,
+    "name": "Ultima Ice Cream",
+    "category": "food",
+    "icon": 19,
+    "limit": 99,
+    "description": "[Restore 2200 HP / Restore 20 CP]",
+    "source_hash": "3200572251068409"
+  },
+  {
+    "id": 474,
+    "name": "Anarchy Soup",
+    "category": "food",
+    "icon": 19,
+    "limit": 99,
+    "description": "[Restore 2300 HP / Removes Faint / Sleep / Petrify]",
+    "source_hash": "4a73b0b5f0b98d0c"
+  },
+  {
+    "id": 480,
+    "name": "Queenly Cookie",
+    "category": "food",
+    "icon": 22,
+    "limit": 99,
+    "description": "[STR1750 / Area (S)]",
+    "source_hash": "f37199cdcda7745a"
+  },
+  {
+    "id": 483,
+    "name": "Septium Drops",
+    "category": "food",
+    "icon": 22,
+    "limit": 99,
+    "description": "[STR1350 / Area (S) / Random Ailment (50%)]",
+    "source_hash": "d8f6820bebddd2d5"
+  },
+  {
+    "id": 486,
+    "name": "Septium Bullets",
+    "category": "food",
+    "icon": 22,
+    "limit": 99,
+    "description": "[STR2850 / Area (S) / Random Ailment (100%)]",
+    "source_hash": "190795b2907cf743"
+  },
+  {
+    "id": 489,
+    "name": "Sludgy Cookie",
+    "category": "food",
+    "icon": 22,
+    "limit": 99,
+    "description": "[STR2000 / Area (S) / Causes Sleep (100%)]",
+    "source_hash": "4026c2eb9625c7fe"
+  },
+  {
+    "id": 492,
+    "name": "Freezing Meatballs",
+    "category": "food",
+    "icon": 22,
+    "limit": 99,
+    "description": "[STR2550 / Line (Penetrate)]",
+    "source_hash": "826bda20b36d84ce"
+  },
+  {
+    "id": 495,
+    "name": "Bloody Meatballs",
+    "category": "food",
+    "icon": 22,
+    "limit": 99,
+    "description": "[STR3150 / Line (Penetrate) / Causes Faint (100%)]",
+    "source_hash": "eb83ee6808629f98"
+  },
+  {
+    "id": 496,
+    "name": "Knockout Meatballs",
+    "category": "food",
+    "icon": 22,
+    "limit": 99,
+    "description": "[STR900 / Line (Penetrate) / Causes Faint (100%)]",
+    "source_hash": "f43d02aa8c495f23"
+  },
+  {
+    "id": 499,
+    "name": "Curia Balm",
+    "category": "consumable",
+    "icon": 14,
+    "limit": 99,
+    "description": "[Restore 100 HP / Removes Ailments]",
+    "source_hash": "51e2497823917983"
+  },
+  {
+    "id": 501,
+    "name": "Tear Balm",
+    "category": "consumable",
+    "icon": 14,
+    "limit": 99,
+    "description": "[Restore 2000 HP]",
+    "source_hash": "0cc97ca2a9a78b1f"
+  },
+  {
+    "id": 502,
+    "name": "Teara Balm",
+    "category": "consumable",
+    "icon": 14,
+    "limit": 99,
+    "description": "[Restore 5000 HP]",
+    "source_hash": "556ae775a680446f"
+  },
+  {
+    "id": 503,
+    "name": "Tear All Balm",
+    "category": "consumable",
+    "icon": 14,
+    "limit": 99,
+    "description": "[Full HP recovery]",
+    "source_hash": "fee93c2c813ccc83"
+  },
+  {
+    "id": 504,
+    "name": "Purging Balm",
+    "category": "consumable",
+    "icon": 14,
+    "limit": 99,
+    "description": "[Restore 2000 HP / Removes Poison / Seal / Blind]",
+    "source_hash": "1bc6df34bde44c1b"
+  },
+  {
+    "id": 505,
+    "name": "Softening Balm",
+    "category": "consumable",
+    "icon": 14,
+    "limit": 99,
+    "description": "[Restore 2000 HP / Removes Freeze / Petrify]",
+    "source_hash": "ef340fb1c220a381"
+  },
+  {
+    "id": 506,
+    "name": "Insulating Tape",
+    "category": "consumable",
+    "icon": 14,
+    "limit": 99,
+    "description": "[Removes Mute]",
+    "source_hash": "ef4f3db807ef2586"
+  },
+  {
+    "id": 507,
+    "name": "Curia Balm",
+    "category": "consumable",
+    "icon": 14,
+    "limit": 99,
+    "description": "[Restore 2000 HP / Removes Ailments]",
+    "source_hash": "75b4b0f01be7f1bf"
+  },
+  {
+    "id": 508,
+    "name": "Reviving Balm",
+    "category": "consumable",
+    "icon": 14,
+    "limit": 99,
+    "description": "[Removes K.O. / Restore 1000 HP]",
+    "source_hash": "591737628722a4aa"
+  },
+  {
+    "id": 509,
+    "name": "Celestial Balm",
+    "category": "consumable",
+    "icon": 14,
+    "limit": 99,
+    "description": "[Removes K.O. / Full HP recovery]",
+    "source_hash": "10377495e394f70c"
+  },
+  {
+    "id": 510,
+    "name": "EP Charge",
+    "category": "consumable",
+    "icon": 14,
+    "limit": 99,
+    "description": "[Restore 100 EP]",
+    "source_hash": "7df6f718d2a3c264"
+  },
+  {
+    "id": 511,
+    "name": "EP Charge II",
+    "category": "consumable",
+    "icon": 14,
+    "limit": 99,
+    "description": "[Restore 300 EP]",
+    "source_hash": "6936c4c2125dd356"
+  },
+  {
+    "id": 512,
+    "name": "Smelling Salts",
+    "category": "consumable",
+    "icon": 14,
+    "limit": 99,
+    "description": "[Restore 2000 HP / Removes Confuse / Sleep / Faint]",
+    "source_hash": "a8b04e0d97c6c89e"
+  },
+  {
+    "id": 513,
+    "name": "EP Charge III",
+    "category": "consumable",
+    "icon": 14,
+    "limit": 99,
+    "description": "[Restore 500 EP]",
+    "source_hash": "61a3843e4f12dbe4"
+  },
+  {
+    "id": 514,
+    "name": "Tearal Balm",
+    "category": "consumable",
+    "icon": 14,
+    "limit": 99,
+    "description": "[Restore 10000 HP]",
+    "source_hash": "1ea5082713d05d30"
+  },
+  {
+    "id": 515,
+    "name": "Tear Balm",
+    "category": "consumable",
+    "icon": 14,
+    "limit": 99,
+    "description": "[Restore 200 HP]",
+    "source_hash": "b7ec60ef8990aa02"
+  },
+  {
+    "id": 516,
+    "name": "Zeram Capsule",
+    "category": "consumable",
+    "icon": 14,
+    "limit": 99,
+    "description": "[Removes K.O. / Full HP recovery / Restore 200 CP]",
+    "source_hash": "f4c840947cb514cc"
+  },
+  {
+    "id": 517,
+    "name": "Zeram Powder",
+    "category": "consumable",
+    "icon": 14,
+    "limit": 99,
+    "description": "[Removes K.O. / Full HP recovery / Restore 100 CP]",
+    "source_hash": "0faa8d3c527042ad"
+  },
+  {
+    "id": 518,
+    "name": "S-Tablet",
+    "category": "consumable",
+    "icon": 14,
+    "limit": 99,
+    "description": "[Removes Lowered Statuses / Restore 4000 HP]",
+    "source_hash": "af94d3a05ce0fe64"
+  },
+  {
+    "id": 519,
+    "name": "Teara Balm",
+    "category": "consumable",
+    "icon": 14,
+    "limit": 99,
+    "description": "[Restore 2000 HP]",
+    "source_hash": "0cc97ca2a9a78b1f"
+  },
+  {
+    "id": 520,
+    "name": "Junior Bracer Book",
+    "category": "book",
+    "icon": 21,
+    "limit": 0,
+    "description": "Junior bracer records",
+    "source_hash": "dde01a6e34b1430f"
+  },
+  {
+    "id": 522,
+    "name": "Gralsritter Notebook",
+    "category": "book",
+    "icon": 21,
+    "limit": 1,
+    "description": "Gralsritter records",
+    "source_hash": "989a9035da00c20d"
+  },
+  {
+    "id": 525,
+    "name": "Recipe Book",
+    "category": "book",
+    "icon": 21,
+    "limit": 1,
+    "description": "Cooking reference",
+    "source_hash": "15538f06f5cbf969"
+  },
+  {
+    "id": 526,
+    "name": "Fishing Book",
+    "category": "book",
+    "icon": 21,
+    "limit": 0,
+    "description": "Fishing records",
+    "source_hash": "a40806a487714586"
+  },
+  {
+    "id": 527,
+    "name": "Monster Guide",
+    "category": "book",
+    "icon": 21,
+    "limit": 1,
+    "description": "Enemy records",
+    "source_hash": "901b7506fa318c47"
+  },
+  {
+    "id": 529,
+    "name": "Cube",
+    "category": "key",
+    "icon": 16,
+    "limit": 99,
+    "description": "Warp to the garden",
+    "source_hash": "90ec925180f8c9e2"
+  },
+  {
+    "id": 590,
+    "name": "Bamboo Fishing Rod",
+    "category": "other",
+    "icon": 25,
+    "limit": 99,
+    "description": "Basic fishing tackle, limited bait options",
+    "source_hash": "7e9498cf1d8bbd3f"
+  },
+  {
+    "id": 591,
+    "name": "Progress Rod",
+    "category": "other",
+    "icon": 25,
+    "limit": 99,
+    "description": "All-purpose fishing tackle",
+    "source_hash": "315789fbd2a63b5f"
+  },
+  {
+    "id": 592,
+    "name": "Piscis Heart",
+    "category": "other",
+    "icon": 25,
+    "limit": 99,
+    "description": "Light tackle for smaller catches",
+    "source_hash": "ab06b28ab413381a"
+  },
+  {
+    "id": 593,
+    "name": "Lakelord II",
+    "category": "other",
+    "icon": 25,
+    "limit": 99,
+    "description": "Heavy tackle for selected fishing spots",
+    "source_hash": "6e80640af8f48851"
+  },
+  {
+    "id": 594,
+    "name": "Marine Star",
+    "category": "other",
+    "icon": 25,
+    "limit": 99,
+    "description": "Saltwater tackle",
+    "source_hash": "7de31afd2eeaabf2"
+  },
+  {
+    "id": 595,
+    "name": "Metal Rod Trident",
+    "category": "other",
+    "icon": 25,
+    "limit": 99,
+    "description": "Specialized tackle for giant catches",
+    "source_hash": "1432075bc2d84fc1"
+  },
+  {
+    "id": 596,
+    "name": "Aqua Master",
+    "category": "other",
+    "icon": 25,
+    "limit": 99,
+    "description": "Rare fishing tackle",
+    "source_hash": "6239a2e943906be6"
+  },
+  {
+    "id": 600,
+    "name": "HP 1",
+    "category": "quartz",
+    "icon": 90,
+    "limit": 99,
+    "description": "Quartz · Max HP+3%",
+    "source_hash": "7afcc67fff6871ab"
+  },
+  {
+    "id": 601,
+    "name": "HP 2",
+    "category": "quartz",
+    "icon": 90,
+    "limit": 99,
+    "description": "Quartz · Max HP+6%",
+    "source_hash": "a26c40f3add7b52d"
+  },
+  {
+    "id": 602,
+    "name": "HP 3",
+    "category": "quartz",
+    "icon": 90,
+    "limit": 99,
+    "description": "Quartz · Max HP+9%",
+    "source_hash": "7359e3a3bf4502fe"
+  },
+  {
+    "id": 603,
+    "name": "EP 1",
+    "category": "quartz",
+    "icon": 95,
+    "limit": 99,
+    "description": "Quartz · Max EP+3%",
+    "source_hash": "a913352d8ec43dff"
+  },
+  {
+    "id": 604,
+    "name": "EP 2",
+    "category": "quartz",
+    "icon": 95,
+    "limit": 99,
+    "description": "Quartz · Max EP+6%",
+    "source_hash": "bc5c6b1c78500321"
+  },
+  {
+    "id": 605,
+    "name": "EP 3",
+    "category": "quartz",
+    "icon": 95,
+    "limit": 99,
+    "description": "Quartz · Max EP+9%",
+    "source_hash": "7896d3366dccaba2"
+  },
+  {
+    "id": 606,
+    "name": "Attack 1",
+    "category": "quartz",
+    "icon": 91,
+    "limit": 99,
+    "description": "Quartz · STR+3% / DEF-1%",
+    "source_hash": "73638c827c51ce78"
+  },
+  {
+    "id": 607,
+    "name": "Attack 2",
+    "category": "quartz",
+    "icon": 91,
+    "limit": 99,
+    "description": "Quartz · STR+6% / DEF-3%",
+    "source_hash": "2cf85b5b28ac7f5f"
+  },
+  {
+    "id": 608,
+    "name": "Attack 3",
+    "category": "quartz",
+    "icon": 91,
+    "limit": 99,
+    "description": "Quartz · STR+9% / DEF-5%",
+    "source_hash": "42c60aade266f991"
+  },
+  {
+    "id": 609,
+    "name": "Defense 1",
+    "category": "quartz",
+    "icon": 89,
+    "limit": 99,
+    "description": "Quartz · DEF+3% / STR-1%",
+    "source_hash": "e6e00ff241bee0bd"
+  },
+  {
+    "id": 610,
+    "name": "Defense 2",
+    "category": "quartz",
+    "icon": 89,
+    "limit": 99,
+    "description": "Quartz · DEF+6% / STR-3%",
+    "source_hash": "531973b4c0ecaa83"
+  },
+  {
+    "id": 611,
+    "name": "Defense 3",
+    "category": "quartz",
+    "icon": 89,
+    "limit": 99,
+    "description": "Quartz · DEF+9% / STR-5%",
+    "source_hash": "c5a8954a73c14012"
+  },
+  {
+    "id": 612,
+    "name": "Mind 1",
+    "category": "quartz",
+    "icon": 90,
+    "limit": 99,
+    "description": "Quartz · ATS+3% / ADF-1",
+    "source_hash": "ddb9a391cd8ae870"
+  },
+  {
+    "id": 613,
+    "name": "Mind 2",
+    "category": "quartz",
+    "icon": 90,
+    "limit": 99,
+    "description": "Quartz · ATS+6% / ADF-2",
+    "source_hash": "c5e0c1500e70124f"
+  },
+  {
+    "id": 614,
+    "name": "Mind 3",
+    "category": "quartz",
+    "icon": 90,
+    "limit": 99,
+    "description": "Quartz · ATS+9% / ADF-3",
+    "source_hash": "0e1969fe95faf2b5"
+  },
+  {
+    "id": 615,
+    "name": "Shield 1",
+    "category": "quartz",
+    "icon": 92,
+    "limit": 99,
+    "description": "Quartz · ADF+30 / ATS-1%",
+    "source_hash": "7e16466bf530bcf7"
+  },
+  {
+    "id": 616,
+    "name": "Shield 2",
+    "category": "quartz",
+    "icon": 92,
+    "limit": 99,
+    "description": "Quartz · ADF+40 / ATS-3%",
+    "source_hash": "fa7b7dc9fee19a6b"
+  },
+  {
+    "id": 617,
+    "name": "Shield 3",
+    "category": "quartz",
+    "icon": 92,
+    "limit": 99,
+    "description": "Quartz · ADF+50 / ATS-5%",
+    "source_hash": "bcff334bc1a04eaa"
+  },
+  {
+    "id": 618,
+    "name": "Hit 1",
+    "category": "quartz",
+    "icon": 95,
+    "limit": 99,
+    "description": "Quartz · DEX+5 / AGL-1",
+    "source_hash": "e13e9769b687cd7a"
+  },
+  {
+    "id": 619,
+    "name": "Hit 2",
+    "category": "quartz",
+    "icon": 95,
+    "limit": 99,
+    "description": "Quartz · DEX+10 / AGL-2",
+    "source_hash": "47b83a138604c15f"
+  },
+  {
+    "id": 620,
+    "name": "Hit 3",
+    "category": "quartz",
+    "icon": 95,
+    "limit": 99,
+    "description": "Quartz · DEX+15 / AGL-3",
+    "source_hash": "c54c397b3fd9ca71"
+  },
+  {
+    "id": 621,
+    "name": "Evade 1",
+    "category": "quartz",
+    "icon": 92,
+    "limit": 99,
+    "description": "Quartz · AGL+1",
+    "source_hash": "ceeb89ee137ce8c2"
+  },
+  {
+    "id": 622,
+    "name": "Evade 2",
+    "category": "quartz",
+    "icon": 92,
+    "limit": 99,
+    "description": "Quartz · AGL+2",
+    "source_hash": "d38f392eaf97dfe2"
+  },
+  {
+    "id": 623,
+    "name": "Evade 3",
+    "category": "quartz",
+    "icon": 92,
+    "limit": 99,
+    "description": "Quartz · AGL+3",
+    "source_hash": "42750835c9e7a165"
+  },
+  {
+    "id": 624,
+    "name": "Move 1",
+    "category": "quartz",
+    "icon": 94,
+    "limit": 99,
+    "description": "Quartz · MOV+1",
+    "source_hash": "bf62b975b9ec1591"
+  },
+  {
+    "id": 625,
+    "name": "Move 2",
+    "category": "quartz",
+    "icon": 94,
+    "limit": 99,
+    "description": "Quartz · MOV+2",
+    "source_hash": "71a19828f2fe2bc8"
+  },
+  {
+    "id": 626,
+    "name": "Move 3",
+    "category": "quartz",
+    "icon": 94,
+    "limit": 99,
+    "description": "Quartz · MOV+3",
+    "source_hash": "78ef34a14b3b67b5"
+  },
+  {
+    "id": 627,
+    "name": "Action 1",
+    "category": "quartz",
+    "icon": 93,
+    "limit": 99,
+    "description": "Quartz · SPD+10%",
+    "source_hash": "f5cbfdd1b5178619"
+  },
+  {
+    "id": 628,
+    "name": "Action 2",
+    "category": "quartz",
+    "icon": 93,
+    "limit": 99,
+    "description": "Quartz · SPD+20%",
+    "source_hash": "df411ccfe096ccf5"
+  },
+  {
+    "id": 629,
+    "name": "Action 3",
+    "category": "quartz",
+    "icon": 93,
+    "limit": 99,
+    "description": "Quartz · SPD+30%",
+    "source_hash": "d405355294b2dcb7"
+  },
+  {
+    "id": 630,
+    "name": "Range 1",
+    "category": "quartz",
+    "icon": 94,
+    "limit": 99,
+    "description": "Quartz · Arts range +1",
+    "source_hash": "285b4714ae8f32c3"
+  },
+  {
+    "id": 631,
+    "name": "Range 2",
+    "category": "quartz",
+    "icon": 94,
+    "limit": 99,
+    "description": "Quartz · Arts range +2",
+    "source_hash": "a9101b5d89d59fcd"
+  },
+  {
+    "id": 637,
+    "name": "Poison",
+    "category": "quartz",
+    "icon": 89,
+    "limit": 99,
+    "description": "Quartz · Poison chance · 10%",
+    "source_hash": "fed4ac6ac0fc9737"
+  },
+  {
+    "id": 638,
+    "name": "Freeze",
+    "category": "quartz",
+    "icon": 90,
+    "limit": 99,
+    "description": "Quartz · Freeze chance · 10%",
+    "source_hash": "d350ab69fd85c979"
+  },
+  {
+    "id": 639,
+    "name": "Petrify",
+    "category": "quartz",
+    "icon": 89,
+    "limit": 99,
+    "description": "Quartz · Petrify chance · 10%",
+    "source_hash": "e6c30597b5f3d4d1"
+  },
+  {
+    "id": 640,
+    "name": "Sleep",
+    "category": "quartz",
+    "icon": 92,
+    "limit": 99,
+    "description": "Quartz · Sleep chance · 10%",
+    "source_hash": "046b8e5667eb107c"
+  },
+  {
+    "id": 641,
+    "name": "Mute",
+    "category": "quartz",
+    "icon": 89,
+    "limit": 99,
+    "description": "Quartz · Mute chance · 10%",
+    "source_hash": "1a597f11f34e4c3c"
+  },
+  {
+    "id": 642,
+    "name": "Blind",
+    "category": "quartz",
+    "icon": 93,
+    "limit": 99,
+    "description": "Quartz · Blind chance · 10%",
+    "source_hash": "8373259e9ec8d985"
+  },
+  {
+    "id": 643,
+    "name": "Seal",
+    "category": "quartz",
+    "icon": 91,
+    "limit": 99,
+    "description": "Quartz · Seal chance · 10%",
+    "source_hash": "842a857ab8303996"
+  },
+  {
+    "id": 644,
+    "name": "Confuse",
+    "category": "quartz",
+    "icon": 95,
+    "limit": 99,
+    "description": "Quartz · Confuse chance · 10%",
+    "source_hash": "f3cf9f0f37e4649b"
+  },
+  {
+    "id": 645,
+    "name": "Strike",
+    "category": "quartz",
+    "icon": 94,
+    "limit": 99,
+    "description": "Quartz · Critical hit chance · 10%",
+    "source_hash": "f02a5e369764c6f6"
+  },
+  {
+    "id": 646,
+    "name": "Deathblow 1",
+    "category": "quartz",
+    "icon": 93,
+    "limit": 99,
+    "description": "Quartz · Instant KO chance · 10%",
+    "source_hash": "a2db552a2e94c144"
+  },
+  {
+    "id": 647,
+    "name": "Deathblow 2",
+    "category": "quartz",
+    "icon": 93,
+    "limit": 99,
+    "description": "Quartz · Instant KO · 100% · breaks on use",
+    "source_hash": "5c04763438c5fbfb"
+  },
+  {
+    "id": 650,
+    "name": "Phys Reflect",
+    "category": "quartz",
+    "icon": 93,
+    "limit": 0,
+    "description": "Monster Only: Phys Reflect",
+    "source_hash": "ae5246c79f717853"
+  },
+  {
+    "id": 651,
+    "name": "Mag Reflect",
+    "category": "quartz",
+    "icon": 93,
+    "limit": 0,
+    "description": "Monster Only: Mag Reflect",
+    "source_hash": "d2a7714e14e095de"
+  },
+  {
+    "id": 654,
+    "name": "Phys Absorb",
+    "category": "quartz",
+    "icon": 89,
+    "limit": 0,
+    "description": "Monster Only: Phys Absorb",
+    "source_hash": "cdf1978f42141a70"
+  },
+  {
+    "id": 655,
+    "name": "Mag Absorb",
+    "category": "quartz",
+    "icon": 89,
+    "limit": 0,
+    "description": "Monster Only: Mag Absorb",
+    "source_hash": "3f084536c7b0904f"
+  },
+  {
+    "id": 657,
+    "name": "Information",
+    "category": "quartz",
+    "icon": 95,
+    "limit": 99,
+    "description": "Quartz · Inspect enemy status",
+    "source_hash": "b29b1261bfcf0378"
+  },
+  {
+    "id": 658,
+    "name": "Mirror",
+    "category": "quartz",
+    "icon": 91,
+    "limit": 99,
+    "description": "Quartz · Reflect physical · 50% · Max HP-20%",
+    "source_hash": "f154d4b891bf0909"
+  },
+  {
+    "id": 659,
+    "name": "Reflect",
+    "category": "quartz",
+    "icon": 90,
+    "limit": 99,
+    "description": "Quartz · Reflect magic · 50% · EP-30%",
+    "source_hash": "8ff69bbb9cf52340"
+  },
+  {
+    "id": 660,
+    "name": "HP 4",
+    "category": "quartz",
+    "icon": 90,
+    "limit": 99,
+    "description": "Quartz · Max HP+12%",
+    "source_hash": "dcc9e0e7f47869cf"
+  },
+  {
+    "id": 661,
+    "name": "Water Gem",
+    "category": "quartz",
+    "icon": 90,
+    "limit": 99,
+    "description": "Quartz · Max HP+15% (HP 5)",
+    "source_hash": "6c213c76f553bbe2"
+  },
+  {
+    "id": 662,
+    "name": "EP 4",
+    "category": "quartz",
+    "icon": 95,
+    "limit": 99,
+    "description": "Quartz · Max EP+12%",
+    "source_hash": "1d51693f747e9bde"
+  },
+  {
+    "id": 663,
+    "name": "Silver Gem",
+    "category": "quartz",
+    "icon": 95,
+    "limit": 99,
+    "description": "Quartz · Max EP+15% (EP 5)",
+    "source_hash": "d80f0a8a057512c0"
+  },
+  {
+    "id": 664,
+    "name": "Attack 4",
+    "category": "quartz",
+    "icon": 91,
+    "limit": 99,
+    "description": "Quartz · STR+12% / DEF-7%",
+    "source_hash": "5b97fc1e0dbd30d1"
+  },
+  {
+    "id": 665,
+    "name": "Ruby Gem",
+    "category": "quartz",
+    "icon": 91,
+    "limit": 99,
+    "description": "Quartz · STR+15% / DEF-9% (Attack 5)",
+    "source_hash": "7e2f082c3bd9a800"
+  },
+  {
+    "id": 666,
+    "name": "Defense 4",
+    "category": "quartz",
+    "icon": 89,
+    "limit": 99,
+    "description": "Quartz · DEF+12% / STR-7%",
+    "source_hash": "719a04b4ddc6ecb7"
+  },
+  {
+    "id": 667,
+    "name": "Topaz Gem",
+    "category": "quartz",
+    "icon": 89,
+    "limit": 99,
+    "description": "Quartz · DEF+15% / STR-9% (Defense 5)",
+    "source_hash": "7293e74e9b2b677c"
+  },
+  {
+    "id": 668,
+    "name": "Mind 4",
+    "category": "quartz",
+    "icon": 90,
+    "limit": 99,
+    "description": "Quartz · ATS+12% / ADF-4",
+    "source_hash": "c05a3903b01c92ca"
+  },
+  {
+    "id": 669,
+    "name": "Sapphire Gem",
+    "category": "quartz",
+    "icon": 90,
+    "limit": 99,
+    "description": "Quartz · ATS+15% / ADF-5 (Mind 5)",
+    "source_hash": "d9fb1559205b1525"
+  },
+  {
+    "id": 670,
+    "name": "Shield 4",
+    "category": "quartz",
+    "icon": 92,
+    "limit": 99,
+    "description": "Quartz · ADF+75 / ATS-7%",
+    "source_hash": "7754e6f0f250fff4"
+  },
+  {
+    "id": 671,
+    "name": "Emerald Gem",
+    "category": "quartz",
+    "icon": 92,
+    "limit": 99,
+    "description": "Quartz · ADF+150 / ATS-9% (Shield 5)",
+    "source_hash": "9f362e02b748118c"
+  },
+  {
+    "id": 672,
+    "name": "Hit 4",
+    "category": "quartz",
+    "icon": 95,
+    "limit": 99,
+    "description": "Quartz · DEX+20 / AGL-4",
+    "source_hash": "4c8377c6e912ec3e"
+  },
+  {
+    "id": 673,
+    "name": "Mirage Gem",
+    "category": "quartz",
+    "icon": 95,
+    "limit": 99,
+    "description": "Quartz · DEX+25 / AGL-5 (Hit 5)",
+    "source_hash": "4d5919c78fc5f10b"
+  },
+  {
+    "id": 674,
+    "name": "Evade 4",
+    "category": "quartz",
+    "icon": 92,
+    "limit": 99,
+    "description": "Quartz · AGL+4",
+    "source_hash": "2ff65c5bcc10b792"
+  },
+  {
+    "id": 675,
+    "name": "Wind Gem",
+    "category": "quartz",
+    "icon": 92,
+    "limit": 99,
+    "description": "Quartz · AGL+5 (Evade 5)",
+    "source_hash": "6d0838241fe706e3"
+  },
+  {
+    "id": 678,
+    "name": "Action 4",
+    "category": "quartz",
+    "icon": 93,
+    "limit": 99,
+    "description": "Quartz · SPD+40% / MOV-1",
+    "source_hash": "c60cf5fabf559a28"
+  },
+  {
+    "id": 679,
+    "name": "Onyx Gem",
+    "category": "quartz",
+    "icon": 93,
+    "limit": 99,
+    "description": "Quartz · SPD+50% / MOV-2 (Action 5)",
+    "source_hash": "91f820c19dc67049"
+  },
+  {
+    "id": 680,
+    "name": "Guaranteed Death",
+    "category": "quartz",
+    "icon": 91,
+    "limit": 0,
+    "description": "Quartz · Debug effect · Death",
+    "source_hash": "00ca3886bac6411c"
+  },
+  {
+    "id": 681,
+    "name": "Guaranteed Critical",
+    "category": "quartz",
+    "icon": 91,
+    "limit": 0,
+    "description": "Quartz · Debug effect · Critical",
+    "source_hash": "8524e31137c78c6e"
+  },
+  {
+    "id": 682,
+    "name": "Guaranteed Poison",
+    "category": "quartz",
+    "icon": 91,
+    "limit": 0,
+    "description": "Quartz · Debug effect · Poison",
+    "source_hash": "2cdb61ffc2458b03"
+  },
+  {
+    "id": 683,
+    "name": "Guaranteed Freeze",
+    "category": "quartz",
+    "icon": 91,
+    "limit": 0,
+    "description": "Quartz · Debug effect · Freeze",
+    "source_hash": "b8dbcdaecd7c8fa8"
+  },
+  {
+    "id": 684,
+    "name": "Guaranteed Petrify",
+    "category": "quartz",
+    "icon": 91,
+    "limit": 0,
+    "description": "Quartz · Debug effect · Petrify",
+    "source_hash": "afafdf1f9cad5d75"
+  },
+  {
+    "id": 685,
+    "name": "Guaranteed Sleep",
+    "category": "quartz",
+    "icon": 91,
+    "limit": 0,
+    "description": "Quartz · Debug effect · Sleep",
+    "source_hash": "b2a3d7b17fd8dc19"
+  },
+  {
+    "id": 686,
+    "name": "Guaranteed Mute",
+    "category": "quartz",
+    "icon": 91,
+    "limit": 0,
+    "description": "Quartz · Debug effect · Mute",
+    "source_hash": "ab142df6067ffd22"
+  },
+  {
+    "id": 687,
+    "name": "Guaranteed Blind",
+    "category": "quartz",
+    "icon": 90,
+    "limit": 0,
+    "description": "Quartz · Debug effect · Blind",
+    "source_hash": "0d6bb6c3567a6093"
+  },
+  {
+    "id": 688,
+    "name": "Guaranteed Seal",
+    "category": "quartz",
+    "icon": 90,
+    "limit": 0,
+    "description": "Quartz · Debug effect · Seal",
+    "source_hash": "53c5644a6e06e42f"
+  },
+  {
+    "id": 689,
+    "name": "Guaranteed Confuse",
+    "category": "quartz",
+    "icon": 90,
+    "limit": 0,
+    "description": "Quartz · Debug effect · Confuse",
+    "source_hash": "ea857ffc9ee12454"
+  },
+  {
+    "id": 690,
+    "name": "Guaranteed Faint",
+    "category": "quartz",
+    "icon": 89,
+    "limit": 0,
+    "description": "Quartz · Debug effect · Faint",
+    "source_hash": "ef471c9d90f4b80a"
+  },
+  {
+    "id": 705,
+    "name": "Impede 1",
+    "category": "quartz",
+    "icon": 92,
+    "limit": 99,
+    "description": "Quartz · Interrupt arts and crafts · 10%",
+    "source_hash": "65322fce0bba9069"
+  },
+  {
+    "id": 706,
+    "name": "Impede 2",
+    "category": "quartz",
+    "icon": 92,
+    "limit": 99,
+    "description": "Quartz · Interrupt arts and crafts · 15%",
+    "source_hash": "cc7ef4fd3107c9b9"
+  },
+  {
+    "id": 707,
+    "name": "Impede 3",
+    "category": "quartz",
+    "icon": 92,
+    "limit": 99,
+    "description": "Quartz · Interrupt arts and crafts · 20%",
+    "source_hash": "8bc27893e9c4d326"
+  },
+  {
+    "id": 708,
+    "name": "Impede 4",
+    "category": "quartz",
+    "icon": 92,
+    "limit": 99,
+    "description": "Quartz · Interrupt arts and crafts · 25%",
+    "source_hash": "b05480ef1f498d47"
+  },
+  {
+    "id": 709,
+    "name": "Wood Gem",
+    "category": "quartz",
+    "icon": 92,
+    "limit": 99,
+    "description": "Quartz · Interrupt arts and crafts · 30% (Impede 5)",
+    "source_hash": "601b800bd98840b9"
+  },
+  {
+    "id": 710,
+    "name": "Cast 1",
+    "category": "quartz",
+    "icon": 93,
+    "limit": 99,
+    "description": "Quartz · Shorter casting time",
+    "source_hash": "49a09baf206b4f58"
+  },
+  {
+    "id": 711,
+    "name": "Cast 2",
+    "category": "quartz",
+    "icon": 93,
+    "limit": 99,
+    "description": "Quartz · Much shorter casting time",
+    "source_hash": "5a37091d955f6609"
+  },
+  {
+    "id": 712,
+    "name": "EP Cut 1",
+    "category": "quartz",
+    "icon": 94,
+    "limit": 99,
+    "description": "Quartz · Arts cost −10%",
+    "source_hash": "33bde116842654a0"
+  },
+  {
+    "id": 713,
+    "name": "EP Cut 2",
+    "category": "quartz",
+    "icon": 94,
+    "limit": 99,
+    "description": "Quartz · Arts cost −20%",
+    "source_hash": "1d28ca5eb773de15"
+  },
+  {
+    "id": 714,
+    "name": "EP Cut 3",
+    "category": "quartz",
+    "icon": 94,
+    "limit": 99,
+    "description": "Quartz · Arts cost −30%",
+    "source_hash": "b56b408880899ed4"
+  },
+  {
+    "id": 715,
+    "name": "EP Cut 4",
+    "category": "quartz",
+    "icon": 94,
+    "limit": 99,
+    "description": "Quartz · Arts cost −40%",
+    "source_hash": "54ab47b8d035f653"
+  },
+  {
+    "id": 716,
+    "name": "Gold Gem",
+    "category": "quartz",
+    "icon": 94,
+    "limit": 99,
+    "description": "Quartz · Arts cost −50% (EP Cut 5)",
+    "source_hash": "51851dabd328e795"
+  },
+  {
+    "id": 717,
+    "name": "Falcon Eye",
+    "category": "quartz",
+    "icon": 94,
+    "limit": 99,
+    "description": "Quartz · Minimap · enemies",
+    "source_hash": "5fb7947f03b648e2"
+  },
+  {
+    "id": 718,
+    "name": "Detection",
+    "category": "quartz",
+    "icon": 95,
+    "limit": 99,
+    "description": "Quartz · Minimap · treasure",
+    "source_hash": "3277c1303c29b010"
+  },
+  {
+    "id": 719,
+    "name": "Memory",
+    "category": "quartz",
+    "icon": 93,
+    "limit": 99,
+    "description": "Quartz · Minimap · doors",
+    "source_hash": "0f15d37a67987a3d"
+  },
+  {
+    "id": 720,
+    "name": "Scent",
+    "category": "quartz",
+    "icon": 92,
+    "limit": 99,
+    "description": "Quartz · Attract nearby enemies",
+    "source_hash": "cf6dd75b1ce00727"
+  },
+  {
+    "id": 721,
+    "name": "Eagle Eye",
+    "category": "quartz",
+    "icon": 94,
+    "limit": 99,
+    "description": "Quartz · Spot distant enemies",
+    "source_hash": "9d2130e21c8ceb6b"
+  },
+  {
+    "id": 722,
+    "name": "Haze",
+    "category": "quartz",
+    "icon": 95,
+    "limit": 99,
+    "description": "Quartz · Avoid enemy detection",
+    "source_hash": "75194f05df755689"
+  },
+  {
+    "id": 723,
+    "name": "Cloak",
+    "category": "quartz",
+    "icon": 95,
+    "limit": 99,
+    "description": "Quartz · Disable encounters",
+    "source_hash": "063aa0ab345f6567"
+  },
+  {
+    "id": 724,
+    "name": "Heal",
+    "category": "quartz",
+    "icon": 90,
+    "limit": 99,
+    "description": "Quartz · Restore HP on foot",
+    "source_hash": "54ed1892af316b15"
+  },
+  {
+    "id": 725,
+    "name": "Septium Vein",
+    "category": "quartz",
+    "icon": 89,
+    "limit": 99,
+    "description": "Quartz · All sepith drops +1–2",
+    "source_hash": "311539f0c19cfe43"
+  },
+  {
+    "id": 726,
+    "name": "Heaven's Eye",
+    "category": "quartz",
+    "icon": 94,
+    "limit": 99,
+    "description": "Quartz · Eagle Eye + Information",
+    "source_hash": "fd8a4de7423eb482"
+  },
+  {
+    "id": 727,
+    "name": "Yin-Yang",
+    "category": "quartz",
+    "icon": 90,
+    "limit": 99,
+    "description": "Quartz · Haze + Heal",
+    "source_hash": "fa64d4b8e94f891d"
+  },
+  {
+    "id": 728,
+    "name": "Absorb",
+    "category": "quartz",
+    "icon": 92,
+    "limit": 99,
+    "description": "Quartz · Recover 2% of max HP per kill",
+    "source_hash": "cd97a531ee060d48"
+  },
+  {
+    "id": 729,
+    "name": "Luck",
+    "category": "quartz",
+    "icon": 93,
+    "limit": 99,
+    "description": "Quartz · Item drop rate +30%",
+    "source_hash": "b1a5034a64f08c53"
+  },
+  {
+    "id": 730,
+    "name": "Ingenuity",
+    "category": "quartz",
+    "icon": 91,
+    "limit": 99,
+    "description": "Quartz · Restore EP on foot",
+    "source_hash": "6dbdb6a0f990093d"
+  },
+  {
+    "id": 731,
+    "name": "Poison 2",
+    "category": "quartz",
+    "icon": 89,
+    "limit": 99,
+    "description": "Quartz · Poison chance · 20%",
+    "source_hash": "c4d8642aeac21bf9"
+  },
+  {
+    "id": 732,
+    "name": "Freeze 2",
+    "category": "quartz",
+    "icon": 90,
+    "limit": 99,
+    "description": "Quartz · Freeze chance · 20%",
+    "source_hash": "0ddd39ad1b57cbcf"
+  },
+  {
+    "id": 733,
+    "name": "Petrify 2",
+    "category": "quartz",
+    "icon": 89,
+    "limit": 99,
+    "description": "Quartz · Petrify chance · 20%",
+    "source_hash": "bdcca5a9ccb4e049"
+  },
+  {
+    "id": 734,
+    "name": "Sleep 2",
+    "category": "quartz",
+    "icon": 92,
+    "limit": 99,
+    "description": "Quartz · Sleep chance · 20%",
+    "source_hash": "84cc7590870b2c4d"
+  },
+  {
+    "id": 735,
+    "name": "Mute 2",
+    "category": "quartz",
+    "icon": 89,
+    "limit": 99,
+    "description": "Quartz · Mute chance · 20%",
+    "source_hash": "0da29e44f29d144c"
+  },
+  {
+    "id": 736,
+    "name": "Blind 2",
+    "category": "quartz",
+    "icon": 93,
+    "limit": 99,
+    "description": "Quartz · Blind chance · 20%",
+    "source_hash": "540c2f69771a677a"
+  },
+  {
+    "id": 737,
+    "name": "Seal 2",
+    "category": "quartz",
+    "icon": 91,
+    "limit": 99,
+    "description": "Quartz · Seal chance · 20%",
+    "source_hash": "bc175d5bf49ee0c7"
+  },
+  {
+    "id": 738,
+    "name": "Confuse 2",
+    "category": "quartz",
+    "icon": 95,
+    "limit": 99,
+    "description": "Quartz · Confuse chance · 20%",
+    "source_hash": "ea335b720bd68aac"
+  },
+  {
+    "id": 739,
+    "name": "Strike 2",
+    "category": "quartz",
+    "icon": 94,
+    "limit": 99,
+    "description": "Quartz · Critical hit chance · 20%",
+    "source_hash": "74588dca2969eb49"
+  },
+  {
+    "id": 740,
+    "name": "Death",
+    "category": "quartz",
+    "icon": 93,
+    "limit": 99,
+    "description": "Quartz · Instant KO chance · 20%",
+    "source_hash": "211977f92bd2f1af"
+  },
+  {
+    "id": 741,
+    "name": "Physical",
+    "category": "quartz",
+    "icon": 91,
+    "limit": 99,
+    "description": "Quartz · Physical damage ↓ · magic damage ↑",
+    "source_hash": "83b46a64408ec9a9"
+  },
+  {
+    "id": 742,
+    "name": "Spiritual",
+    "category": "quartz",
+    "icon": 90,
+    "limit": 99,
+    "description": "Quartz · Magic damage ↓ · physical damage ↑",
+    "source_hash": "6724293a5d716a97"
+  },
+  {
+    "id": 743,
+    "name": "Soul",
+    "category": "quartz",
+    "icon": 89,
+    "limit": 99,
+    "description": "Quartz · EP → CP in combat",
+    "source_hash": "018dd4c789e489c3"
+  },
+  {
+    "id": 744,
+    "name": "Nothingness",
+    "category": "quartz",
+    "icon": 95,
+    "limit": 99,
+    "description": "Quartz · Guaranteed random ailment",
+    "source_hash": "1f3d4c7d45df4837"
+  },
+  {
+    "id": 745,
+    "name": "Swiftness",
+    "category": "quartz",
+    "icon": 92,
+    "limit": 99,
+    "description": "Quartz · Start battles with an advantage",
+    "source_hash": "c28ca72001a26bd9"
+  },
+  {
+    "id": 746,
+    "name": "Carnage",
+    "category": "quartz",
+    "icon": 91,
+    "limit": 99,
+    "description": "Quartz · STR+20% / DEF-20%",
+    "source_hash": "5b44e10ccffb6b33"
+  },
+  {
+    "id": 747,
+    "name": "Covert",
+    "category": "quartz",
+    "icon": 95,
+    "limit": 99,
+    "description": "Quartz · Haze + Information",
+    "source_hash": "74c55c7ac86ba1ae"
+  },
+  {
+    "id": 748,
+    "name": "Ingenuity 2",
+    "category": "quartz",
+    "icon": 91,
+    "limit": 99,
+    "description": "Quartz · Restore EP on foot and in combat",
+    "source_hash": "9ae90270ae2616c4"
+  },
+  {
+    "id": 749,
+    "name": "Divine Eye",
+    "category": "quartz",
+    "icon": 92,
+    "limit": 99,
+    "description": "Quartz · Scent + Eagle Eye + Information + Septium Vein + Luck",
+    "source_hash": "c58527a17cbbee8a"
+  },
+  {
+    "id": 750,
+    "name": "Time Gem",
+    "category": "quartz",
+    "icon": 93,
+    "limit": 99,
+    "description": "Quartz · STR-20%, DEF-20%, ATS-15% (Cast 3)",
+    "source_hash": "14db80842f29d9d7"
+  },
+  {
+    "id": 805,
+    "name": "ID Card",
+    "category": "key",
+    "icon": 16,
+    "limit": 1,
+    "description": "Level 1 shutter access",
+    "source_hash": "98cfb0d22f4cee99"
+  },
+  {
+    "id": 806,
+    "name": "Liberl News - Special",
+    "category": "book",
+    "icon": 21,
+    "limit": 1,
+    "description": "Newspaper · Fall of the flying city",
+    "source_hash": "6db73d4c051b7aa0"
+  },
+  {
+    "id": 807,
+    "name": "ID Card 2",
+    "category": "key",
+    "icon": 16,
+    "limit": 1,
+    "description": "Level 2 shutter access",
+    "source_hash": "5aa7fe436e382291"
+  },
+  {
+    "id": 808,
+    "name": "Cube",
+    "category": "key",
+    "icon": 16,
+    "limit": 1,
+    "description": "Valleria Lake artifact · inactive",
+    "source_hash": "62ae406c1012eebe"
+  },
+  {
+    "id": 809,
+    "name": "Bobcat's Key",
+    "category": "key",
+    "icon": 16,
+    "limit": 1,
+    "description": "Found in a Grancel storehouse",
+    "source_hash": "e830d485c174eb6e"
+  },
+  {
+    "id": 810,
+    "name": "Treasury Key",
+    "category": "key",
+    "icon": 16,
+    "limit": 1,
+    "description": "Grancel Castle treasury access",
+    "source_hash": "556b87ccff2710e9"
+  },
+  {
+    "id": 811,
+    "name": "Liberl Kingdom Map",
+    "category": "book",
+    "icon": 21,
+    "limit": 1,
+    "description": "Regional navigation",
+    "source_hash": "b76fdd611613ebf3"
+  },
+  {
+    "id": 812,
+    "name": "Map of Le Locle",
+    "category": "book",
+    "icon": 21,
+    "limit": 1,
+    "description": "Partial map · lodge and channel",
+    "source_hash": "1fc4a1f48fa9a887"
+  },
+  {
+    "id": 813,
+    "name": "Map of Le Locle",
+    "category": "book",
+    "icon": 21,
+    "limit": 1,
+    "description": "Partial map · includes forest",
+    "source_hash": "71dbef87d8de9ae7"
+  },
+  {
+    "id": 814,
+    "name": "Map of Le Locle",
+    "category": "book",
+    "icon": 21,
+    "limit": 1,
+    "description": "Training grounds overview",
+    "source_hash": "f5260b32d1d18539"
+  },
+  {
+    "id": 815,
+    "name": "Red Cardkey",
+    "category": "key",
+    "icon": 16,
+    "limit": 1,
+    "description": "Lakeside Laboratory access card",
+    "source_hash": "3ffa840befbe05d2"
+  },
+  {
+    "id": 816,
+    "name": "Green Cardkey",
+    "category": "key",
+    "icon": 16,
+    "limit": 1,
+    "description": "Lakeside Laboratory access card",
+    "source_hash": "05d2221daaa6782e"
+  },
+  {
+    "id": 817,
+    "name": "Blue Cardkey",
+    "category": "key",
+    "icon": 16,
+    "limit": 1,
+    "description": "Lakeside Laboratory access card",
+    "source_hash": "c426d1d08fc4920b"
+  },
+  {
+    "id": 818,
+    "name": "Barracks Key",
+    "category": "key",
+    "icon": 16,
+    "limit": 1,
+    "description": "Barracks access from Cid",
+    "source_hash": "712a6c1aab015cbe"
+  },
+  {
+    "id": 819,
+    "name": "B-01 Key",
+    "category": "key",
+    "icon": 16,
+    "limit": 1,
+    "description": "Barracks · floor 2",
+    "source_hash": "fbc00c0fcdbe52d2"
+  },
+  {
+    "id": 820,
+    "name": "Command Center Key",
+    "category": "key",
+    "icon": 16,
+    "limit": 1,
+    "description": "Command center access from Kanone",
+    "source_hash": "97ba0780c07e508a"
+  },
+  {
+    "id": 821,
+    "name": "C-01 Key",
+    "category": "key",
+    "icon": 16,
+    "limit": 1,
+    "description": "Command center · floor 1",
+    "source_hash": "b2b7e86e7bdf8c70"
+  },
+  {
+    "id": 822,
+    "name": "C-02 Key",
+    "category": "key",
+    "icon": 16,
+    "limit": 1,
+    "description": "Command center · floor 2",
+    "source_hash": "90cf2c5864a40328"
+  },
+  {
+    "id": 823,
+    "name": "Security Card",
+    "category": "key",
+    "icon": 16,
+    "limit": 1,
+    "description": "Hangar lift access",
+    "source_hash": "b963df080387f0c2"
+  },
+  {
+    "id": 824,
+    "name": "Chapel Key",
+    "category": "key",
+    "icon": 16,
+    "limit": 1,
+    "description": "Chapel access from Ries",
+    "source_hash": "d238b7698fbb1921"
+  },
+  {
+    "id": 827,
+    "name": "Zemurian Ore",
+    "category": "key",
+    "icon": 16,
+    "limit": 99,
+    "description": "Extremely hard ore",
+    "source_hash": "0819e4437835e460"
+  },
+  {
+    "id": 828,
+    "name": "C-03 Key",
+    "category": "key",
+    "icon": 16,
+    "limit": 1,
+    "description": "Command center · floor 3",
+    "source_hash": "ee7dd25981cf0dbc"
+  },
+  {
+    "id": 829,
+    "name": "Tournament Invitation",
+    "category": "key",
+    "icon": 16,
+    "limit": 99,
+    "description": "Admission to higher tournament rounds",
+    "source_hash": "6e4c9f6244ce4e51"
+  },
+  {
+    "id": 830,
+    "name": "Cube",
+    "category": "key",
+    "icon": 16,
+    "limit": 1,
+    "description": "Valleria Lake artifact · glowing",
+    "source_hash": "9acffaadb9dd4e46"
+  },
+  {
+    "id": 831,
+    "name": "Entrance Exam Results",
+    "category": "key",
+    "icon": 16,
+    "limit": 99,
+    "description": "Kloe's admission to Jenis Royal Academy",
+    "source_hash": "92fb7065eef08361"
+  },
+  {
+    "id": 850,
+    "name": "Sealing Stone",
+    "category": "key",
+    "icon": 16,
+    "limit": 1,
+    "description": "Pulsing jewel",
+    "source_hash": "6a59727d9a7d67b8"
+  },
+  {
+    "id": 851,
+    "name": "Sealing Stone",
+    "category": "key",
+    "icon": 16,
+    "limit": 1,
+    "description": "Pulsing jewel",
+    "source_hash": "6a59727d9a7d67b8"
+  },
+  {
+    "id": 852,
+    "name": "Sealing Stone",
+    "category": "key",
+    "icon": 16,
+    "limit": 1,
+    "description": "Pulsing jewel",
+    "source_hash": "6a59727d9a7d67b8"
+  },
+  {
+    "id": 853,
+    "name": "Sealing Stone",
+    "category": "key",
+    "icon": 16,
+    "limit": 1,
+    "description": "Pulsing jewel",
+    "source_hash": "6a59727d9a7d67b8"
+  },
+  {
+    "id": 854,
+    "name": "Sealing Stone",
+    "category": "key",
+    "icon": 16,
+    "limit": 1,
+    "description": "Pulsing jewel",
+    "source_hash": "6a59727d9a7d67b8"
+  },
+  {
+    "id": 855,
+    "name": "Sealing Stone",
+    "category": "key",
+    "icon": 16,
+    "limit": 1,
+    "description": "Pulsing jewel",
+    "source_hash": "6a59727d9a7d67b8"
+  },
+  {
+    "id": 856,
+    "name": "Sealing Stone",
+    "category": "key",
+    "icon": 16,
+    "limit": 1,
+    "description": "Pulsing jewel",
+    "source_hash": "6a59727d9a7d67b8"
+  },
+  {
+    "id": 857,
+    "name": "Sealing Stone",
+    "category": "key",
+    "icon": 16,
+    "limit": 1,
+    "description": "Pulsing jewel",
+    "source_hash": "6a59727d9a7d67b8"
+  },
+  {
+    "id": 858,
+    "name": "Sealing Stone",
+    "category": "key",
+    "icon": 16,
+    "limit": 1,
+    "description": "Pulsing jewel",
+    "source_hash": "6a59727d9a7d67b8"
+  },
+  {
+    "id": 859,
+    "name": "Sealing Stone",
+    "category": "key",
+    "icon": 16,
+    "limit": 1,
+    "description": "Pulsing jewel",
+    "source_hash": "6a59727d9a7d67b8"
+  },
+  {
+    "id": 860,
+    "name": "Sealing Stone",
+    "category": "key",
+    "icon": 16,
+    "limit": 1,
+    "description": "Pulsing jewel",
+    "source_hash": "6a59727d9a7d67b8"
+  },
+  {
+    "id": 861,
+    "name": "Sealing Stone",
+    "category": "key",
+    "icon": 16,
+    "limit": 1,
+    "description": "Pulsing jewel",
+    "source_hash": "6a59727d9a7d67b8"
+  },
+  {
+    "id": 862,
+    "name": "Sealing Stone",
+    "category": "key",
+    "icon": 16,
+    "limit": 1,
+    "description": "Pulsing jewel",
+    "source_hash": "6a59727d9a7d67b8"
+  },
+  {
+    "id": 863,
+    "name": "Sealing Stone",
+    "category": "key",
+    "icon": 16,
+    "limit": 1,
+    "description": "Pulsing jewel",
+    "source_hash": "6a59727d9a7d67b8"
+  },
+  {
+    "id": 864,
+    "name": "Sealing Stone",
+    "category": "key",
+    "icon": 16,
+    "limit": 1,
+    "description": "Pulsing jewel",
+    "source_hash": "6a59727d9a7d67b8"
+  },
+  {
+    "id": 865,
+    "name": "Sealing Stone",
+    "category": "key",
+    "icon": 16,
+    "limit": 1,
+    "description": "Pulsing jewel",
+    "source_hash": "6a59727d9a7d67b8"
+  },
+  {
+    "id": 866,
+    "name": "Sealing Stone",
+    "category": "key",
+    "icon": 16,
+    "limit": 1,
+    "description": "Pulsing jewel",
+    "source_hash": "6a59727d9a7d67b8"
+  },
+  {
+    "id": 900,
+    "name": "Firefly Fungus",
+    "category": "material",
+    "icon": 20,
+    "limit": 99,
+    "description": "Ingredient for cooking",
+    "source_hash": "607a70882e9c2ac5"
+  },
+  {
+    "id": 901,
+    "name": "Acerbic Tomato",
+    "category": "material",
+    "icon": 20,
+    "limit": 99,
+    "description": "Ingredient for cooking",
+    "source_hash": "232ce70ee20e756d"
+  },
+  {
+    "id": 902,
+    "name": "Bear Claw",
+    "category": "material",
+    "icon": 20,
+    "limit": 99,
+    "description": "Ingredient for cooking",
+    "source_hash": "195c0ff2f19d14a6"
+  },
+  {
+    "id": 903,
+    "name": "Tri-Colored Rice",
+    "category": "material",
+    "icon": 20,
+    "limit": 99,
+    "description": "Ingredient for cooking",
+    "source_hash": "bdea4cf3330d5f89"
+  },
+  {
+    "id": 904,
+    "name": "Aged Miso",
+    "category": "material",
+    "icon": 20,
+    "limit": 99,
+    "description": "Ingredient for cooking",
+    "source_hash": "8e15c558e8d076e0"
+  },
+  {
+    "id": 905,
+    "name": "Vintage Wine",
+    "category": "material",
+    "icon": 20,
+    "limit": 99,
+    "description": "Ingredient for cooking",
+    "source_hash": "0b0d6a4a3b433b26"
+  },
+  {
+    "id": 906,
+    "name": "Fresh Milk",
+    "category": "material",
+    "icon": 20,
+    "limit": 99,
+    "description": "Ingredient for cooking",
+    "source_hash": "001b6a965603ba09"
+  },
+  {
+    "id": 907,
+    "name": "Fresh Eggs",
+    "category": "material",
+    "icon": 20,
+    "limit": 99,
+    "description": "Ingredient for cooking",
+    "source_hash": "6258d707ced557e2"
+  },
+  {
+    "id": 908,
+    "name": "Sharp Cheese",
+    "category": "material",
+    "icon": 20,
+    "limit": 99,
+    "description": "Ingredient for cooking",
+    "source_hash": "3a4079c93b106785"
+  },
+  {
+    "id": 909,
+    "name": "Luscious Orange",
+    "category": "material",
+    "icon": 20,
+    "limit": 99,
+    "description": "Ingredient for cooking",
+    "source_hash": "40bbf8a1a4b4755f"
+  },
+  {
+    "id": 910,
+    "name": "Ripe Apple",
+    "category": "material",
+    "icon": 20,
+    "limit": 99,
+    "description": "Ingredient for cooking",
+    "source_hash": "410fb3bb28a47a2f"
+  },
+  {
+    "id": 911,
+    "name": "Azelia Fruit",
+    "category": "material",
+    "icon": 20,
+    "limit": 99,
+    "description": "Ingredient for cooking",
+    "source_hash": "fc733f4261508d7d"
+  },
+  {
+    "id": 912,
+    "name": "Milled Flour",
+    "category": "material",
+    "icon": 20,
+    "limit": 99,
+    "description": "Ingredient for cooking",
+    "source_hash": "cc66b24a22402cec"
+  },
+  {
+    "id": 913,
+    "name": "Ironbone Fish",
+    "category": "material",
+    "icon": 20,
+    "limit": 99,
+    "description": "Ingredient for cooking",
+    "source_hash": "4b671f61cbc90ac8"
+  },
+  {
+    "id": 914,
+    "name": "Marbled Steak",
+    "category": "material",
+    "icon": 20,
+    "limit": 99,
+    "description": "Ingredient for cooking",
+    "source_hash": "cc5bc33dda62449f"
+  },
+  {
+    "id": 915,
+    "name": "Flaky Potato",
+    "category": "material",
+    "icon": 20,
+    "limit": 99,
+    "description": "Ingredient for cooking",
+    "source_hash": "bf7a51517c7b6b51"
+  },
+  {
+    "id": 916,
+    "name": "Crisp Onion",
+    "category": "material",
+    "icon": 20,
+    "limit": 99,
+    "description": "Ingredient for cooking",
+    "source_hash": "164bdbec113edd25"
+  },
+  {
+    "id": 917,
+    "name": "Dirty Carrot",
+    "category": "material",
+    "icon": 20,
+    "limit": 99,
+    "description": "Ingredient for cooking",
+    "source_hash": "20ce3373a2c12e57"
+  },
+  {
+    "id": 918,
+    "name": "Maple Sugar",
+    "category": "material",
+    "icon": 20,
+    "limit": 99,
+    "description": "Ingredient for cooking",
+    "source_hash": "f734c672dc981e45"
+  },
+  {
+    "id": 919,
+    "name": "Kibbled Salt",
+    "category": "material",
+    "icon": 20,
+    "limit": 99,
+    "description": "Ingredient for cooking",
+    "source_hash": "a0acb053f5c012de"
+  },
+  {
+    "id": 920,
+    "name": "Olive Oil",
+    "category": "material",
+    "icon": 20,
+    "limit": 99,
+    "description": "Ingredient for cooking",
+    "source_hash": "a4b39dca6af51f2f"
+  },
+  {
+    "id": 921,
+    "name": "Fresh Herb",
+    "category": "material",
+    "icon": 20,
+    "limit": 99,
+    "description": "Ingredient for cooking",
+    "source_hash": "6dcd050d089cac2e"
+  },
+  {
+    "id": 922,
+    "name": "Dragon Beans",
+    "category": "material",
+    "icon": 20,
+    "limit": 99,
+    "description": "Ingredient for cooking",
+    "source_hash": "e7ecf4e1d0d76bf5"
+  },
+  {
+    "id": 923,
+    "name": "Royal Leaf",
+    "category": "material",
+    "icon": 20,
+    "limit": 99,
+    "description": "Ingredient for cooking",
+    "source_hash": "e6d4d46ef64aa787"
+  },
+  {
+    "id": 924,
+    "name": "Black Pepper",
+    "category": "material",
+    "icon": 20,
+    "limit": 99,
+    "description": "Ingredient for cooking",
+    "source_hash": "5c483a700ddefc89"
+  },
+  {
+    "id": 925,
+    "name": "Red Pepper",
+    "category": "material",
+    "icon": 20,
+    "limit": 99,
+    "description": "Ingredient for cooking",
+    "source_hash": "57bca424d5b8962d"
+  },
+  {
+    "id": 926,
+    "name": "Curative Horn",
+    "category": "material",
+    "icon": 20,
+    "limit": 99,
+    "description": "Ingredient for cooking",
+    "source_hash": "f2835de08c63a259"
+  },
+  {
+    "id": 927,
+    "name": "Savory Pinion",
+    "category": "material",
+    "icon": 20,
+    "limit": 99,
+    "description": "Ingredient for cooking",
+    "source_hash": "ee2caead6415d3e1"
+  },
+  {
+    "id": 928,
+    "name": "Leathery Tail",
+    "category": "material",
+    "icon": 20,
+    "limit": 99,
+    "description": "Ingredient for cooking",
+    "source_hash": "6374518156d0faf0"
+  },
+  {
+    "id": 929,
+    "name": "Juicy Bone",
+    "category": "material",
+    "icon": 20,
+    "limit": 99,
+    "description": "Ingredient for cooking",
+    "source_hash": "9fe0af2671e1c2d3"
+  },
+  {
+    "id": 930,
+    "name": "Gummy Eyeball",
+    "category": "material",
+    "icon": 20,
+    "limit": 99,
+    "description": "Ingredient for cooking",
+    "source_hash": "f8ec5e845bf48cd0"
+  },
+  {
+    "id": 931,
+    "name": "Lucky Fang",
+    "category": "material",
+    "icon": 20,
+    "limit": 99,
+    "description": "Ingredient for cooking",
+    "source_hash": "b58fe9dcab0f8669"
+  },
+  {
+    "id": 932,
+    "name": "Monster Carapace",
+    "category": "material",
+    "icon": 20,
+    "limit": 99,
+    "description": "Ingredient for cooking",
+    "source_hash": "53f108362443f883"
+  },
+  {
+    "id": 933,
+    "name": "Beast Flesh",
+    "category": "material",
+    "icon": 20,
+    "limit": 99,
+    "description": "Ingredient for cooking",
+    "source_hash": "5c48db3eb84a6d1c"
+  },
+  {
+    "id": 934,
+    "name": "Fish Fillet",
+    "category": "material",
+    "icon": 20,
+    "limit": 99,
+    "description": "Ingredient for cooking",
+    "source_hash": "0ab6b4fc4f047148"
+  },
+  {
+    "id": 935,
+    "name": "Tender Poultry",
+    "category": "material",
+    "icon": 20,
+    "limit": 99,
+    "description": "Ingredient for cooking",
+    "source_hash": "c3e7d417ba988887"
+  },
+  {
+    "id": 936,
+    "name": "Clear Gelatin",
+    "category": "material",
+    "icon": 20,
+    "limit": 99,
+    "description": "Ingredient for cooking",
+    "source_hash": "2f6968a4df6a5fdb"
+  },
+  {
+    "id": 937,
+    "name": "Bird Egg",
+    "category": "material",
+    "icon": 20,
+    "limit": 99,
+    "description": "Ingredient for cooking",
+    "source_hash": "27ed760a9e1b8301"
+  },
+  {
+    "id": 938,
+    "name": "Fish Egg",
+    "category": "material",
+    "icon": 20,
+    "limit": 99,
+    "description": "Ingredient for cooking",
+    "source_hash": "0460eae1bd84e353"
+  },
+  {
+    "id": 939,
+    "name": "Prickly Seed",
+    "category": "material",
+    "icon": 20,
+    "limit": 99,
+    "description": "Ingredient for cooking",
+    "source_hash": "67623860b893709b"
+  },
+  {
+    "id": 940,
+    "name": "Tender Whitefish",
+    "category": "material",
+    "icon": 20,
+    "limit": 99,
+    "description": "Ingredient for cooking",
+    "source_hash": "c03ca861dafd52d7"
+  },
+  {
+    "id": 950,
+    "name": "Rockeater",
+    "category": "material",
+    "icon": 24,
+    "limit": 99,
+    "description": "Fishing catch",
+    "source_hash": "f67b19a8364a6f77"
+  },
+  {
+    "id": 951,
+    "name": "Yamany",
+    "category": "material",
+    "icon": 24,
+    "limit": 99,
+    "description": "Fishing catch · usable as bait",
+    "source_hash": "f24e516b06a4877b"
+  },
+  {
+    "id": 952,
+    "name": "Rainbow Trout",
+    "category": "material",
+    "icon": 24,
+    "limit": 99,
+    "description": "Fishing catch",
+    "source_hash": "cd467705b195018c"
+  },
+  {
+    "id": 953,
+    "name": "Tiger Rockfish",
+    "category": "material",
+    "icon": 24,
+    "limit": 99,
+    "description": "Fishing catch",
+    "source_hash": "d808cdb42d051720"
+  },
+  {
+    "id": 954,
+    "name": "Pearlglass",
+    "category": "material",
+    "icon": 24,
+    "limit": 99,
+    "description": "Fishing catch",
+    "source_hash": "c74854591b3bc950"
+  },
+  {
+    "id": 955,
+    "name": "Dace",
+    "category": "material",
+    "icon": 24,
+    "limit": 99,
+    "description": "Fishing catch · usable as bait",
+    "source_hash": "b1449ec9fa5a7b49"
+  },
+  {
+    "id": 956,
+    "name": "Trout",
+    "category": "material",
+    "icon": 24,
+    "limit": 99,
+    "description": "Fishing catch · usable as bait",
+    "source_hash": "7c5f1f9b0829c792"
+  },
+  {
+    "id": 957,
+    "name": "Valleria Bass",
+    "category": "material",
+    "icon": 24,
+    "limit": 99,
+    "description": "Fishing catch",
+    "source_hash": "10e0bcb1eaf16931"
+  },
+  {
+    "id": 958,
+    "name": "Snakehead",
+    "category": "material",
+    "icon": 24,
+    "limit": 99,
+    "description": "Fishing catch",
+    "source_hash": "d04901ffc38a17ab"
+  },
+  {
+    "id": 959,
+    "name": "Garvelze",
+    "category": "material",
+    "icon": 24,
+    "limit": 99,
+    "description": "Fishing catch",
+    "source_hash": "4c3824319bfed219"
+  },
+  {
+    "id": 960,
+    "name": "Liberl Carp",
+    "category": "material",
+    "icon": 24,
+    "limit": 99,
+    "description": "Fishing catch",
+    "source_hash": "534423d8fd5a1a48"
+  },
+  {
+    "id": 961,
+    "name": "Eel",
+    "category": "material",
+    "icon": 24,
+    "limit": 99,
+    "description": "Fishing catch · usable as bait",
+    "source_hash": "691463578eb06c6a"
+  },
+  {
+    "id": 962,
+    "name": "Carp",
+    "category": "material",
+    "icon": 24,
+    "limit": 99,
+    "description": "Fishing catch · usable as bait",
+    "source_hash": "acdcb4b60b9a0947"
+  },
+  {
+    "id": 963,
+    "name": "Salmon",
+    "category": "material",
+    "icon": 24,
+    "limit": 99,
+    "description": "Fishing catch · usable as bait",
+    "source_hash": "a426b10c35821bc7"
+  },
+  {
+    "id": 964,
+    "name": "Granakor",
+    "category": "material",
+    "icon": 24,
+    "limit": 99,
+    "description": "Fishing catch",
+    "source_hash": "168f185e61fd57e8"
+  },
+  {
+    "id": 965,
+    "name": "Gold Angelfish",
+    "category": "material",
+    "icon": 24,
+    "limit": 99,
+    "description": "Fishing catch",
+    "source_hash": "18ab65f393afab68"
+  },
+  {
+    "id": 966,
+    "name": "Octopus",
+    "category": "material",
+    "icon": 24,
+    "limit": 99,
+    "description": "Fishing catch",
+    "source_hash": "ecdb63096b3f8d59"
+  },
+  {
+    "id": 967,
+    "name": "Mahi-mahi",
+    "category": "material",
+    "icon": 24,
+    "limit": 99,
+    "description": "Fishing catch",
+    "source_hash": "e46761faa0387a2b"
+  },
+  {
+    "id": 968,
+    "name": "Sea Bass",
+    "category": "material",
+    "icon": 24,
+    "limit": 99,
+    "description": "Fishing catch · usable as bait",
+    "source_hash": "1e0c157acc8cf528"
+  },
+  {
+    "id": 969,
+    "name": "Blue Marlin",
+    "category": "material",
+    "icon": 24,
+    "limit": 99,
+    "description": "Fishing catch",
+    "source_hash": "b937b92f02a5c646"
+  },
+  {
+    "id": 970,
+    "name": "Kasago",
+    "category": "material",
+    "icon": 24,
+    "limit": 99,
+    "description": "Fishing catch · usable as bait",
+    "source_hash": "1cdd82b8fe3f5d8b"
+  },
+  {
+    "id": 971,
+    "name": "Great Blackfish",
+    "category": "material",
+    "icon": 24,
+    "limit": 99,
+    "description": "Fishing catch",
+    "source_hash": "c8520ef53ad0d0f3"
+  },
+  {
+    "id": 972,
+    "name": "Crab",
+    "category": "material",
+    "icon": 24,
+    "limit": 99,
+    "description": "Fishing catch · usable as bait",
+    "source_hash": "b28404fcaaa14719"
+  },
+  {
+    "id": 973,
+    "name": "Claudine",
+    "category": "material",
+    "icon": 24,
+    "limit": 99,
+    "description": "Fishing catch",
+    "source_hash": "940219f30b121d5e"
+  },
+  {
+    "id": 974,
+    "name": "Gigangora",
+    "category": "material",
+    "icon": 24,
+    "limit": 99,
+    "description": "Fishing catch",
+    "source_hash": "4b2a3c529a7ed358"
+  },
+  {
+    "id": 975,
+    "name": "Dynatrad",
+    "category": "material",
+    "icon": 24,
+    "limit": 99,
+    "description": "Fishing catch",
+    "source_hash": "add148084c97e20c"
+  },
+  {
+    "id": 980,
+    "name": "Earthworm",
+    "category": "material",
+    "icon": 23,
+    "limit": 99,
+    "description": "Fishing bait · freshwater",
+    "source_hash": "72ba7d97a3f66c55"
+  },
+  {
+    "id": 981,
+    "name": "River Bug",
+    "category": "material",
+    "icon": 23,
+    "limit": 99,
+    "description": "Fishing bait · freshwater",
+    "source_hash": "0e5edac816d0906b"
+  },
+  {
+    "id": 982,
+    "name": "Dumplings",
+    "category": "material",
+    "icon": 23,
+    "limit": 99,
+    "description": "Fishing bait · freshwater",
+    "source_hash": "6681736b1e96cf44"
+  },
+  {
+    "id": 983,
+    "name": "Roe",
+    "category": "material",
+    "icon": 23,
+    "limit": 99,
+    "description": "Fishing bait · freshwater",
+    "source_hash": "a9254979fea97124"
+  },
+  {
+    "id": 984,
+    "name": "River Snail",
+    "category": "material",
+    "icon": 23,
+    "limit": 99,
+    "description": "Fishing bait · freshwater",
+    "source_hash": "cb75e92e75dbe082"
+  },
+  {
+    "id": 985,
+    "name": "Frog",
+    "category": "material",
+    "icon": 23,
+    "limit": 99,
+    "description": "Fishing bait · freshwater",
+    "source_hash": "1968b39129458c69"
+  },
+  {
+    "id": 986,
+    "name": "Red Flies",
+    "category": "material",
+    "icon": 23,
+    "limit": 99,
+    "description": "Fishing bait · freshwater",
+    "source_hash": "2d61eacde95c079a"
+  },
+  {
+    "id": 987,
+    "name": "Polychaete",
+    "category": "material",
+    "icon": 23,
+    "limit": 99,
+    "description": "Fishing bait · saltwater",
+    "source_hash": "1af2a8d9b057c663"
+  },
+  {
+    "id": 988,
+    "name": "Shrimplet",
+    "category": "material",
+    "icon": 23,
+    "limit": 99,
+    "description": "Fishing bait · saltwater",
+    "source_hash": "dbc1ea5b15006459"
+  },
+  {
+    "id": 990,
+    "name": "Earth Sepith",
+    "category": "other",
+    "icon": 185,
+    "limit": 0,
+    "description": "",
+    "source_hash": "e3b0c44298fc1c14"
+  },
+  {
+    "id": 991,
+    "name": "Water Sepith",
+    "category": "other",
+    "icon": 186,
+    "limit": 0,
+    "description": "",
+    "source_hash": "e3b0c44298fc1c14"
+  },
+  {
+    "id": 992,
+    "name": "Fire Sepith",
+    "category": "other",
+    "icon": 187,
+    "limit": 0,
+    "description": "",
+    "source_hash": "e3b0c44298fc1c14"
+  },
+  {
+    "id": 993,
+    "name": "Earth Sepith",
+    "category": "other",
+    "icon": 188,
+    "limit": 0,
+    "description": "",
+    "source_hash": "e3b0c44298fc1c14"
+  },
+  {
+    "id": 994,
+    "name": "Time Sepith",
+    "category": "other",
+    "icon": 189,
+    "limit": 0,
+    "description": "",
+    "source_hash": "e3b0c44298fc1c14"
+  },
+  {
+    "id": 995,
+    "name": "Space Sepith",
+    "category": "other",
+    "icon": 190,
+    "limit": 0,
+    "description": "",
+    "source_hash": "e3b0c44298fc1c14"
+  },
+  {
+    "id": 996,
+    "name": "Mirage Sepith",
+    "category": "other",
+    "icon": 191,
+    "limit": 0,
+    "description": "",
+    "source_hash": "e3b0c44298fc1c14"
+  },
+  {
+    "id": 997,
+    "name": "All Sepith",
+    "category": "other",
+    "icon": 22,
+    "limit": 0,
+    "description": "",
+    "source_hash": "e3b0c44298fc1c14"
+  },
+  {
+    "id": 1000,
+    "name": "Practice Weapon",
+    "category": "weapon",
+    "icon": 1,
+    "limit": 0,
+    "description": "Training equipment",
+    "source_hash": "864fee023055c332"
+  },
+  {
+    "id": 1001,
+    "name": "Linear Grip",
+    "category": "weapon",
+    "icon": 1,
+    "limit": 99,
+    "description": "[STR+500 / RNG+2]",
+    "source_hash": "795089861526f0cb"
+  },
+  {
+    "id": 1002,
+    "name": "Nohval Staff",
+    "category": "weapon",
+    "icon": 1,
+    "limit": 99,
+    "description": "[STR+600 / RNG+2]",
+    "source_hash": "a3ae77fd15eab22b"
+  },
+  {
+    "id": 1003,
+    "name": "NON_ITEM",
+    "category": "weapon",
+    "icon": 1,
+    "limit": 0,
+    "description": "[STR+700 / RNG+3]",
+    "source_hash": "0205003ef2fc3561"
+  },
+  {
+    "id": 1004,
+    "name": "Calamites Rod",
+    "category": "weapon",
+    "icon": 1,
+    "limit": 99,
+    "description": "[STR+800 / RNG+2]",
+    "source_hash": "2fe5b7da4d3332bf"
+  },
+  {
+    "id": 1005,
+    "name": "Corkswain",
+    "category": "weapon",
+    "icon": 1,
+    "limit": 99,
+    "description": "[STR+900 / RNG+2]",
+    "source_hash": "64723993a2f6acf0"
+  },
+  {
+    "id": 1006,
+    "name": "Force Flag",
+    "category": "weapon",
+    "icon": 1,
+    "limit": 99,
+    "description": "[STR+1000 / RNG+3 / DEX+10 / AGL+10 / SPD+5]",
+    "source_hash": "de71b27a7210f7f3"
+  },
+  {
+    "id": 1007,
+    "name": "Hercule",
+    "category": "weapon",
+    "icon": 1,
+    "limit": 99,
+    "description": "[STR+1100 / RNG+2]",
+    "source_hash": "b37ca154fb4cf694"
+  },
+  {
+    "id": 1008,
+    "name": "Amanomadra",
+    "category": "weapon",
+    "icon": 1,
+    "limit": 99,
+    "description": "[STR+1200 / RNG+3 / DEX+10 / AGL+10]",
+    "source_hash": "bf56b1cb52632231"
+  },
+  {
+    "id": 1010,
+    "name": "Umegae",
+    "category": "weapon",
+    "icon": 1,
+    "limit": 99,
+    "description": "[STR+950 / RNG+3 / DEX+5 / AGL+15 / SPD+5]",
+    "source_hash": "ecafb75c65d7a985"
+  },
+  {
+    "id": 1011,
+    "name": "Umegae+1",
+    "category": "weapon",
+    "icon": 1,
+    "limit": 99,
+    "description": "[STR+1300 / RNG+3 / DEX+15 / AGL+25 / SPD+5]",
+    "source_hash": "780af1f94f68fb6f"
+  },
+  {
+    "id": 1012,
+    "name": "Sphere Soleil",
+    "category": "weapon",
+    "icon": 1,
+    "limit": 99,
+    "description": "[STR+1500 / RNG+3 / DEX+25 / AGL+25 / SPD+5]",
+    "source_hash": "120ba07b88ef4724"
+  },
+  {
+    "id": 1046,
+    "name": "Misericordes",
+    "category": "weapon",
+    "icon": 2,
+    "limit": 99,
+    "description": "[STR+200]",
+    "source_hash": "f1e0ecef0042e65b"
+  },
+  {
+    "id": 1047,
+    "name": "Main-Gauche",
+    "category": "weapon",
+    "icon": 2,
+    "limit": 99,
+    "description": "[STR+300]",
+    "source_hash": "87c8a20dd0630a68"
+  },
+  {
+    "id": 1048,
+    "name": "Shadow Stitchers",
+    "category": "weapon",
+    "icon": 2,
+    "limit": 99,
+    "description": "[STR+400 / DEX+5 / AGL+5]",
+    "source_hash": "5bc337b916c3cabd"
+  },
+  {
+    "id": 1049,
+    "name": "Sting Edges",
+    "category": "weapon",
+    "icon": 2,
+    "limit": 99,
+    "description": "[STR+500]",
+    "source_hash": "f531ca33f573cb49"
+  },
+  {
+    "id": 1050,
+    "name": "Hatchets",
+    "category": "weapon",
+    "icon": 2,
+    "limit": 99,
+    "description": "[STR+600]",
+    "source_hash": "d0f141064b92bf04"
+  },
+  {
+    "id": 1051,
+    "name": "Kidney Daggers",
+    "category": "weapon",
+    "icon": 2,
+    "limit": 99,
+    "description": "[STR+700 / DEX+10 / AGL+10]",
+    "source_hash": "424e9c4a37f812a2"
+  },
+  {
+    "id": 1052,
+    "name": "Oddeyes",
+    "category": "weapon",
+    "icon": 2,
+    "limit": 99,
+    "description": "[STR+800]",
+    "source_hash": "19687d3b98a1c62c"
+  },
+  {
+    "id": 1053,
+    "name": "Kusanagi Blades",
+    "category": "weapon",
+    "icon": 2,
+    "limit": 99,
+    "description": "[STR+900]",
+    "source_hash": "327ba26e295ce725"
+  },
+  {
+    "id": 1054,
+    "name": "NON_ITEM",
+    "category": "weapon",
+    "icon": 2,
+    "limit": 0,
+    "description": "[STR+1000]",
+    "source_hash": "aea7412caa017025"
+  },
+  {
+    "id": 1055,
+    "name": "Catacombs",
+    "category": "weapon",
+    "icon": 2,
+    "limit": 99,
+    "description": "[STR+1100 / DEX+20 / AGL+20]",
+    "source_hash": "8e7d3535e4543b10"
+  },
+  {
+    "id": 1056,
+    "name": "Swallow Tails",
+    "category": "weapon",
+    "icon": 2,
+    "limit": 99,
+    "description": "[STR+1200 / DEX+25 / AGL+25]",
+    "source_hash": "45bcab1319509fad"
+  },
+  {
+    "id": 1058,
+    "name": "Snow & Rain",
+    "category": "weapon",
+    "icon": 2,
+    "limit": 99,
+    "description": "[STR+950 / ADF+25 / DEX+25]",
+    "source_hash": "e7b9b7fa2dc387f4"
+  },
+  {
+    "id": 1059,
+    "name": "Snow & Rain+1",
+    "category": "weapon",
+    "icon": 2,
+    "limit": 99,
+    "description": "[STR+1300 / ADF+75 / DEX+25]",
+    "source_hash": "52cd45fbee1ef887"
+  },
+  {
+    "id": 1060,
+    "name": "Serenity Blades",
+    "category": "weapon",
+    "icon": 2,
+    "limit": 99,
+    "description": "[STR+1500 / DEX+30 / AGL+25]",
+    "source_hash": "e82bcc1c0957d0a1"
+  },
+  {
+    "id": 1091,
+    "name": "Chain Whip",
+    "category": "weapon",
+    "icon": 3,
+    "limit": 99,
+    "description": "[STR+500 / RNG+3]",
+    "source_hash": "855b639d7a34dbd5"
+  },
+  {
+    "id": 1092,
+    "name": "Needle Whip",
+    "category": "weapon",
+    "icon": 3,
+    "limit": 99,
+    "description": "[STR+600 / RNG+3]",
+    "source_hash": "023d0f94e331ac08"
+  },
+  {
+    "id": 1093,
+    "name": "NON_ITEM",
+    "category": "weapon",
+    "icon": 3,
+    "limit": 0,
+    "description": "[STR+700 / RNG+4]",
+    "source_hash": "24b31c781f60fa96"
+  },
+  {
+    "id": 1094,
+    "name": "Severance Whip",
+    "category": "weapon",
+    "icon": 3,
+    "limit": 99,
+    "description": "[STR+800 / RNG+3 / DEX+5]",
+    "source_hash": "f1c29f3cf02ebf08"
+  },
+  {
+    "id": 1095,
+    "name": "Myrrh Thorns",
+    "category": "weapon",
+    "icon": 3,
+    "limit": 99,
+    "description": "[STR+900 / RNG+3]",
+    "source_hash": "25c9ac2cd587a731"
+  },
+  {
+    "id": 1096,
+    "name": "NON_ITEM",
+    "category": "weapon",
+    "icon": 3,
+    "limit": 0,
+    "description": "[STR+1000 / RNG+4]",
+    "source_hash": "3025893a6bfd2c37"
+  },
+  {
+    "id": 1097,
+    "name": "Iron Whip",
+    "category": "weapon",
+    "icon": 3,
+    "limit": 99,
+    "description": "[STR+1100 / RNG+3 / ATS+30 / ADF+30 / DEX+5]",
+    "source_hash": "d8ea564f12e7cd00"
+  },
+  {
+    "id": 1098,
+    "name": "Gorgon's Terror",
+    "category": "weapon",
+    "icon": 3,
+    "limit": 99,
+    "description": "[STR+1200 / RNG+4 / ATS+35 / ADF+35 / DEX+10]",
+    "source_hash": "490031998371f883"
+  },
+  {
+    "id": 1100,
+    "name": "Zigeuner",
+    "category": "weapon",
+    "icon": 3,
+    "limit": 99,
+    "description": "[STR+950 / RNG+4 / ATS+50 / ADF+50 / DEX+10]",
+    "source_hash": "5adec8592dd05cab"
+  },
+  {
+    "id": 1101,
+    "name": "Zigeuner+1",
+    "category": "weapon",
+    "icon": 3,
+    "limit": 99,
+    "description": "[STR+1300 / RNG+4 / ATS+100 / ADF+100 / DEX+20]",
+    "source_hash": "3b78f2b2c82a3e64"
+  },
+  {
+    "id": 1102,
+    "name": "Viper",
+    "category": "weapon",
+    "icon": 3,
+    "limit": 99,
+    "description": "[STR+12 / RNG+3]",
+    "source_hash": "f5e7d7778ec98ddc"
+  },
+  {
+    "id": 1103,
+    "name": "Arc en Ciel",
+    "category": "weapon",
+    "icon": 3,
+    "limit": 99,
+    "description": "[STR+1500 / RNG+4 / ATS+150 / ADF+150 / DEX+20]",
+    "source_hash": "099373f8e0170735"
+  },
+  {
+    "id": 1136,
+    "name": "Dual Star",
+    "category": "weapon",
+    "icon": 4,
+    "limit": 99,
+    "description": "[STR+200 / RNG+5]",
+    "source_hash": "15a77fd17b949be7"
+  },
+  {
+    "id": 1137,
+    "name": "Skyfish",
+    "category": "weapon",
+    "icon": 4,
+    "limit": 99,
+    "description": "[STR+300 / RNG+5]",
+    "source_hash": "d208b147a606225b"
+  },
+  {
+    "id": 1138,
+    "name": "Juggernaut",
+    "category": "weapon",
+    "icon": 4,
+    "limit": 99,
+    "description": "[STR+400 / RNG+6 / DEX+5]",
+    "source_hash": "2550cc9989bbc22a"
+  },
+  {
+    "id": 1139,
+    "name": "Stinger-M",
+    "category": "weapon",
+    "icon": 4,
+    "limit": 99,
+    "description": "[STR+500 / RNG+5]",
+    "source_hash": "abd6307ec497a273"
+  },
+  {
+    "id": 1140,
+    "name": "0-Type Orbal Gun 2",
+    "category": "weapon",
+    "icon": 4,
+    "limit": 99,
+    "description": "[STR+600 / RNG+5]",
+    "source_hash": "8732a16d21ce5fa2"
+  },
+  {
+    "id": 1141,
+    "name": "Moby Dick",
+    "category": "weapon",
+    "icon": 4,
+    "limit": 99,
+    "description": "[STR+700 / RNG+6 / DEX+10]",
+    "source_hash": "fd86d875f8457dab"
+  },
+  {
+    "id": 1142,
+    "name": "Phantom S",
+    "category": "weapon",
+    "icon": 4,
+    "limit": 99,
+    "description": "[STR+800 / RNG+5]",
+    "source_hash": "8545840da14db4df"
+  },
+  {
+    "id": 1143,
+    "name": "Peace Breaker",
+    "category": "weapon",
+    "icon": 4,
+    "limit": 99,
+    "description": "[STR+900 / RNG+5]",
+    "source_hash": "857a51ad9c467a0b"
+  },
+  {
+    "id": 1144,
+    "name": "Olibanum Ray",
+    "category": "weapon",
+    "icon": 4,
+    "limit": 99,
+    "description": "[STR+1000 / RNG+6 / DEX+15]",
+    "source_hash": "c607d486f4ff2bc3"
+  },
+  {
+    "id": 1145,
+    "name": "Desperado",
+    "category": "weapon",
+    "icon": 4,
+    "limit": 99,
+    "description": "[STR+1100 / RNG+5 / DEX+20]",
+    "source_hash": "54f1aabc7699c854"
+  },
+  {
+    "id": 1146,
+    "name": "Akashic R",
+    "category": "weapon",
+    "icon": 4,
+    "limit": 99,
+    "description": "[STR+1200 / RNG+6 / DEX+25]",
+    "source_hash": "08fab2c2efaaaae2"
+  },
+  {
+    "id": 1148,
+    "name": "Eine Kleine",
+    "category": "weapon",
+    "icon": 4,
+    "limit": 99,
+    "description": "[STR+750 / RNG+6 / DEX+30 / SPD+5]",
+    "source_hash": "1923fd0798c70468"
+  },
+  {
+    "id": 1149,
+    "name": "Eine Kleine+1",
+    "category": "weapon",
+    "icon": 4,
+    "limit": 99,
+    "description": "[STR+950 / RNG+6 / DEX+35 / SPD+5]",
+    "source_hash": "1ecbc95f1973ffdd"
+  },
+  {
+    "id": 1150,
+    "name": "Eine Kleine+2",
+    "category": "weapon",
+    "icon": 4,
+    "limit": 99,
+    "description": "[STR+1300 / RNG+6 / DEX+40 / SPD+5]",
+    "source_hash": "912229a21c5fc6e3"
+  },
+  {
+    "id": 1151,
+    "name": "Masquerader",
+    "category": "weapon",
+    "icon": 4,
+    "limit": 99,
+    "description": "[STR+1500 / RNG+6 / DEX+50]",
+    "source_hash": "72874ae75dcc4c3d"
+  },
+  {
+    "id": 1181,
+    "name": "Foil",
+    "category": "weapon",
+    "icon": 5,
+    "limit": 99,
+    "description": "[STR+100]",
+    "source_hash": "6bed44461b468455"
+  },
+  {
+    "id": 1182,
+    "name": "Epee",
+    "category": "weapon",
+    "icon": 5,
+    "limit": 99,
+    "description": "[STR+200]",
+    "source_hash": "8808735c5da62e34"
+  },
+  {
+    "id": 1183,
+    "name": "Scramasax",
+    "category": "weapon",
+    "icon": 5,
+    "limit": 99,
+    "description": "[STR+300]",
+    "source_hash": "5147260486ced234"
+  },
+  {
+    "id": 1184,
+    "name": "Akashic Heart",
+    "category": "weapon",
+    "icon": 5,
+    "limit": 99,
+    "description": "[STR+400 / ATS+25 / AGL+5]",
+    "source_hash": "8dd4ca35408fa4d3"
+  },
+  {
+    "id": 1185,
+    "name": "Damascus Sword",
+    "category": "weapon",
+    "icon": 5,
+    "limit": 99,
+    "description": "[STR+500]",
+    "source_hash": "586f0c96b6710ef7"
+  },
+  {
+    "id": 1186,
+    "name": "Sempre Verde",
+    "category": "weapon",
+    "icon": 5,
+    "limit": 99,
+    "description": "[STR+600]",
+    "source_hash": "87f80b0bdc5167fa"
+  },
+  {
+    "id": 1187,
+    "name": "Calvary Cross",
+    "category": "weapon",
+    "icon": 5,
+    "limit": 99,
+    "description": "[STR+700 / ATS+30 / AGL+10]",
+    "source_hash": "af804514c344d3ac"
+  },
+  {
+    "id": 1188,
+    "name": "Fealty Sword",
+    "category": "weapon",
+    "icon": 5,
+    "limit": 99,
+    "description": "[STR+800]",
+    "source_hash": "9bce60e76f282bc4"
+  },
+  {
+    "id": 1189,
+    "name": "Wing Blade",
+    "category": "weapon",
+    "icon": 5,
+    "limit": 99,
+    "description": "[STR+900]",
+    "source_hash": "b714f602bf719edb"
+  },
+  {
+    "id": 1190,
+    "name": "Sigrdrifa",
+    "category": "weapon",
+    "icon": 5,
+    "limit": 99,
+    "description": "[STR+1000 / ATS+35 / AGL+15]",
+    "source_hash": "7a2e96a4fc8d9b38"
+  },
+  {
+    "id": 1191,
+    "name": "Mistilteinn",
+    "category": "weapon",
+    "icon": 5,
+    "limit": 99,
+    "description": "[STR+1100 / ATS+40 / AGL+20]",
+    "source_hash": "12cfa5cbecda37f0"
+  },
+  {
+    "id": 1192,
+    "name": "Celeste Blue",
+    "category": "weapon",
+    "icon": 5,
+    "limit": 99,
+    "description": "[STR+1200 / ATS+45 / AGL+25]",
+    "source_hash": "f8a6b5ba31f0b56c"
+  },
+  {
+    "id": 1194,
+    "name": "Vorpal Sword",
+    "category": "weapon",
+    "icon": 5,
+    "limit": 99,
+    "description": "[STR+850 / ATS+20 / DEX+5 / AGL+5]",
+    "source_hash": "179382eeb2d51fc1"
+  },
+  {
+    "id": 1195,
+    "name": "Vorpal Sword+1",
+    "category": "weapon",
+    "icon": 5,
+    "limit": 99,
+    "description": "[STR+950 / ATS+40 / DEX+5 / AGL+15]",
+    "source_hash": "d87e2db1631f5b74"
+  },
+  {
+    "id": 1196,
+    "name": "Vorpal Sword+2",
+    "category": "weapon",
+    "icon": 5,
+    "limit": 99,
+    "description": "[STR+1300 / ATS+60 / DEX+5 / AGL+20]",
+    "source_hash": "e76098eb72369284"
+  },
+  {
+    "id": 1197,
+    "name": "Divine Nova",
+    "category": "weapon",
+    "icon": 5,
+    "limit": 99,
+    "description": "[STR+1550 / ATS+80 / DEX+10 / AGL+25]",
+    "source_hash": "a432b3ea747da9ce"
+  },
+  {
+    "id": 1210,
+    "name": "Foil+",
+    "category": "weapon",
+    "icon": 5,
+    "limit": 99,
+    "description": "[STR+100]",
+    "source_hash": "6bed44461b468455"
+  },
+  {
+    "id": 1211,
+    "name": "Epee+",
+    "category": "weapon",
+    "icon": 5,
+    "limit": 99,
+    "description": "[STR+200]",
+    "source_hash": "8808735c5da62e34"
+  },
+  {
+    "id": 1226,
+    "name": "Two-Handed Sword",
+    "category": "weapon",
+    "icon": 6,
+    "limit": 99,
+    "description": "[STR+250]",
+    "source_hash": "1b8aee856227510f"
+  },
+  {
+    "id": 1227,
+    "name": "Antler Sword",
+    "category": "weapon",
+    "icon": 6,
+    "limit": 99,
+    "description": "[STR+350]",
+    "source_hash": "7a8c34d2dc1bb0f0"
+  },
+  {
+    "id": 1228,
+    "name": "NON_ITEM",
+    "category": "weapon",
+    "icon": 6,
+    "limit": 0,
+    "description": "[STR+450]",
+    "source_hash": "6d852bdb05dd66d0"
+  },
+  {
+    "id": 1229,
+    "name": "Rustic Sword",
+    "category": "weapon",
+    "icon": 6,
+    "limit": 99,
+    "description": "[STR+550]",
+    "source_hash": "743196eb63f94789"
+  },
+  {
+    "id": 1230,
+    "name": "Kumo no Tachi",
+    "category": "weapon",
+    "icon": 6,
+    "limit": 99,
+    "description": "[STR+650 / DEX-10]",
+    "source_hash": "5bc9400dc9598541"
+  },
+  {
+    "id": 1231,
+    "name": "Hard Rock",
+    "category": "weapon",
+    "icon": 6,
+    "limit": 99,
+    "description": "[STR+750]",
+    "source_hash": "4d9863ae412e1f7f"
+  },
+  {
+    "id": 1232,
+    "name": "Dragonsbane",
+    "category": "weapon",
+    "icon": 6,
+    "limit": 99,
+    "description": "[STR+850]",
+    "source_hash": "215071969556cc41"
+  },
+  {
+    "id": 1233,
+    "name": "Apeiron",
+    "category": "weapon",
+    "icon": 6,
+    "limit": 99,
+    "description": "[STR+950 / DEX-15]",
+    "source_hash": "bf4904b39b046ead"
+  },
+  {
+    "id": 1234,
+    "name": "Galatyn",
+    "category": "weapon",
+    "icon": 6,
+    "limit": 99,
+    "description": "[STR+1050]",
+    "source_hash": "7cf57dafe90804ca"
+  },
+  {
+    "id": 1235,
+    "name": "Hihiirokane Sword",
+    "category": "weapon",
+    "icon": 6,
+    "limit": 99,
+    "description": "[STR+1150]",
+    "source_hash": "69524caaffe23cac"
+  },
+  {
+    "id": 1236,
+    "name": "Apocrypha",
+    "category": "weapon",
+    "icon": 6,
+    "limit": 99,
+    "description": "[STR+1250 / DEX-20]",
+    "source_hash": "fe88b45199ed9cc7"
+  },
+  {
+    "id": 1238,
+    "name": "Pendragon",
+    "category": "weapon",
+    "icon": 6,
+    "limit": 99,
+    "description": "[STR+900 / DEX+5 / AGL+10]",
+    "source_hash": "4fa9952b5025f5b7"
+  },
+  {
+    "id": 1239,
+    "name": "Pendragon+1",
+    "category": "weapon",
+    "icon": 6,
+    "limit": 99,
+    "description": "[STR+1100 / DEX+10 / AGL+15]",
+    "source_hash": "a94432e53f96c781"
+  },
+  {
+    "id": 1240,
+    "name": "Pendragon+2",
+    "category": "weapon",
+    "icon": 6,
+    "limit": 99,
+    "description": "[STR+1350 / DEX+15 / AGL+20]",
+    "source_hash": "0df2725124389da7"
+  },
+  {
+    "id": 1241,
+    "name": "Dino Fossil",
+    "category": "weapon",
+    "icon": 6,
+    "limit": 99,
+    "description": "[STR+1550 / DEX+20 / AGL+25]",
+    "source_hash": "954d6574942be2f6"
+  },
+  {
+    "id": 1271,
+    "name": "Hybrid-D",
+    "category": "weapon",
+    "icon": 7,
+    "limit": 99,
+    "description": "[STR+100 / RNG+4 / Area (S)]",
+    "source_hash": "4e14cc40b4af9fa6"
+  },
+  {
+    "id": 1272,
+    "name": "G-03",
+    "category": "weapon",
+    "icon": 7,
+    "limit": 99,
+    "description": "[STR+200 / RNG+4 / Area (S)]",
+    "source_hash": "5e28eb7ca28bbcaa"
+  },
+  {
+    "id": 1273,
+    "name": "Parabola Cannon",
+    "category": "weapon",
+    "icon": 7,
+    "limit": 99,
+    "description": "[STR+300 / RNG+4 / Area (S)]",
+    "source_hash": "39683d76058650b2"
+  },
+  {
+    "id": 1274,
+    "name": "Stun GB",
+    "category": "weapon",
+    "icon": 7,
+    "limit": 99,
+    "description": "[STR+400 / RNG+5 / Area (S)]",
+    "source_hash": "d4557f58e6c0b89e"
+  },
+  {
+    "id": 1275,
+    "name": "UG-01",
+    "category": "weapon",
+    "icon": 7,
+    "limit": 99,
+    "description": "[STR+500 / RNG+4 / Area (S)]",
+    "source_hash": "c6fd7d43084e7e07"
+  },
+  {
+    "id": 1276,
+    "name": "R-Launcher",
+    "category": "weapon",
+    "icon": 7,
+    "limit": 99,
+    "description": "[STR+600 / RNG+4 / Area (S)]",
+    "source_hash": "1894b7b994b30f56"
+  },
+  {
+    "id": 1277,
+    "name": "Gatling Gear",
+    "category": "weapon",
+    "icon": 7,
+    "limit": 99,
+    "description": "[STR+700 / RNG+5 / Area (S)]",
+    "source_hash": "3747f8d140c3a2e4"
+  },
+  {
+    "id": 1278,
+    "name": "UG-02",
+    "category": "weapon",
+    "icon": 7,
+    "limit": 99,
+    "description": "[STR+800 / RNG+4 / Area (S)]",
+    "source_hash": "6667a327f0644fdb"
+  },
+  {
+    "id": 1279,
+    "name": "Sentinel",
+    "category": "weapon",
+    "icon": 7,
+    "limit": 99,
+    "description": "[STR+900 / RNG+4 / Area (S)]",
+    "source_hash": "f0bd291c02ef4009"
+  },
+  {
+    "id": 1280,
+    "name": "Grand Slam",
+    "category": "weapon",
+    "icon": 7,
+    "limit": 99,
+    "description": "[STR+1000 / RNG+5 / Area (S)]",
+    "source_hash": "de4a40283685fc5f"
+  },
+  {
+    "id": 1281,
+    "name": "Disaster Cannon",
+    "category": "weapon",
+    "icon": 7,
+    "limit": 99,
+    "description": "[STR+1100 / RNG+4 / Area (S)]",
+    "source_hash": "cb1676f83265a498"
+  },
+  {
+    "id": 1282,
+    "name": "Vritra-han",
+    "category": "weapon",
+    "icon": 7,
+    "limit": 99,
+    "description": "[STR+1200 / RNG+5 / Area (S)]",
+    "source_hash": "a48d1fd4b12e49a9"
+  },
+  {
+    "id": 1284,
+    "name": "Merciless Rocket",
+    "category": "weapon",
+    "icon": 7,
+    "limit": 99,
+    "description": "[STR+850 / RNG+5 / ADF+5 / DEX+20 / SPD+5 / Area (M)]",
+    "source_hash": "810357256d4c6c76"
+  },
+  {
+    "id": 1285,
+    "name": "Merciless Rocket+1",
+    "category": "weapon",
+    "icon": 7,
+    "limit": 99,
+    "description": "[STR+950 / RNG+5 / ADF+10 / DEX+30 / SPD+5 / Area (M)]",
+    "source_hash": "37c3d076f837d780"
+  },
+  {
+    "id": 1286,
+    "name": "Merciless Rocket+2",
+    "category": "weapon",
+    "icon": 7,
+    "limit": 99,
+    "description": "[STR+1300 / RNG+5 / ADF+15 / DEX+40 / SPD+5 / Area (M)]",
+    "source_hash": "a85b159349f1e04a"
+  },
+  {
+    "id": 1287,
+    "name": "Meltdown Buster",
+    "category": "weapon",
+    "icon": 7,
+    "limit": 99,
+    "description": "[STR+1500 / RNG+5 / DEF / ATS / SPD+10 / ADF+20 / DEX+50 / Area (M)]",
+    "source_hash": "c4ffcd3b4fe5333a"
+  },
+  {
+    "id": 1316,
+    "name": "Steel Arms",
+    "category": "weapon",
+    "icon": 8,
+    "limit": 99,
+    "description": "[STR+450]",
+    "source_hash": "d0702a5d617b580a"
+  },
+  {
+    "id": 1317,
+    "name": "NON_ITEM",
+    "category": "weapon",
+    "icon": 8,
+    "limit": 0,
+    "description": "[STR+550]",
+    "source_hash": "18c9dcdea9aaeab6"
+  },
+  {
+    "id": 1318,
+    "name": "Tiger Knuckles",
+    "category": "weapon",
+    "icon": 8,
+    "limit": 99,
+    "description": "[STR+650]",
+    "source_hash": "2fb176b38f45fc62"
+  },
+  {
+    "id": 1319,
+    "name": "Kaiser Knuckles",
+    "category": "weapon",
+    "icon": 8,
+    "limit": 99,
+    "description": "[STR+750 / DEX+5 / SPD+5]",
+    "source_hash": "dba97462efb0cbc9"
+  },
+  {
+    "id": 1320,
+    "name": "Purity Fists",
+    "category": "weapon",
+    "icon": 8,
+    "limit": 99,
+    "description": "[STR+850]",
+    "source_hash": "1fad70a5a1ea5390"
+  },
+  {
+    "id": 1321,
+    "name": "Moon Claws",
+    "category": "weapon",
+    "icon": 8,
+    "limit": 99,
+    "description": "[STR+950]",
+    "source_hash": "d6f3e319bb4eb776"
+  },
+  {
+    "id": 1322,
+    "name": "Gold Crests",
+    "category": "weapon",
+    "icon": 8,
+    "limit": 99,
+    "description": "[STR+1050 / DEX+10 / SPD+5]",
+    "source_hash": "387eb13683346490"
+  },
+  {
+    "id": 1323,
+    "name": "Omen Breakers",
+    "category": "weapon",
+    "icon": 8,
+    "limit": 99,
+    "description": "[STR+1150 / DEX+15 / SPD+10]",
+    "source_hash": "7093e439a1e07ebb"
+  },
+  {
+    "id": 1324,
+    "name": "Acalanatha",
+    "category": "weapon",
+    "icon": 8,
+    "limit": 99,
+    "description": "[STR+1250 / DEX+20 / SPD+15]",
+    "source_hash": "596c85c45734df73"
+  },
+  {
+    "id": 1326,
+    "name": "Iron Arms",
+    "category": "weapon",
+    "icon": 8,
+    "limit": 99,
+    "description": "[STR+1000 / DEX+30 / SPD+10]",
+    "source_hash": "e6a63c572d2cc0fa"
+  },
+  {
+    "id": 1327,
+    "name": "Iron Arms+1",
+    "category": "weapon",
+    "icon": 8,
+    "limit": 99,
+    "description": "[STR+1350 / DEX+35 / SPD+20]",
+    "source_hash": "c5b602fd2351fc06"
+  },
+  {
+    "id": 1328,
+    "name": "Tetra Monsters",
+    "category": "weapon",
+    "icon": 8,
+    "limit": 99,
+    "description": "[STR+1550 / DEX+40 / SPD+25]",
+    "source_hash": "d084da5a7464db47"
+  },
+  {
+    "id": 1361,
+    "name": "Ritter Bow",
+    "category": "weapon",
+    "icon": 9,
+    "limit": 99,
+    "description": "[STR+100 / RNG+4]",
+    "source_hash": "0174e167a5a3b72e"
+  },
+  {
+    "id": 1362,
+    "name": "Aqua Bow",
+    "category": "weapon",
+    "icon": 9,
+    "limit": 99,
+    "description": "[STR+200 / RNG+4]",
+    "source_hash": "c112b8230104ddad"
+  },
+  {
+    "id": 1363,
+    "name": "Hound Bow",
+    "category": "weapon",
+    "icon": 9,
+    "limit": 99,
+    "description": "[STR+300 / RNG+5]",
+    "source_hash": "1004294a3c84068b"
+  },
+  {
+    "id": 1364,
+    "name": "Soliste Bow",
+    "category": "weapon",
+    "icon": 9,
+    "limit": 99,
+    "description": "[STR+400 / RNG+5]",
+    "source_hash": "8c10ae7ca7c112bc"
+  },
+  {
+    "id": 1365,
+    "name": "Aion Bow",
+    "category": "weapon",
+    "icon": 9,
+    "limit": 99,
+    "description": "[STR+500 / RNG+6 / ATS+25 / DEX+15]",
+    "source_hash": "794c910f6dad7b15"
+  },
+  {
+    "id": 1366,
+    "name": "Invisible Bow",
+    "category": "weapon",
+    "icon": 9,
+    "limit": 99,
+    "description": "[STR+600 / RNG+5]",
+    "source_hash": "cd05885167cdb9bf"
+  },
+  {
+    "id": 1367,
+    "name": "Juggernaut",
+    "category": "weapon",
+    "icon": 9,
+    "limit": 99,
+    "description": "[STR+700 / RNG+6 / ATS+50 / DEX+20]",
+    "source_hash": "b73c6863889e6834"
+  },
+  {
+    "id": 1368,
+    "name": "Sherwood",
+    "category": "weapon",
+    "icon": 9,
+    "limit": 99,
+    "description": "[STR+800 / RNG+6]",
+    "source_hash": "4d1442947960166f"
+  },
+  {
+    "id": 1369,
+    "name": "Eclipse Gear",
+    "category": "weapon",
+    "icon": 9,
+    "limit": 99,
+    "description": "[STR+900 / RNG+6]",
+    "source_hash": "53af392d6fb41e48"
+  },
+  {
+    "id": 1370,
+    "name": "Punisher",
+    "category": "weapon",
+    "icon": 9,
+    "limit": 99,
+    "description": "[STR+1000 / RNG+7 / ATS+75 / DEX+25]",
+    "source_hash": "bb06a9484729aa5f"
+  },
+  {
+    "id": 1371,
+    "name": "Purgatorio",
+    "category": "weapon",
+    "icon": 9,
+    "limit": 99,
+    "description": "[STR+1100 / RNG+7 / ATS+100 / DEX+30]",
+    "source_hash": "53275f1d876af314"
+  },
+  {
+    "id": 1372,
+    "name": "Cherished Bow",
+    "category": "weapon",
+    "icon": 9,
+    "limit": 99,
+    "description": "[STR+1200 / RNG+8 / ATS+125 / DEX+35]",
+    "source_hash": "bda3901b4f22254d"
+  },
+  {
+    "id": 1374,
+    "name": "Aster",
+    "category": "weapon",
+    "icon": 9,
+    "limit": 99,
+    "description": "[STR+850 / RNG+6 / ATS+30 / ADF+30 / DEX+10]",
+    "source_hash": "a2f832c1058c30c4"
+  },
+  {
+    "id": 1375,
+    "name": "Aster+1",
+    "category": "weapon",
+    "icon": 9,
+    "limit": 99,
+    "description": "[STR+950 / RNG+7 / ATS+40 / ADF+40 / DEX+20]",
+    "source_hash": "a223d25d2f736ad3"
+  },
+  {
+    "id": 1376,
+    "name": "Aster+2",
+    "category": "weapon",
+    "icon": 9,
+    "limit": 99,
+    "description": "[STR+1300 / RNG+8 / ATS+50 / ADF+50 / DEX+30]",
+    "source_hash": "426fd865ac052be7"
+  },
+  {
+    "id": 1377,
+    "name": "Septenary Bow",
+    "category": "weapon",
+    "icon": 9,
+    "limit": 99,
+    "description": "[STR+1500 / RNG+8 / ATS+60 / ADF+60 / DEX+35]",
+    "source_hash": "bd510b9d4ac13346"
+  },
+  {
+    "id": 1406,
+    "name": "Tatara",
+    "category": "weapon",
+    "icon": 11,
+    "limit": 99,
+    "description": "[STR+450]",
+    "source_hash": "590fe299254a4717"
+  },
+  {
+    "id": 1407,
+    "name": "Amagumo",
+    "category": "weapon",
+    "icon": 11,
+    "limit": 99,
+    "description": "[STR+650]",
+    "source_hash": "7d412f1cd46fe658"
+  },
+  {
+    "id": 1408,
+    "name": "Subaru",
+    "category": "weapon",
+    "icon": 11,
+    "limit": 99,
+    "description": "[STR+750]",
+    "source_hash": "f3fa019a31cde14e"
+  },
+  {
+    "id": 1409,
+    "name": "Ugetsu Zanshin",
+    "category": "weapon",
+    "icon": 11,
+    "limit": 99,
+    "description": "[STR+850]",
+    "source_hash": "323f29ce4115e712"
+  },
+  {
+    "id": 1410,
+    "name": "Yaegaki",
+    "category": "weapon",
+    "icon": 11,
+    "limit": 99,
+    "description": "[STR+950]",
+    "source_hash": "66ca53363aee0c91"
+  },
+  {
+    "id": 1411,
+    "name": "Mumei Jittetsu",
+    "category": "weapon",
+    "icon": 11,
+    "limit": 99,
+    "description": "[STR+1050]",
+    "source_hash": "55c1ee0510f102cc"
+  },
+  {
+    "id": 1412,
+    "name": "Kagutsuchi",
+    "category": "weapon",
+    "icon": 11,
+    "limit": 99,
+    "description": "[STR+1150]",
+    "source_hash": "52f0d2ecdeaa7804"
+  },
+  {
+    "id": 1413,
+    "name": "Hakuryuu",
+    "category": "weapon",
+    "icon": 11,
+    "limit": 99,
+    "description": "[STR+1250]",
+    "source_hash": "6ec745b70d127556"
+  },
+  {
+    "id": 1415,
+    "name": "Hotarukiri",
+    "category": "weapon",
+    "icon": 11,
+    "limit": 99,
+    "description": "[STR+1000 / DEF / ATS / ADF / DEX / AGL+10 / SPD+5]",
+    "source_hash": "14e9af95b306943d"
+  },
+  {
+    "id": 1416,
+    "name": "Hotarukiri+1",
+    "category": "weapon",
+    "icon": 11,
+    "limit": 99,
+    "description": "[STR+1300 / DEF / ATS / ADF / DEX / AGL+15 / SPD+10]",
+    "source_hash": "9d611e81a63a5a9f"
+  },
+  {
+    "id": 1417,
+    "name": "Houkiboshi",
+    "category": "weapon",
+    "icon": 11,
+    "limit": 99,
+    "description": "[STR+1550 / DEF / ATS / ADF / DEX / AGL+20 / SPD+15]",
+    "source_hash": "0c188e1f78e9b564"
+  },
+  {
+    "id": 1420,
+    "name": "Fencer+1",
+    "category": "weapon",
+    "icon": 11,
+    "limit": 99,
+    "description": "[STR+100]",
+    "source_hash": "430eb8db7c4cbde9"
+  },
+  {
+    "id": 1421,
+    "name": "Fencer+2",
+    "category": "weapon",
+    "icon": 11,
+    "limit": 99,
+    "description": "[STR+200]",
+    "source_hash": "d01a8b8162cdcfb8"
+  },
+  {
+    "id": 1424,
+    "name": "Jinu",
+    "category": "weapon",
+    "icon": 11,
+    "limit": 99,
+    "description": "[STR+1000 / ATS / ADF+50 / DEX+25 / AGL / SPD+5 / Anelace Only]",
+    "source_hash": "b6373a8e48fa5640"
+  },
+  {
+    "id": 1425,
+    "name": "Jinu",
+    "category": "weapon",
+    "icon": 11,
+    "limit": 99,
+    "description": "[STR+1600 / ATS / ADF+150 / DEX+100 / AGL / SPD+25 / Anelace Only]",
+    "source_hash": "f32250c50f1fecdf"
+  },
+  {
+    "id": 1451,
+    "name": "Plum Edge",
+    "category": "weapon",
+    "icon": 28,
+    "limit": 99,
+    "description": "[STR+100 / RNG+2]",
+    "source_hash": "b4b40974587dee31"
+  },
+  {
+    "id": 1452,
+    "name": "Lunar Anthem",
+    "category": "weapon",
+    "icon": 28,
+    "limit": 99,
+    "description": "[STR+200 / RNG+2]",
+    "source_hash": "51c09b5d621f85c7"
+  },
+  {
+    "id": 1453,
+    "name": "Septieme Nuit",
+    "category": "weapon",
+    "icon": 28,
+    "limit": 99,
+    "description": "[STR+300 / RNG+2]",
+    "source_hash": "0bad07e528073d1d"
+  },
+  {
+    "id": 1454,
+    "name": "Holy Choir",
+    "category": "weapon",
+    "icon": 28,
+    "limit": 99,
+    "description": "[STR+400 / RNG+2]",
+    "source_hash": "c641d8b54b623f7e"
+  },
+  {
+    "id": 1455,
+    "name": "Silvahn",
+    "category": "weapon",
+    "icon": 28,
+    "limit": 99,
+    "description": "[STR+500 / RNG+3 / ATS+50]",
+    "source_hash": "a5d573b73f268adf"
+  },
+  {
+    "id": 1456,
+    "name": "Roten Himmel",
+    "category": "weapon",
+    "icon": 28,
+    "limit": 99,
+    "description": "[STR+600 / RNG+2]",
+    "source_hash": "218d32af172f056c"
+  },
+  {
+    "id": 1457,
+    "name": "NON_ITEM",
+    "category": "weapon",
+    "icon": 28,
+    "limit": 0,
+    "description": "[STR+700 / RNG+3]",
+    "source_hash": "0205003ef2fc3561"
+  },
+  {
+    "id": 1458,
+    "name": "Ceremonial Sword",
+    "category": "weapon",
+    "icon": 28,
+    "limit": 99,
+    "description": "[STR+800 / RNG+2]",
+    "source_hash": "92baf2fbef292ed4"
+  },
+  {
+    "id": 1459,
+    "name": "Giardino",
+    "category": "weapon",
+    "icon": 28,
+    "limit": 99,
+    "description": "[STR+900 / RNG+3 / ATS+150]",
+    "source_hash": "cc2f9e41a717f328"
+  },
+  {
+    "id": 1460,
+    "name": "Triptych Loa",
+    "category": "weapon",
+    "icon": 28,
+    "limit": 99,
+    "description": "[STR+1000 / RNG+2]",
+    "source_hash": "9be4a0fd948c2e64"
+  },
+  {
+    "id": 1461,
+    "name": "Tabernaculum",
+    "category": "weapon",
+    "icon": 28,
+    "limit": 99,
+    "description": "[STR+1100 / RNG+2 / ATS+200]",
+    "source_hash": "34be55009c93af89"
+  },
+  {
+    "id": 1462,
+    "name": "Agnus Dei",
+    "category": "weapon",
+    "icon": 28,
+    "limit": 99,
+    "description": "[STR+1200 / RNG+3 / ATS+250]",
+    "source_hash": "fce4b6f139f5bdf4"
+  },
+  {
+    "id": 1464,
+    "name": "Morality Sword",
+    "category": "weapon",
+    "icon": 28,
+    "limit": 99,
+    "description": "[STR+1050 / RNG+3 / DEF / ATS / ADF / DEX+5 / AGL / SPD+2]",
+    "source_hash": "db7fbd869ad61c79"
+  },
+  {
+    "id": 1465,
+    "name": "Morality Sword+1",
+    "category": "weapon",
+    "icon": 28,
+    "limit": 99,
+    "description": "[STR+1300 / RNG+3 / DEF / ATS / ADF / DEX+10 / AGL / SPD+5]",
+    "source_hash": "e6bd9368d1c93ed0"
+  },
+  {
+    "id": 1466,
+    "name": "The Recluse",
+    "category": "weapon",
+    "icon": 28,
+    "limit": 0,
+    "description": "[STR+9999 / RNG+3]",
+    "source_hash": "b90615bbc9f15811"
+  },
+  {
+    "id": 1467,
+    "name": "Photon Sword",
+    "category": "weapon",
+    "icon": 28,
+    "limit": 99,
+    "description": "[STR+1500 / RNG+3 / DEF / ATS / ADF / DEX+15 / AGL / SPD+10]",
+    "source_hash": "e3e7a594fe5d1a57"
+  },
+  {
+    "id": 1496,
+    "name": "Nine Lives",
+    "category": "weapon",
+    "icon": 30,
+    "limit": 99,
+    "description": "[STR+750]",
+    "source_hash": "303ce706c6caac09"
+  },
+  {
+    "id": 1497,
+    "name": "Rose Ripper",
+    "category": "weapon",
+    "icon": 30,
+    "limit": 99,
+    "description": "[STR+850]",
+    "source_hash": "677eba0740fa988e"
+  },
+  {
+    "id": 1498,
+    "name": "Camellia Scythe",
+    "category": "weapon",
+    "icon": 30,
+    "limit": 99,
+    "description": "[STR+950]",
+    "source_hash": "36f730aab0f8d613"
+  },
+  {
+    "id": 1499,
+    "name": "Bloody Slaughter",
+    "category": "weapon",
+    "icon": 30,
+    "limit": 99,
+    "description": "[STR+1050]",
+    "source_hash": "69bd1d4391bff36c"
+  },
+  {
+    "id": 1500,
+    "name": "Red Crescent",
+    "category": "weapon",
+    "icon": 30,
+    "limit": 99,
+    "description": "[STR+1150]",
+    "source_hash": "3a9bd81f06875445"
+  },
+  {
+    "id": 1501,
+    "name": "Crimson Scythe",
+    "category": "weapon",
+    "icon": 30,
+    "limit": 99,
+    "description": "[STR+1250]",
+    "source_hash": "54bb56f1da719c40"
+  },
+  {
+    "id": 1503,
+    "name": "Stella Machina",
+    "category": "weapon",
+    "icon": 30,
+    "limit": 99,
+    "description": "[STR+1200 / DEX+50 / AGL+20 / SPD+5]",
+    "source_hash": "97735978361197cc"
+  },
+  {
+    "id": 1504,
+    "name": "Nemesis Ripper",
+    "category": "weapon",
+    "icon": 30,
+    "limit": 99,
+    "description": "[STR+1450 / DEX+100 / AGL+25 / SPD+10]",
+    "source_hash": "2ee48f6049dc0792"
+  },
+  {
+    "id": 1541,
+    "name": "Stun Rod",
+    "category": "weapon",
+    "icon": 31,
+    "limit": 99,
+    "description": "[STR+100]",
+    "source_hash": "822f0f6f46f31fe5"
+  },
+  {
+    "id": 1550,
+    "name": "Fitted Leather",
+    "category": "armor",
+    "icon": 10,
+    "limit": 99,
+    "description": "[DEF+100]",
+    "source_hash": "0fcc2853fff829ff"
+  },
+  {
+    "id": 1551,
+    "name": "Enhanced Denim",
+    "category": "armor",
+    "icon": 10,
+    "limit": 99,
+    "description": "[DEF+200]",
+    "source_hash": "9bb90ca7dd138a8c"
+  },
+  {
+    "id": 1552,
+    "name": "Survival Vest",
+    "category": "armor",
+    "icon": 10,
+    "limit": 99,
+    "description": "[DEF+300]",
+    "source_hash": "c6acca4332027971"
+  },
+  {
+    "id": 1553,
+    "name": "Bestia Coat",
+    "category": "armor",
+    "icon": 10,
+    "limit": 99,
+    "description": "[DEF+400 / ADF+10 / AGL+5]",
+    "source_hash": "1824c64979956429"
+  },
+  {
+    "id": 1554,
+    "name": "Titanium Suit",
+    "category": "armor",
+    "icon": 10,
+    "limit": 99,
+    "description": "[DEF+500]",
+    "source_hash": "47d2bf00c613a4c6"
+  },
+  {
+    "id": 1555,
+    "name": "Bracer Coat",
+    "category": "armor",
+    "icon": 10,
+    "limit": 99,
+    "description": "[DEF+600]",
+    "source_hash": "1a734752d27719fb"
+  },
+  {
+    "id": 1556,
+    "name": "Dragon Tree Jumpsuit",
+    "category": "armor",
+    "icon": 10,
+    "limit": 99,
+    "description": "[DEF+700 / ADF+15 / AGL+5]",
+    "source_hash": "69be6498487e1d6c"
+  },
+  {
+    "id": 1557,
+    "name": "Battle Surcoat",
+    "category": "armor",
+    "icon": 10,
+    "limit": 99,
+    "description": "[DEF+800]",
+    "source_hash": "824c6faf45347dc4"
+  },
+  {
+    "id": 1558,
+    "name": "Amalgam Guard",
+    "category": "armor",
+    "icon": 10,
+    "limit": 99,
+    "description": "[DEF+900]",
+    "source_hash": "46545d44f7761fcd"
+  },
+  {
+    "id": 1559,
+    "name": "Gargan Armor",
+    "category": "armor",
+    "icon": 10,
+    "limit": 99,
+    "description": "[DEF+1000 / ADF+20 / AGL+5]",
+    "source_hash": "e3fd208b2b3f997e"
+  },
+  {
+    "id": 1560,
+    "name": "Cosmic Gear",
+    "category": "armor",
+    "icon": 10,
+    "limit": 99,
+    "description": "[DEF+1100]",
+    "source_hash": "ee98689d5fb1642f"
+  },
+  {
+    "id": 1562,
+    "name": "Ninja Garb",
+    "category": "armor",
+    "icon": 10,
+    "limit": 99,
+    "description": "[DEF+750 / SPD+5 / AGL+100]",
+    "source_hash": "a1b5fa085ea510fa"
+  },
+  {
+    "id": 1563,
+    "name": "Knight Armor",
+    "category": "armor",
+    "icon": 10,
+    "limit": 99,
+    "description": "[DEF+1500 / ADF-600 / AGL-50 / SPD-5 / MOV-1]",
+    "source_hash": "6141d058c55c31e0"
+  },
+  {
+    "id": 1564,
+    "name": "Reflective Robe",
+    "category": "armor",
+    "icon": 10,
+    "limit": 99,
+    "description": "[DEF+650 / ADF+1000 / MOV-1]",
+    "source_hash": "20df272d3e19b67f"
+  },
+  {
+    "id": 1565,
+    "name": "Kitty Suit",
+    "category": "armor",
+    "icon": 10,
+    "limit": 99,
+    "description": "[DEF+750 / DEX+10 / AGL+10 / SPD+30 / MOV+1]",
+    "source_hash": "7c74740fc44de259"
+  },
+  {
+    "id": 1566,
+    "name": "Jagd Armor",
+    "category": "armor",
+    "icon": 10,
+    "limit": 99,
+    "description": "[DEF+1000 / STR+100 / ADF-100 / DEX-50]",
+    "source_hash": "b7d2a1f93a21b7ab"
+  },
+  {
+    "id": 1599,
+    "name": "Leather Vest",
+    "category": "armor",
+    "icon": 10,
+    "limit": 99,
+    "description": "[DEF+5]",
+    "source_hash": "cd2cc6e9c97258b9"
+  },
+  {
+    "id": 1600,
+    "name": "Enhanced Leather",
+    "category": "armor",
+    "icon": 10,
+    "limit": 99,
+    "description": "[DEF+100]",
+    "source_hash": "24da51230ef01d2d"
+  },
+  {
+    "id": 1610,
+    "name": "Kaleido Armor",
+    "category": "armor",
+    "icon": 10,
+    "limit": 99,
+    "description": "[DEF+225 / STR+20 / ADF+20 / SPD+5 / Men Only]",
+    "source_hash": "5c2cf9d11e25635f"
+  },
+  {
+    "id": 1611,
+    "name": "Kaleido Armor+1",
+    "category": "armor",
+    "icon": 10,
+    "limit": 99,
+    "description": "[DEF+525 / STR+40 / ADF+40 / SPD+5 / Men Only]",
+    "source_hash": "89b7fc78dff6f1e3"
+  },
+  {
+    "id": 1612,
+    "name": "Kaleido Armor+2",
+    "category": "armor",
+    "icon": 10,
+    "limit": 99,
+    "description": "[DEF+825 / STR+60 / ADF+60 / SPD+5 / Men Only]",
+    "source_hash": "844344fe8a255e8d"
+  },
+  {
+    "id": 1613,
+    "name": "Kaleido Armor+3",
+    "category": "armor",
+    "icon": 10,
+    "limit": 99,
+    "description": "[DEF+1155 / STR+80 / ADF+80 / SPD+5 / Men Only]",
+    "source_hash": "fcbd195e30786d0a"
+  },
+  {
+    "id": 1614,
+    "name": "Raphael's Halo",
+    "category": "armor",
+    "icon": 10,
+    "limit": 99,
+    "description": "[DEF+1100 / ADF+25 / AGL+5 / Men Only]",
+    "source_hash": "7e22de478fe6a87b"
+  },
+  {
+    "id": 1630,
+    "name": "Schwarz Silk",
+    "category": "armor",
+    "icon": 10,
+    "limit": 99,
+    "description": "[DEF+225 / ATS+50 / AGL+15 / Women Only]",
+    "source_hash": "f602c6f49f250adf"
+  },
+  {
+    "id": 1631,
+    "name": "Schwarz Silk+1",
+    "category": "armor",
+    "icon": 10,
+    "limit": 99,
+    "description": "[DEF+525 / ATS+100 / AGL+30 / Women Only]",
+    "source_hash": "eef351c93b414d71"
+  },
+  {
+    "id": 1632,
+    "name": "Schwarz Silk+2",
+    "category": "armor",
+    "icon": 10,
+    "limit": 99,
+    "description": "[DEF+825 / ATS+150 / AGL+45 / Women Only]",
+    "source_hash": "e243e61958c27b2f"
+  },
+  {
+    "id": 1633,
+    "name": "Schwarz Silk+3",
+    "category": "armor",
+    "icon": 10,
+    "limit": 99,
+    "description": "[DEF+1155 / ATS+200 / AGL+60 / Women Only]",
+    "source_hash": "91e81f075f06dc8e"
+  },
+  {
+    "id": 1634,
+    "name": "Jormungandr",
+    "category": "armor",
+    "icon": 10,
+    "limit": 99,
+    "description": "[DEF+1600 / ADF+300 / SPD-5 / DEX+50 / AGL-50 / MOV-1]",
+    "source_hash": "f9b82157dad57404"
+  },
+  {
+    "id": 1635,
+    "name": "Gabriel's Aura",
+    "category": "armor",
+    "icon": 10,
+    "limit": 99,
+    "description": "[DEF+1100 / ATS+25 / ADF+25 / Women Only]",
+    "source_hash": "58e01e9019dc4969"
+  }
+]

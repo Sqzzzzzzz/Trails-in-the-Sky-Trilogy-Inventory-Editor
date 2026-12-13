@@ -1,0 +1,3 @@
+# Preserve byte-for-byte copies of upstream notices across Windows checkouts.
+**/*.txt -text
+

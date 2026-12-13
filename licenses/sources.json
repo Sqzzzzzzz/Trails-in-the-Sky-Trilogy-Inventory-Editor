@@ -1,0 +1,158 @@
+{
+  "PyInstaller/COPYING.txt": {
+    "source": "PyInstaller 6.22.3 wheel",
+    "sha256": "0598064c7d2718e38d7914a7d08343b2fa008e3bea9ebba2aa7a6ffa5900dd64"
+  },
+  "Python/LICENSE.txt": {
+    "source": "CPython 3.12.10 Windows x64 distribution",
+    "sha256": "e502c6b880ff58d614901495a9009c136539cd0b1e2a2abb8fc00b934c203419"
+  },
+  "Qt/AFL-2.1.txt": {
+    "source": "https://github.com/qt/qtbase/blob/5af1a37e31a869cd6eb8a73d82e2c71a450e6634/LICENSES/AFL-2.1.txt",
+    "sha256": "c3b60514ea78a62983264984f266b0bd78c240831f0135032667c579558d4c9b"
+  },
+  "Qt/Apache-2.0.txt": {
+    "source": "https://github.com/qt/qtbase/blob/5af1a37e31a869cd6eb8a73d82e2c71a450e6634/LICENSES/Apache-2.0.txt",
+    "sha256": "870e20c217d15bcfcbe53d7c5867cd8fac44a4ca0b41fc1eb843557e16063eba"
+  },
+  "Qt/Bitstream-Vera.txt": {
+    "source": "https://github.com/qt/qtbase/blob/5af1a37e31a869cd6eb8a73d82e2c71a450e6634/LICENSES/Bitstream-Vera.txt",
+    "sha256": "3f1a11bc99a21ddb62d0eb9f3ed2e1b530ed13230fc79e5aa68be2a0a1a8082f"
+  },
+  "Qt/blessing.txt": {
+    "source": "https://github.com/qt/qtbase/blob/5af1a37e31a869cd6eb8a73d82e2c71a450e6634/LICENSES/blessing.txt",
+    "sha256": "95cab6c53810bf15b7cd98bd8dca44001ef95bf398df413740caf5cdd1ce506c"
+  },
+  "Qt/BSD-2-Clause.txt": {
+    "source": "https://github.com/qt/qtbase/blob/5af1a37e31a869cd6eb8a73d82e2c71a450e6634/LICENSES/BSD-2-Clause.txt",
+    "sha256": "15aebee7e0802f20c836d114bbdd291d3cfec6f025f4e90b002317954cb6cb9e"
+  },
+  "Qt/BSD-3-Clause.txt": {
+    "source": "https://github.com/qt/qtbase/blob/5af1a37e31a869cd6eb8a73d82e2c71a450e6634/LICENSES/BSD-3-Clause.txt",
+    "sha256": "8b689dceb6069cabf811503026c5f3014d4ca4eaecf798136eb65d336eb82e86"
+  },
+  "Qt/BSD-4-Clause.txt": {
+    "source": "https://github.com/qt/qtbase/blob/5af1a37e31a869cd6eb8a73d82e2c71a450e6634/LICENSES/BSD-4-Clause.txt",
+    "sha256": "b90a3b08a96c0a014132aa8861c154f05566a8da28e7821e5052a7a04ff730c5"
+  },
+  "Qt/BSL-1.0.txt": {
+    "source": "https://github.com/qt/qtbase/blob/5af1a37e31a869cd6eb8a73d82e2c71a450e6634/LICENSES/BSL-1.0.txt",
+    "sha256": "5d60979b88c388491dc72889bdb733e9d6e258edb2035072f9ee701fb1820d8b"
+  },
+  "Qt/CC0-1.0.txt": {
+    "source": "https://github.com/qt/qtbase/blob/5af1a37e31a869cd6eb8a73d82e2c71a450e6634/LICENSES/CC0-1.0.txt",
+    "sha256": "f4e7f373b9b996950337e8d41a4a2939c2d90b7725e9baf3d5084a22717ad328"
+  },
+  "Qt/FTL.txt": {
+    "source": "https://github.com/qt/qtbase/blob/5af1a37e31a869cd6eb8a73d82e2c71a450e6634/LICENSES/FTL.txt",
+    "sha256": "650737ec7589c35600de73b0db88dafb314f7e32e7e3cf38d0c87ceb1a7ed31b"
+  },
+  "Qt/GFDL-1.3-no-invariants-only.txt": {
+    "source": "https://github.com/qt/qtbase/blob/5af1a37e31a869cd6eb8a73d82e2c71a450e6634/LICENSES/GFDL-1.3-no-invariants-only.txt",
+    "sha256": "ad59b1b4ad0fb244d232a50c638d398784ea8668e963470da8d342263afb9ee7"
+  },
+  "Qt/GPL-2.0-only.txt": {
+    "source": "https://github.com/qt/qtbase/blob/5af1a37e31a869cd6eb8a73d82e2c71a450e6634/LICENSES/GPL-2.0-only.txt",
+    "sha256": "189b1af95d661151e054cea10c91b3d754e4de4d3fecfb074c1fb29476f7167b"
+  },
+  "Qt/GPL-2.0-or-later.txt": {
+    "source": "https://github.com/qt/qtbase/blob/5af1a37e31a869cd6eb8a73d82e2c71a450e6634/LICENSES/GPL-2.0-or-later.txt",
+    "sha256": "189b1af95d661151e054cea10c91b3d754e4de4d3fecfb074c1fb29476f7167b"
+  },
+  "Qt/GPL-3.0-only.txt": {
+    "source": "https://github.com/qt/qtbase/blob/5af1a37e31a869cd6eb8a73d82e2c71a450e6634/LICENSES/GPL-3.0-only.txt",
+    "sha256": "0b383d5a63da644f628d99c33976ea6487ed89aaa59f0b3257992deac1171e6b"
+  },
+  "Qt/HPND.txt": {
+    "source": "https://github.com/qt/qtbase/blob/5af1a37e31a869cd6eb8a73d82e2c71a450e6634/LICENSES/HPND.txt",
+    "sha256": "808bff7f698b4069859528c934df4fc7a636aa27fcfe638ffefaa6d6d705c014"
+  },
+  "Qt/IJG.txt": {
+    "source": "https://github.com/qt/qtbase/blob/5af1a37e31a869cd6eb8a73d82e2c71a450e6634/LICENSES/IJG.txt",
+    "sha256": "591843026517f5072df6c777d16029f48bb07090785b7f2fc89e48581fcee542"
+  },
+  "Qt/Imlib2.txt": {
+    "source": "https://github.com/qt/qtbase/blob/5af1a37e31a869cd6eb8a73d82e2c71a450e6634/LICENSES/Imlib2.txt",
+    "sha256": "f422ffcf1efa74f7bac3ba82deeaecce99f9d33bd8ff17b85587cc3182259b14"
+  },
+  "Qt/IPL-1.0.txt": {
+    "source": "https://github.com/qt/qtbase/blob/5af1a37e31a869cd6eb8a73d82e2c71a450e6634/LICENSES/IPL-1.0.txt",
+    "sha256": "a3de3d2aa15b78e6d724a9c2b1c35313aa783dc4d25dddfcc7ca21b01f6b75b2"
+  },
+  "Qt/LGPL-2.1-or-later.txt": {
+    "source": "https://github.com/qt/qtbase/blob/5af1a37e31a869cd6eb8a73d82e2c71a450e6634/LICENSES/LGPL-2.1-or-later.txt",
+    "sha256": "bcbc481adfd93219dd88d0ed7940cf534867d2df1f1734b5b39646477b8c8665"
+  },
+  "Qt/LGPL-3.0-only.txt": {
+    "source": "https://github.com/qt/qtbase/blob/5af1a37e31a869cd6eb8a73d82e2c71a450e6634/LICENSES/LGPL-3.0-only.txt",
+    "sha256": "ea7d049c7705dc13afc202dd18e1827f3484f8212fd3fa7b82fc4a0c363432c9"
+  },
+  "Qt/libpng-2.0.txt": {
+    "source": "https://github.com/qt/qtbase/blob/5af1a37e31a869cd6eb8a73d82e2c71a450e6634/LICENSES/libpng-2.0.txt",
+    "sha256": "905fe5046517c4fe3bc63f36cb7b80d373e174e4afe03da1f5ad0077379dce0a"
+  },
+  "Qt/Libpng.txt": {
+    "source": "https://github.com/qt/qtbase/blob/5af1a37e31a869cd6eb8a73d82e2c71a450e6634/LICENSES/Libpng.txt",
+    "sha256": "9bd3b79536de9b3db5ed90b6b72d3e1120b92cf5867b8ff781c328f08f461c5f"
+  },
+  "Qt/LicenseRef-BSD-3-Clause-with-PCRE2-Binary-Like-Packages-Exception.txt": {
+    "source": "https://github.com/qt/qtbase/blob/5af1a37e31a869cd6eb8a73d82e2c71a450e6634/LICENSES/LicenseRef-BSD-3-Clause-with-PCRE2-Binary-Like-Packages-Exception.txt",
+    "sha256": "f74e5438a479ce74ec46aff466b1a3149ebc5421d34400def427e2163645c254"
+  },
+  "Qt/LicenseRef-ICC-License.txt": {
+    "source": "https://github.com/qt/qtbase/blob/5af1a37e31a869cd6eb8a73d82e2c71a450e6634/LICENSES/LicenseRef-ICC-License.txt",
+    "sha256": "38beed26819b3bf9fc3fb0c217b9be0293ff49bc8654663c2ad52d6b39dc95d5"
+  },
+  "Qt/LicenseRef-Lcs-Telegraphics.txt": {
+    "source": "https://github.com/qt/qtbase/blob/5af1a37e31a869cd6eb8a73d82e2c71a450e6634/LICENSES/LicenseRef-Lcs-Telegraphics.txt",
+    "sha256": "84d2be44294787d7c29783a77cb6df6d36f8cd4411de9d6d823f77f5512df865"
+  },
+  "Qt/LicenseRef-SHA1-Public-Domain.txt": {
+    "source": "https://github.com/qt/qtbase/blob/5af1a37e31a869cd6eb8a73d82e2c71a450e6634/LICENSES/LicenseRef-SHA1-Public-Domain.txt",
+    "sha256": "5c2b0221a61137bbfaacb3dd902770dc7e6e7e2977f97c781a786c8997a01563"
+  },
+  "Qt/Linux-syscall-note.txt": {
+    "source": "https://github.com/qt/qtbase/blob/5af1a37e31a869cd6eb8a73d82e2c71a450e6634/LICENSES/Linux-syscall-note.txt",
+    "sha256": "4a08614ebd00db2d83d49bcdbaeedd35ded62c0dfddb237de8066f81ec8a28dd"
+  },
+  "Qt/MIT-Khronos-old.txt": {
+    "source": "https://github.com/qt/qtbase/blob/5af1a37e31a869cd6eb8a73d82e2c71a450e6634/LICENSES/MIT-Khronos-old.txt",
+    "sha256": "e574d73d0e04d2d4a0fc7feb5c00f2afbd4ba541ce35755c9bb97baf2907f27e"
+  },
+  "Qt/MIT-open-group.txt": {
+    "source": "https://github.com/qt/qtbase/blob/5af1a37e31a869cd6eb8a73d82e2c71a450e6634/LICENSES/MIT-open-group.txt",
+    "sha256": "56dc7bdc8c3a35fd1b6e4378fc21ef792ab193e8405beebdac02fb084ddbafb9"
+  },
+  "Qt/MIT.txt": {
+    "source": "https://github.com/qt/qtbase/blob/5af1a37e31a869cd6eb8a73d82e2c71a450e6634/LICENSES/MIT.txt",
+    "sha256": "bef29b4cc9fda621a7feadeeff810a4bb68f7bfb3f280f8989cec60e52d4ae8d"
+  },
+  "Qt/MPL-2.0.txt": {
+    "source": "https://github.com/qt/qtbase/blob/5af1a37e31a869cd6eb8a73d82e2c71a450e6634/LICENSES/MPL-2.0.txt",
+    "sha256": "9221c2f936159b8446d329249fb4c0f25be510f447383a0f13336ac7985668a3"
+  },
+  "Qt/Qt-GPL-exception-1.0.txt": {
+    "source": "https://github.com/qt/qtbase/blob/5af1a37e31a869cd6eb8a73d82e2c71a450e6634/LICENSES/Qt-GPL-exception-1.0.txt",
+    "sha256": "c7daae6dbde7cbc69a4873db880eb49e91acf41030e5d2653ca5d36f6c608d49"
+  },
+  "Qt/SPL-1.0.txt": {
+    "source": "https://github.com/qt/qtbase/blob/5af1a37e31a869cd6eb8a73d82e2c71a450e6634/LICENSES/SPL-1.0.txt",
+    "sha256": "825bb5f6e4cc66e55f676ef0c36bab580f021a1136b446bb27dae799cd0a15f2"
+  },
+  "Qt/Unicode-3.0.txt": {
+    "source": "https://github.com/qt/qtbase/blob/5af1a37e31a869cd6eb8a73d82e2c71a450e6634/LICENSES/Unicode-3.0.txt",
+    "sha256": "859afd3cf7ec0b9c7fcffbf1fc7fce0b924a8395bbb1a5b02395a28ac0ae0ad0"
+  },
+  "Qt/X11.txt": {
+    "source": "https://github.com/qt/qtbase/blob/5af1a37e31a869cd6eb8a73d82e2c71a450e6634/LICENSES/X11.txt",
+    "sha256": "fa9873759c6355b06e29c20a5d394cc4c4dffce9eec6ee0fc17353bface36d2d"
+  },
+  "Qt/Xerox.txt": {
+    "source": "https://github.com/qt/qtbase/blob/5af1a37e31a869cd6eb8a73d82e2c71a450e6634/LICENSES/Xerox.txt",
+    "sha256": "611f3dafd25517249f0e85d0e1ac88b9221bcac837cb9dcb10c1e44c4f23b90f"
+  },
+  "Qt/Zlib.txt": {
+    "source": "https://github.com/qt/qtbase/blob/5af1a37e31a869cd6eb8a73d82e2c71a450e6634/LICENSES/Zlib.txt",
+    "sha256": "7835e731da238372611797f1c24d7214f8b55f57cbd80141a73715eeb2ad7d6d"
+  }
+}

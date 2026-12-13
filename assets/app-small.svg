@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2=".28" y2="1">
+      <stop stop-color="#fff5a9"/><stop offset=".43" stop-color="#f9aa24"/>
+      <stop offset=".75" stop-color="#ffeb85"/><stop offset="1" stop-color="#ca6416"/>
+    </linearGradient>
+    <linearGradient id="blue" x1=".2" y1="0" x2=".56" y2="1">
+      <stop stop-color="white"/><stop offset=".42" stop-color="#39e5ff"/>
+      <stop offset=".8" stop-color="#0872ff"/><stop offset="1" stop-color="#82dfff"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#0c1a36" stroke-width="2.4" stroke-linejoin="round">
+    <circle cx="32" cy="10" r="7" fill="url(#gold)"/>
+    <circle cx="32" cy="34" r="24" fill="url(#gold)"/>
+    <path d="M25 29L2 11Q2 23 10 29L3 27Q6 39 22 45Z M39 29L62 11Q62 23 54 29L61 27Q58 39 42 45Z" fill="#e2fbff"/>
+    <circle cx="32" cy="34" r="17" fill="#102961"/>
+    <path d="M32 16L45 28V40L32 53L19 40V28Z" fill="url(#blue)" stroke="#ffed96" stroke-width="2.5"/>
+  </g>
+  <path d="M32 19L22 30L29 32Z M24 26L26 30L32 32L26 34L24 40L23 34L19 32L23 30Z" fill="white"/>
+  <path d="M42 29L37 35L32 50L43 39Z" fill="#244cd5"/>
+</svg>

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="brass" x1="0" y1="0" x2="0.28" y2="1">
+      <stop stop-color="#fffad2"/><stop offset=".16" stop-color="#ffe187"/>
+      <stop offset=".38" stop-color="#bd651e"/><stop offset=".60" stop-color="#ffce55"/>
+      <stop offset=".78" stop-color="#fff8b3"/><stop offset="1" stop-color="#b4651d"/>
+    </linearGradient>
+    <linearGradient id="rim" x1=".15" y1="0" x2=".95" y2="1">
+      <stop stop-color="#ffcc58"/><stop offset=".24" stop-color="#fff7c0"/>
+      <stop offset=".49" stop-color="#a65116"/><stop offset=".68" stop-color="#ffe796"/>
+      <stop offset=".88" stop-color="#f8aa2e"/><stop offset="1" stop-color="#793513"/>
+    </linearGradient>
+    <linearGradient id="ice" x1="0" y1="0" x2=".48" y2="1">
+      <stop stop-color="white"/><stop offset=".38" stop-color="#ecfcff"/>
+      <stop offset=".65" stop-color="#94d5ff"/><stop offset=".93" stop-color="#5396d5"/>
+      <stop offset="1" stop-color="#3064aa"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2=".35" y2="1">
+      <stop stop-color="#e6ffff"/><stop offset=".32" stop-color="#51e7ff"/>
+      <stop offset=".57" stop-color="#078ded"/><stop offset=".8" stop-color="#1b46c7"/>
+      <stop offset="1" stop-color="#8fbbff"/>
+    </linearGradient>
+    <radialGradient id="dial" cx=".35" cy=".2" r=".82">
+      <stop stop-color="#2b67a5"/><stop offset=".46" stop-color="#123367"/>
+      <stop offset=".79" stop-color="#091a3e"/><stop offset="1" stop-color="#245a90"/>
+    </radialGradient>
+    <g id="wing" stroke-linejoin="round">
+      <path d="M75 113C69 83 29 72 4 41Q2 77 25 95L10 92Q14 118 36 132L23 129Q28 157 66 172L84 152Z" fill="#285792" stroke="#091c3b" stroke-width="6"/>
+      <path d="M75 113C69 83 29 72 4 41Q2 77 25 95L10 92Q14 118 36 132L23 129Q28 157 66 172L84 152Z" fill="url(#ice)" stroke="#ffdf91" stroke-width="3"/>
+      <path d="M6 48Q26 74 51 84L68 103Q21 84 6 48Z" fill="white"/>
+      <path d="M18 82Q36 99 68 108L76 125Q36 108 18 82Z" fill="#376fa8"/>
+      <path d="M13 95Q37 109 64 116L71 128Q25 112 13 95Z" fill="#f3ffff"/>
+      <path d="M24 119Q44 134 72 139L74 154Q47 141 24 119Z" fill="#3464a0"/>
+      <path d="M25 131Q42 142 66 149L69 158Q43 149 25 131Z" fill="#cdedff"/>
+      <path d="M24 95Q51 113 69 117M35 132L69 145" fill="none" stroke="#e9a845" stroke-width="2.5"/>
+    </g>
+    <g id="mark">
+      <path d="M128 55V68" stroke="#ffda77" stroke-width="4"/>
+      <path d="M128 56V62" stroke="#fef5c0" stroke-width="2" transform="rotate(7.5 128 134)"/>
+      <path d="M128 56V64" stroke="#e6bf72" stroke-width="2" transform="rotate(15 128 134)"/>
+      <path d="M128 56V62" stroke="#fef5c0" stroke-width="2" transform="rotate(22.5 128 134)"/>
+    </g>
+    <g id="dialquarter">
+      <use xlink:href="#mark"/>
+      <use xlink:href="#mark" transform="rotate(30 128 134)"/>
+      <use xlink:href="#mark" transform="rotate(60 128 134)"/>
+    </g>
+    <g id="mount" stroke-linejoin="round">
+      <path d="M108 54L115 36L128 21L141 36L148 54L128 82Z" fill="url(#brass)" stroke="#3b241b" stroke-width="3"/>
+      <path d="M116 51L128 34L140 51L128 69Z" fill="#4a2717"/>
+      <path d="M120 51L128 39L136 51L128 62Z" fill="#ed6335"/>
+      <path d="M120 51L128 39L129 50Z" fill="#fff5a8"/>
+    </g>
+  </defs>
+  <g stroke="#0a1c39" stroke-width="5" stroke-linejoin="round">
+    <circle cx="128" cy="27" r="22" fill="url(#brass)"/>
+    <circle cx="128" cy="27" r="12" fill="#162745" stroke="#874416" stroke-width="3"/>
+    <path d="M108 26L115 23H141L148 26V43H108Z" fill="url(#brass)"/>
+    <circle cx="128" cy="134" r="95" fill="url(#brass)"/>
+    <circle cx="128" cy="134" r="88" fill="url(#rim)" stroke="#81401c" stroke-width="2"/>
+    <circle cx="128" cy="134" r="81" fill="url(#dial)" stroke="#472815" stroke-width="4"/>
+  </g>
+  <circle cx="128" cy="134" r="80" fill="none" stroke="#ffdd8f" stroke-width="2"/>
+  <use xlink:href="#dialquarter"/>
+  <use xlink:href="#dialquarter" transform="rotate(90 128 134)"/>
+  <use xlink:href="#dialquarter" transform="rotate(180 128 134)"/>
+  <use xlink:href="#dialquarter" transform="rotate(270 128 134)"/>
+  <use xlink:href="#mount"/>
+  <use xlink:href="#mount" transform="rotate(180 128 134)"/>
+  <use xlink:href="#wing"/>
+  <use xlink:href="#wing" transform="translate(256 0) scale(-1 1)"/>
+  <circle cx="128" cy="134" r="62" fill="url(#rim)" stroke="#382317" stroke-width="3"/>
+  <circle cx="128" cy="134" r="56" fill="url(#dial)" stroke="#fff1b1" stroke-width="2"/>
+  <path d="M128 67L144 113L199 134L144 154L128 200L112 154L57 134L112 113Z" fill="url(#brass)" stroke="#653115" stroke-width="2"/>
+  <path d="M128 70L171 106V161L128 198L85 161V106Z" fill="url(#brass)" stroke="#0b1c3e" stroke-width="4"/>
+  <path d="M128 79L164 109V158L128 189L92 158V109Z" fill="url(#glass)" stroke="#102861" stroke-width="3"/>
+  <path d="M93 110L128 80L110 118L93 157Z" fill="#9cffff"/>
+  <path d="M128 80L163 110L145 118L128 95Z" fill="#24afff"/>
+  <path d="M110 118L128 80L145 118L128 106Z" fill="#e1ffff"/>
+  <path d="M163 110V158L145 152L145 118Z" fill="#0b43a8"/>
+  <path d="M93 157L110 118L110 152L128 188Z" fill="#0655cd"/>
+  <path d="M110 152L128 168L145 152L128 188Z" fill="#29d3ff"/>
+  <path d="M145 152L163 158L128 188Z" fill="#3869fc"/>
+  <path d="M106 113L111 95L114 113L132 117L114 120L110 141L106 121L92 117Z" fill="white"/>
+  <path d="M145 144L148 135L150 144L158 146L150 149L148 158L145 149L137 146Z" fill="#bbfaff"/>
+</svg>

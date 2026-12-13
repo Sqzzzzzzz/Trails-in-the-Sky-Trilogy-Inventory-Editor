@@ -1,0 +1,4 @@
+licenses/** -text
+*.png binary
+*.ico binary
+
