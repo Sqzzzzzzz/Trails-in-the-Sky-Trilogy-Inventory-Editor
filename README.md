@@ -9,11 +9,11 @@
 A bilingual inventory editor for the original PC trilogy.  
 Двуязычный редактор инвентаря для оригинальной трилогии на ПК.
 
-<kbd>Windows x64</kbd>　<kbd>v1.0.2</kbd>　<kbd>EN / RU</kbd>　<kbd>New Game+</kbd>　<kbd>Offline</kbd>
+<kbd>Windows x64</kbd>　<kbd>v1.0.3</kbd>　<kbd>EN / RU</kbd>　<kbd>New Game+</kbd>　<kbd>Offline</kbd>
 
-### [Download EXE · Скачать EXE](https://github.com/Sqzzzzzzz/Trails-in-the-Sky-Trilogy-Inventory-Editor/releases/download/v1.0.2/Trails-in-the-Sky-Trilogy-Inventory-Editor-v1.0.2-x64.exe)
+### [Download EXE · Скачать EXE](https://github.com/Sqzzzzzzz/Trails-in-the-Sky-Trilogy-Inventory-Editor/releases/download/v1.0.3/Trails-in-the-Sky-Trilogy-Inventory-Editor-v1.0.3-x64.exe)
 
-[English](#english)　·　[Русский](#русский)　·　[Release notes / О выпуске](https://github.com/Sqzzzzzzz/Trails-in-the-Sky-Trilogy-Inventory-Editor/releases/tag/v1.0.2)
+[English](#english)　·　[Русский](#русский)　·　[Release notes / О выпуске](https://github.com/Sqzzzzzzz/Trails-in-the-Sky-Trilogy-Inventory-Editor/releases/tag/v1.0.3)
 
 </div>
 
@@ -25,11 +25,11 @@ Find an item, check what it does in the selected game, and set the quantity you 
 
 **New Game+ (NG+) saves are supported in FC, SC and the 3rd.** Open a save from your NG+ playthrough and edit it like any other slot. All three Steam games loaded the edited saves, saved them to new slots and loaded those slots again after a restart. In SC, the test covered the opening sequence before the scripted item handover. [See the results for each game](docs/VALIDATION.md#new-game).
 
-**Fixed in 1.0.2** · A blank or out-of-range quantity can no longer silently change an entire selection. The editor also checks whether another file has taken the place of the open save before overwriting it. If the slot has changed, use **Ctrl+Shift+S** to keep your edits in a separate copy. [See all fixes](CHANGELOG.md).
+**What’s new in 1.0.3** · Holding **Delete** removes only the selected items. After a batch removal, the next item stays unselected. The editor also checks where it writes backups and remembers your place in the list when you resize the window. [All fixes](CHANGELOG.md) · [Test results](docs/VALIDATION.md)
 
 ### First edit
 
-1. Close the game and let Steam finish syncing. Run the [single Windows executable](https://github.com/Sqzzzzzzz/Trails-in-the-Sky-Trilogy-Inventory-Editor/releases/download/v1.0.2/Trails-in-the-Sky-Trilogy-Inventory-Editor-v1.0.2-x64.exe). Python and Qt are included.
+1. Close the game and let Steam finish syncing. Run the [single Windows executable](https://github.com/Sqzzzzzzz/Trails-in-the-Sky-Trilogy-Inventory-Editor/releases/download/v1.0.3/Trails-in-the-Sky-Trilogy-Inventory-Editor-v1.0.3-x64.exe). Python and Qt are included.
 2. Select **FC**, **SC** or **the 3rd**. Check the slot, date and play time. You can also use **Find saves**, open a file, or drop a save onto the window.
 3. Search for `Tear Balm`, `тиар` or `0501`. Select the item, enter the **final quantity** and press **Enter**.
 4. Review **Changes**. Press **Ctrl+Shift+S** to try your edit in a new slot. Load that copy in the game to check the result.
@@ -54,11 +54,11 @@ Only inventory records are edited. Character data, equipped gear, levels, story 
 
 [![Trails in the Sky SC — русские названия, фильтр кварцев и избранное](docs/screenshots/sc-ru.png)](docs/screenshots/sc-ru.png)
 
-**Исправлено в 1.0.2** · Пустое поле или число вне допустимого диапазона больше не приводят к незаметной замене количества у всех выделенных предметов. Перед перезаписью редактор также проверяет, не подменился ли открытый файл. Если слот изменился, нажмите **Ctrl+Shift+S**, чтобы записать правки в отдельную копию. [Все исправления](CHANGELOG.md).
+**Что нового в 1.0.3** · Если удерживать **Delete**, удалятся только выделенные предметы. После массового удаления следующая строка останется невыделенной. Редактор также проверяет, куда записывает резервные копии, и сохраняет положение списка при изменении размера окна. [Все исправления](CHANGELOG.md) · [Результаты проверок](docs/VALIDATION.md)
 
 ### Первая правка
 
-1. Закройте игру и дождитесь завершения синхронизации Steam. Запустите [EXE для Windows](https://github.com/Sqzzzzzzz/Trails-in-the-Sky-Trilogy-Inventory-Editor/releases/download/v1.0.2/Trails-in-the-Sky-Trilogy-Inventory-Editor-v1.0.2-x64.exe). Python и Qt уже включены.
+1. Закройте игру и дождитесь завершения синхронизации Steam. Запустите [EXE для Windows](https://github.com/Sqzzzzzzz/Trails-in-the-Sky-Trilogy-Inventory-Editor/releases/download/v1.0.3/Trails-in-the-Sky-Trilogy-Inventory-Editor-v1.0.3-x64.exe). Python и Qt уже включены.
 2. Выберите **FC**, **SC** или **the 3rd**. Проверьте номер слота, дату и время в игре. Можно воспользоваться автопоиском, открыть файл вручную или перетащить сохранение в окно.
 3. Введите `тиар`, `Tear Balm` или `0501`. Выберите предмет, укажите **итоговое количество** и нажмите **Enter**.
 4. Откройте **Изменения**. Нажмите **Ctrl+Shift+S**, чтобы записать копию в свободный слот. Загрузите её в игре и проверьте результат.

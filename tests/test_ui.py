@@ -104,6 +104,63 @@ def click_row(table, row, modifier=Qt.KeyboardModifier.NoModifier):
     QTest.mouseClick(table.viewport(), Qt.MouseButton.LeftButton, modifier, point)
 
 
+def test_self_test_accepts_fallback_for_broken_optional_archives(app, tmp_path, monkeypatch):
+    from main import self_test
+    from tests.test_installations import fixture_game
+
+    fixture_game(tmp_path / "Trails in the Sky FC", "fc")
+    monkeypatch.setenv("SKY_STEAM_COMMON", str(tmp_path))
+    monkeypatch.delenv("SKY_EXPECT_GAME_ICONS", raising=False)
+    assert self_test(app) == 0
+    monkeypatch.setenv("SKY_EXPECT_GAME_ICONS", "1")
+    assert self_test(app) == 1
+
+
+@pytest.mark.parametrize("exit_mode", ["success", "documents", "dirty"])
+def test_self_test_releases_its_window_on_every_exit(app, tmp_path, monkeypatch, exit_mode):
+    import main
+    from sky_editor.backend import EditorCore
+
+    monkeypatch.setenv("SKY_STEAM_COMMON", str(tmp_path))
+    monkeypatch.setenv("SKY_EXPECT_GAME_ICONS", "0")
+    if exit_mode == "documents":
+        monkeypatch.setattr(main, "validate_documents", lambda: False)
+    if exit_mode == "dirty":
+        monkeypatch.setattr(EditorCore, "overwrite_with_backup", lambda *_: None)
+    monkeypatch.setattr(Dialog, "exec", lambda *_: pytest.fail("Interactive self-test dialog"))
+    previous = {w for w in app.topLevelWidgets() if isinstance(w, MainWindow)}
+    for _ in range(2):
+        assert main.self_test(app) == (0 if exit_mode == "success" else 1)
+        assert {w for w in app.topLevelWidgets() if isinstance(w, MainWindow)} == previous
+
+
+@pytest.mark.parametrize("mode", ["complete_second", "split", "icons_only"])
+def test_self_test_checks_only_the_selected_installation_cache(app, tmp_path, monkeypatch, mode):
+    from main import self_test
+    from sky_editor import game_icons, resources
+    from sky_editor.game_text import GameText
+
+    first, second = tmp_path / "first", tmp_path / "second"
+    text_folder = {"complete_second": second, "split": first, "icons_only": None}[mode]
+    monkeypatch.delenv("SKY_EXPECT_GAME_ICONS", raising=False)
+    monkeypatch.setattr(resources, "candidate_folders", lambda game: [first, second])
+    monkeypatch.setattr(game_icons, "installation_folders", lambda *args: [first, second])
+    monkeypatch.setattr(
+        game_icons, "has_game_files", lambda game, path: mode != "split" or path == second
+    )
+    monkeypatch.setattr(game_icons, "read_member", lambda folder, *_: folder.name.encode())
+    monkeypatch.setattr(game_icons, "unpack", lambda buf: b"\x00\xff" * 512**2)
+
+    def read_text(game, folder, **kwargs):
+        if folder != text_folder:
+            raise FileNotFoundError
+        rows = {i: (r.name, r.description) for i, r in resources.load_catalog(game).items()}
+        return GameText(rows, "en")
+
+    monkeypatch.setattr(resources, "read_game_text", read_text)
+    assert self_test(app) == 0
+
+
 def test_banner_tracks_chapter_and_language_without_reloading_on_paint(window, monkeypatch):
     from sky_editor import hud
 
@@ -461,6 +518,61 @@ def test_external_change_blocks_overwrite_and_keeps_staged_edits(loaded, answer)
     assert not w.core.backup_dir.exists()
 
 
+def test_save_copy_reserves_missing_source_number(loaded, monkeypatch):
+    w = loaded
+    expected = w.core.source
+    expected.unlink()
+    seen = []
+
+    def suggest(game, last):
+        seen.append((game, last))
+        return expected.with_name("SVDAT002.SAV")
+
+    monkeypatch.setattr(discovery, "free_slot", suggest)
+    w.save_copy()
+    assert seen == [("fc", expected)]
+    assert not expected.exists()
+
+
+@pytest.mark.parametrize(
+    "failure", ["locked", "{", "[]", '{"autoload":0}', '{"autoload":"false"}', '{"autoload":null}']
+)
+def test_unreadable_preferences_never_enable_autoload(window, monkeypatch, app, failure):
+    from sky_editor import storage
+
+    root = window.prefs.root
+    window.prefs.save()
+    path = window.prefs.path
+    if failure == "locked":
+
+        def deny(*args):
+            raise PermissionError("locked")
+
+        monkeypatch.setattr(storage, "read_limited", deny)
+    else:
+        path.write_text(failure, encoding="utf-8")
+    original = path.read_bytes()
+    calls = []
+    monkeypatch.setattr(discovery, "discover", lambda *args: calls.append(args) or [])
+    other = MainWindow(Preferences(root))
+    try:
+        other.show()
+        app.processEvents()
+        assert not calls and not other.prefs.autoload and other.core.source is None
+        assert other.t("prefs_unreadable") in other.status_text.text()
+        assert path.read_bytes() == original
+    finally:
+        other.close()
+        other.deleteLater()
+
+
+def test_keyboard_on_startup_targets_the_item_card(loaded, app):
+    w = loaded
+    assert app.focusWidget() is w.active
+    QTest.keyClick(app.focusWidget(), Qt.Key.Key_Return)
+    assert w.quantity.hasFocus() and w.card_ids == {501}
+
+
 def test_shortcuts_and_resize_keep_the_selected_item(loaded, app):
     w = loaded
     QTest.keyClick(w.inventory, Qt.Key.Key_F, CTRL)
@@ -545,6 +657,27 @@ def test_delete_and_readd_stays_on_same_item(loaded):
     w.quantity.setValue(5)
     w.add.click()
     assert w.inventory.selected_ids() == [502] and w.core.items[502] == 5
+
+
+@pytest.mark.parametrize("batch", [False, True])
+@pytest.mark.parametrize("control", ["remove", "delete_btn"])
+def test_second_remove_cannot_delete_an_unselected_stack(loaded, batch, control):
+    w = loaded
+    w.core.change({503: 5, 504: 9})
+    w.reload_tables()
+    if not batch:
+        w.search.setText("0501")  # The deleted row cannot stay selected in this catalog.
+    w.inventory.select_ids([501, 502] if batch else [502])
+    initial = w.core.items.copy()
+    expected = {i: q for i, q in initial.items() if i not in w.card_ids}
+    action = getattr(w, control)
+    assert action.isEnabled()
+    action.click()
+    assert not action.isEnabled() and not w.inventory.selected_ids()
+    action.click()
+    assert w.core.items == expected
+    w.undo.click()
+    assert w.core.items == initial
 
 
 def test_over_limit_input_requires_a_deliberate_edit(window, tmp_path):

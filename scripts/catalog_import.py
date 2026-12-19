@@ -13,6 +13,7 @@ if __package__ in (None, ""):
 
 from scripts.catalog_fallback import offline_catalog
 from sky_editor import GAMES
+from sky_editor.catalog import verify_offline_cards
 from sky_editor.game_archives import decode_icons, get_member
 
 # Stable categories for the UI, indexed by the game's numeric item kind.
@@ -53,18 +54,21 @@ FC_INTERNAL = {
 }
 
 
-def _offsets(table: bytes) -> tuple[int, ...]:
+def _offsets(table: bytes, record_size: int | None = None) -> tuple[int, ...]:
+    if not 2 <= len(table) <= 65536:
+        raise ValueError("Invalid table size")
     start = struct.unpack_from("<H", table)[0]
     if start % 2 or not (0 < start < len(table)):
         raise ValueError("Invalid pointer table")
     pointers = struct.unpack_from(f"<{start // 2}H", table)
-    if len(set(pointers)) != len(pointers) or max(pointers) >= len(table):
+    if len(set(pointers)) != len(pointers) or min(pointers) < start or max(pointers) >= len(table):
         raise ValueError("Invalid table record offsets")
+    if record_size is not None and (
+        len(table) != start + record_size * len(pointers)
+        or sorted(pointers) != list(range(start, len(table), record_size))
+    ):
+        raise ValueError("Unexpected fixed-size record layout")
     return pointers
-
-
-def _text(table: bytes, pos: int) -> str:
-    return table[pos : table.index(0, pos)].decode("cp932").strip()
 
 
 def _description(text: str) -> str:
@@ -93,28 +97,34 @@ def _item_info(
     if game == "3rd" and 990 <= item <= 997:
         # Read-only resource labels. Use original sepith sprites for display only.
         return "other", 185 + item - 990 if item != 997 else 22
+    if kind not in CATEGORIES:
+        raise ValueError(f"Unknown kind {kind} for ID {item}")
     return CATEGORIES[kind], kind
 
 
-def extract(game: str, folder: Path) -> tuple[list[dict], Image.Image]:
+def extract(game: str, folder: Path, verify: bool = False) -> tuple[list[dict], Image.Image]:
     prefix = "0" if game == "fc" else "2"
 
     def read_table(name):
         return get_member(folder, prefix + "2", name + "._DT")
 
     quartz = read_table("T_QUARTZ")
-    quartz_offsets = _offsets(quartz)
+    quartz_offsets = _offsets(quartz, 32)
     pairs = [("T_ITEM", "T_ITEM2")]
     if game == "3rd":
         pairs = [("T_ITEM", "T_ITTXT"), ("T_ITEM2", "T_ITTXT2")]
     items = {}
     for data_name, strings_name in pairs:
         records, strings = read_table(data_name), read_table(strings_name)
-        offsets = _offsets(records)
-        if sorted(offsets) != list(range(offsets[0], len(records), 36)):
-            raise ValueError("Unexpected item record layout")
-        for index, (pos, ptr) in enumerate(zip(offsets, _offsets(strings), strict=True)):
+        offsets = _offsets(records, 36)
+        pointers = _offsets(strings)
+        order = sorted(pointers)
+        ends = dict(zip(order, [*order[1:], len(strings)], strict=True))
+        for index, (pos, ptr) in enumerate(zip(offsets, pointers, strict=True)):
             item, flags, kind, limit = struct.unpack_from("<HBxB25xH", records, pos)
+            end = ends[ptr]
+            if end - ptr < (10 if game == "3rd" else 6):
+                raise ValueError("Invalid text record bounds")
             if game == "3rd":
                 text_id = struct.unpack_from("<I", strings, ptr)[0]
                 ptr += 4
@@ -123,7 +133,14 @@ def extract(game: str, folder: Path) -> tuple[list[dict], Image.Image]:
             if item != text_id:
                 raise ValueError(f"Mismatched record and text IDs {item}, {text_id}")
             name_ptr, desc_ptr = struct.unpack_from("<HH", strings, ptr)
-            name = _text(strings, name_ptr)
+            if (
+                name_ptr != ptr + 4
+                or not name_ptr < desc_ptr < end
+                or strings.find(0, name_ptr, end) != desc_ptr - 1
+                or strings.find(0, desc_ptr, end) != end - 1
+            ):
+                raise ValueError("Invalid text record offsets")
+            name = strings[name_ptr : desc_ptr - 1].decode("cp932").strip()
             if item in (0, 9999) or not name.strip("-－−― "):
                 continue
             if game == "fc" and item in FC_INTERNAL:
@@ -134,7 +151,7 @@ def extract(game: str, folder: Path) -> tuple[list[dict], Image.Image]:
                 continue
             if item in items or limit > 99:
                 raise ValueError(f"Unexpected ID or stack size for {game} #{item}")
-            description = _description(_text(strings, desc_ptr))
+            description = _description(strings[desc_ptr : end - 1].decode("cp932").strip())
             if game == "3rd" and (
                 flags & 0x80 or not kind or name == "NON_ITEM" or description.startswith("Monster Only:")
             ):
@@ -150,8 +167,12 @@ def extract(game: str, folder: Path) -> tuple[list[dict], Image.Image]:
             }
     catalog = [items[key] for key in sorted(items)]
     counts = len(catalog), sum(row["limit"] > 0 for row in catalog)
-    if counts != EXPECTED[game] or items[501]["name"] != "Tear Balm":
+    if counts != EXPECTED[game] or items.get(501, {}).get("name") != "Tear Balm":
         raise ValueError(f"Unsupported English PC tables for {game} ({counts})")
+    if verify:
+        # Check all requested games before replacing any bundled JSON file.
+        # Explicit private exports stay available for inspecting new editions.
+        verify_offline_cards(game, offline_catalog(catalog))
     raw = get_member(folder, prefix + "0", "H_ICON1._CH")
     width, height, rgba = decode_icons(raw, {row["icon"] for row in catalog})
     return catalog, Image.frombytes("RGBA", (width, height), rgba)
@@ -164,7 +185,7 @@ def main():
     parser.add_argument("--game", choices=GAMES, help="Only import the specified game")
     args = parser.parse_args()
     extracted = {
-        game: extract(game, args.common / f"Trails in the Sky {suffix}")
+        game: extract(game, args.common / f"Trails in the Sky {suffix}", args.out is None)
         for game, suffix in GAMES.items()
         if not args.game or game == args.game
     }

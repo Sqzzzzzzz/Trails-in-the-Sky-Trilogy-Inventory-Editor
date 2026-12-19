@@ -36,7 +36,7 @@ _LAYOUTS = {
     "sc": _Layout("ED_SORA2", "SC", "251290", 0x2C, 0x14),
     "3rd": _Layout("ED_SORA3", "TC", "436670", 0x2C, 0x14),
 }
-_SLOT = re.compile(r"(?:svdat[0-9]{3,4}|auto[0-9]{1,3})\.sav", re.IGNORECASE)
+_SLOT = re.compile(r"(?:svdat([0-9]{3,4})|auto[0-9]{1,3})\.sav", re.IGNORECASE)
 _SHELL_FOLDERS = r"Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders"
 _SAVED_GAMES = "{4C5C32FF-BB9D-43B0-B5B4-2D72E54EAAA4}"
 _WIDTH, _HEIGHT = 160, 120
@@ -132,23 +132,44 @@ def discover(game: str, last: Path | None = None) -> list[Candidate]:
 
 
 def free_slot(game: str, last: Path | None = None) -> Path:
-    """Suggest a local manual slot clear of existing saves, including Cloud slots."""
+    """Reserve existing slots and the open file, even if it disappeared from disk."""
     home = Path(os.environ.get("USERPROFILE") or Path.home())
     base = _registry_path("HKEY_CURRENT_USER", _SHELL_FOLDERS, _SAVED_GAMES) or home / "Saved Games"
     local = base / "FALCOM" / _LAYOUTS[game].local_folder
     used = set()
+    copies = set()
+
+    def reserve(name):
+        match = _SLOT.fullmatch(name)
+        # SVDAT0001 and SVDAT001 both display as slot 01. Only suggest 001–999.
+        if match and match[1] and int(match[1]) < 1000:
+            used.add(int(match[1]))
+        elif name.casefold().startswith("inventory-copy"):
+            copies.add(name.casefold())
+
+    if last is not None:
+        try:
+            last = Path(last).expanduser()
+            if not last.is_dir():
+                reserve(last.name)
+                last = last.parent
+        except (OSError, RuntimeError, ValueError):
+            last = None
     for folder in save_directories(game, last):
         try:
             for entry in folder.iterdir():
-                match = re.fullmatch(r"svdat([0-9]{3})\.sav", entry.name, re.IGNORECASE)
-                if match:
-                    used.add(int(match[1]))
+                reserve(entry.name)
         except OSError:
             continue
     start = max(used, default=0) + 1
     number = next((i for i in [*range(start, 1000), *range(1, start)] if i not in used), None)
     if number is None:
-        return (last or local) / "inventory-copy.sav"
+        name = "inventory-copy.sav"
+        suffix = 2
+        while name in copies:
+            name = f"inventory-copy-{suffix}.sav"
+            suffix += 1
+        return (last or local) / name
     return local / f"SVDAT{number:03}.SAV"
 
 

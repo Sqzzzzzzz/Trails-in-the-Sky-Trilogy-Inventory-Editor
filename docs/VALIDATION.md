@@ -2,6 +2,27 @@
 
 **Windows 11 x64 · Python 3.12.10 · PySide6 6.12.1**
 
+## 1.0.3 · 19 December 2026
+
+**420 automated tests passed**, including 74 additional cases since 1.0.2. The save formats are unchanged.
+
+| Game / Игра | Save copies / Копии | NG+ | Inventory entries / Записи |
+|---|---:|---:|---:|
+| FC | 159 | 3 | 25 861 |
+| SC | 64 | 4 | 8 830 |
+| the 3rd | 77 | 3 | 9 372 |
+| **Total / Всего** | **300** | **10** | **44 063** |
+
+Unedited saves matched byte for byte. After adding, removing or changing items, all bytes outside the expected edits matched the originals. The 48 Qt scenarios covered English and Russian, all three games, regular and NG+ saves, with and without local game archives. The Windows EXE passed its self-test in both modes. We used copies of existing NG+ saves for this update. The [in-game checks](#new-game) were performed for 1.0.0.
+
+In a paired Windows 11 test, switching back to a previously opened game took a median of 35.1 ms instead of 51.6 ms over 60 switches per version. Keeping decoded images in memory used about 11 MiB more after visiting all three games. These measurements cover the Qt interface running from source on one PC.
+
+**Пройдены все 420 автоматических тестов**, включая 74 новых случая по сравнению с 1.0.2. Форматы сохранений остались прежними.
+
+Без правок файлы совпали побайтно. После добавления, удаления и изменения количества предметов все байты за пределами ожидаемых правок совпали с оригиналами. В 48 сценариях Qt проверили русский и английский интерфейсы, обычные слоты и NG+ всех трёх игр с локальными игровыми архивами и без них. EXE прошёл самопроверку в обоих режимах. Для этого обновления использовали копии существующих сохранений NG+. [Проверки в играх](#new-game) проводились для версии 1.0.0.
+
+При повторном переключении игр в Windows 11 медианное время сократилось с 51,6 до 35,1 мс за 60 переходов на каждую версию. После открытия всех трёх игр кэш изображений увеличил расход памяти примерно на 11 МиБ. Измерения проводились на одном компьютере при запуске интерфейса Qt из исходников.
+
 ## 1.0.2 · 13 December 2026
 
 All **346 automated tests** passed, including 69 new checks. Diagnostics covered 300 save copies from FC (159), SC (64) and the 3rd (77), with 44,063 inventory entries in total. The set includes 10 files from the NG+ tests. Unedited saves matched byte for byte. After edits, every byte outside the expected changes matched the original.

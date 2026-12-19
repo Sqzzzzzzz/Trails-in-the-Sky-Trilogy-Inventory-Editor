@@ -4,7 +4,7 @@
 
 ## Start here
 
-1. Download the Windows x64 `.exe` under **Assets** in [Releases](https://github.com/Sqzzzzzzz/Trails-in-the-Sky-Trilogy-Inventory-Editor/releases/tag/v1.0.2). Run the file directly. Python and Qt are included. No account is needed to use the editor. Press **F1 → Help and licenses** for the embedded manuals and notices.
+1. Download the Windows x64 `.exe` under **Assets** in [Releases](https://github.com/Sqzzzzzzz/Trails-in-the-Sky-Trilogy-Inventory-Editor/releases/tag/v1.0.3). Run the file directly. Python and Qt are included. No account is needed to use the editor. Press **F1 → Help and licenses** for the embedded manuals and notices.
 2. Select **FC**, **SC** or **the 3rd**. The most recent compatible file is opened in memory. Confirm its name, date and play time in the top panel. Hover over the panel to see the full path. A clock replaces a blank saved screenshot.
 3. For a different slot, click **Find saves** or **Open save**. You can also drop one `.SAV` or `.bak` file onto the window. Select the corresponding game first. Use the gear to turn off automatic opening on startup and game switch.
 4. Before writing, close the game and let Steam finish syncing. For your first try, press **Ctrl+Shift+S** and use a new numbered slot.
@@ -30,7 +30,7 @@ Enter a whole number from 1 to the limit shown on the card. If the field is empt
 
 - **Add** an absent item by selecting it in the catalog, entering the quantity and clicking **Add to inventory** or pressing Enter.
 - **Edit** a row in either table. Double-click to focus the quantity. Click **Set quantity** or press Enter.
-- **Remove** inventory rows by selecting them and pressing Delete. The lower card button removes selected items you already have.
+- **Remove** inventory rows by selecting them and pressing Delete. The lower card button removes selected items you already have. Holding Delete does not repeat the action. After a batch removal, select the next item yourself.
 - **Batch operations** use Ctrl+click for individual rows, Shift for ranges and Ctrl+A for all visible rows in the focused table. Set one quantity and click **Apply**. The lowest editable stack limit applies. Read-only entries are skipped. A batch forms one undo step.
 - **Search** by name or category in either language, or by ID. Try `Tear Balm`, `тиар` or `0501`. The magnifier above the inventory toggles its own search. Click a column header to sort. Numbered chapters sort in reading order. The **Other** menu includes food, materials and key items.
 - **Favorites** are stored separately per game. The star on the item card toggles favorites for selected rows. The catalog star filters them.
@@ -46,9 +46,9 @@ Existing inventory entries stay visible. The editor will not add or remove prote
 
 ## Write and restore
 
-**Save a copy** suggests an unused local `SVDATnnn.SAV` number and refuses to replace an existing file. Your open source file and the staged changes stay in place. Open the copy to continue editing it. After successfully writing a copy, you can discard the staged changes to the original when closing.
+**Save a copy** suggests an unused local `SVDATnnn.SAV` number and refuses to replace an existing file. Your open source file and the staged changes stay in place. Open the copy to continue editing it. After successfully writing a copy, you can discard the staged changes to the original when closing. The editor reserves the number of the open slot even if its file disappears. If all numbers from 001 to 999 are in use, it suggests a separate file such as `inventory-copy.sav`. To use that file in the game later, open it in the editor and save a copy to a free numbered slot.
 
-**Save** opens a review with the path and the item changes. You can copy the full path, even when it is shortened on screen. The editor checks the original file, writes and verifies a backup, then rechecks the file identity and contents before replacing it atomically. If the slot was changed, replaced or deleted, use **Ctrl+Shift+S** to keep your edits in a separate copy. The editor locks the slot against simultaneous writes from other editor windows. The game and Steam can still write to it.
+**Save** opens a review with the path and the item changes. You can copy the full path, even when it is shortened on screen. The editor checks the original file, writes and verifies a backup, then rechecks the file identity and contents before replacing it atomically. If the slot was changed, replaced or deleted, use **Ctrl+Shift+S** to keep your edits in a separate copy. The editor locks the slot against simultaneous writes from other editor windows. The game and Steam can still write to it. If the editor cannot safely create a backup, it cancels the overwrite. Choose **Save a copy** and select a different location to keep your changes.
 
 A manual backup contains the original bytes as opened. Backups are in `%LOCALAPPDATA%\Trails in the Sky Trilogy Inventory Editor\Backups\<game>`. To restore one, select the game, open the `.bak` file and press Ctrl+Shift+S. Try the restored copy in a new slot. Archives cannot be overwritten in place.
 
@@ -85,6 +85,7 @@ Each game loaded the edited copy, wrote a new save and loaded it again after a r
 | Ctrl+O / Ctrl+L | Open file / find saves |
 | Ctrl+F | Search catalog |
 | Enter / Delete | Focus or apply quantity / remove from inventory |
+| Tab / Shift+Tab | Leave a table without changing the selected items |
 | Ctrl+Z / Ctrl+Y | Undo / redo |
 | Ctrl+B | Back up original |
 | Ctrl+S / Ctrl+Shift+S | Review and save / create separate copy |

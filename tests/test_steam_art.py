@@ -56,3 +56,22 @@ def test_bad_packaged_resource(tmp_path, monkeypatch, name, fault):
         (folder / filename).write_bytes(data)
     with pytest.raises(ValueError, match=name):
         load_artwork("fc")
+
+
+def test_decoded_banner_cache_rechecks_files_and_isolates_edits(monkeypatch, tmp_path):
+    monkeypatch.setattr(steam_art, "ASSETS", tmp_path)
+    folder = tmp_path / "banners"
+    folder.mkdir()
+    for name in ("fc.jpg", "fc-logo.png"):
+        (folder / name).write_bytes((ASSETS / "banners" / name).read_bytes())
+    hero, logo = load_artwork("fc")
+    other_hero, other_logo = load_artwork("fc")
+    assert hero.cacheKey() == other_hero.cacheKey()
+    assert logo.cacheKey() == other_logo.cacheKey()
+    hero.fill(0)
+    logo.fill(0)
+    assert hero != other_hero and logo != other_logo
+    assert load_artwork("fc") == (other_hero, other_logo)
+    (folder / "fc.jpg").write_bytes((ASSETS / "banners" / "sc.jpg").read_bytes())
+    with pytest.raises(ValueError, match="fc.jpg"):
+        load_artwork("fc")

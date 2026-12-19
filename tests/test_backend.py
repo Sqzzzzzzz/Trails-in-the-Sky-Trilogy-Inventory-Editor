@@ -526,3 +526,54 @@ def test_bad_json_can_be_replaced_by_valid_preferences(tmp_path):
     prefs.favorites["sc"].add(606)
     prefs.save()
     assert not prefs.warning and Preferences(tmp_path).favorites["sc"] == {606}
+
+
+def _redirect_folder(path, target):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if os.name == "nt":
+        import _winapi
+
+        _winapi.CreateJunction(str(target), str(path))
+    else:
+        path.symlink_to(target, target_is_directory=True)
+
+
+def test_redirected_profile_does_not_read_or_replace_unrelated_settings(tmp_path):
+    external = tmp_path / "outside"
+    external.mkdir()
+    original = b'{"language": "en", "fc": {"favorites": [501]}}'
+    other = external / "settings.json"
+    other.write_bytes(original)
+    profile = tmp_path / "Profile"
+    prefs = Preferences(profile)
+    _redirect_folder(profile, external)
+    fresh = Preferences(profile)
+    assert fresh.warning and not fresh.favorites["fc"]
+    prefs.favorites["fc"].add(502)
+    prefs.save()
+    assert prefs.warning and other.read_bytes() == original
+    assert list(external.iterdir()) == [other]
+
+
+def test_bad_autoload_flag_does_not_discard_other_preferences(tmp_path):
+    pending = Preferences(tmp_path)
+    pending.favorites["sc"].add(506)
+    pending.path.write_text('{"autoload":0,"language":"en","fc":{"favorites":[501]}}', encoding="utf-8")
+    pending.save()
+    result = Preferences(tmp_path)
+    assert not result.autoload and result.language == "en" and not result.warning
+    assert result.favorites["fc"] == {501} and result.favorites["sc"] == {506}
+
+
+@pytest.mark.parametrize("level", ["parent", "game"])
+def test_redirected_backup_aborts_before_modifying_slot(editor, tmp_path, level):
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    _redirect_folder(editor.backup_dir.parent if level == "parent" else editor.backup_dir, outside)
+    editor.change({501: 12})
+    for action in (editor.backup, editor.overwrite_with_backup):
+        with pytest.raises(storage.RedirectedProfileError):
+            action()
+        assert not list(outside.iterdir())
+        assert editor.source.read_bytes() == editor.original and editor.dirty
+    assert editor.save_copy(tmp_path / "recovery.sav").read_bytes() == editor.payload()

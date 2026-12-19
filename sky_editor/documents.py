@@ -108,6 +108,7 @@ class _Documents(Dialog):
         self.selector.setStyleSheet(
             "QComboBox, QComboBox QAbstractItemView {background:#162b46; border:1px solid #6084aa;"
             "border-radius:5px; padding:4px 10px; selection-background-color:#285c99;}"
+            "QComboBox:focus {border-color:#a2dcff;}"
         )
         for name, titles in _DOCUMENTS.items():
             self.selector.addItem(titles[self.en], name)
@@ -130,6 +131,7 @@ class _Documents(Dialog):
         self.reader.setStyleSheet(
             "QTextBrowser {background:#101f33;border:1px solid #526f8d;"
             "border-radius:6px; padding:10px;selection-background-color:#2d68a9;}"
+            "QTextBrowser:focus {border-color:#a2dcff;}"
         )
         palette = self.reader.palette()
         palette.setColor(QPalette.ColorRole.Link, QColor("#91d6ff"))

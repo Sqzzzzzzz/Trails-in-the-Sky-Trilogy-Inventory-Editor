@@ -26,9 +26,13 @@ All offsets are absolute byte offsets. End offsets are exclusive.
   приводят к отказу от редактирования.
 * В каждой игре редактор проверяет первые 4096 байт таблицы и резервирует одну
   запись под терминатор. Лимит редактора — 1023 разных ID. Он вмещает каждый
-  каталог. Физический предел движка не измерялся. Нули за окном SC и TC
-  не считаются свободными ячейками. В FC сразу после окна уже начинается
-  другая область данных.
+  каталог. Физический предел движка не измерялся. Байты за окном остаются
+  без изменений во всех трёх играх, даже если они нулевые.
+* В 6 из 64 копий SC в расширенной выборке по адресу `0x23ECC` начинается
+  ещё одна последовательность пар, похожих на ID и количество. В публичных
+  слотах 002 и 003 первые 8 байт равны `5C 03 01 00 08 02 01 00`. Во всех
+  четырёх файлах проверки NG+ в этом блоке по 255 пар. Назначение блока
+  не установлено. Редактор не использует его для чтения и записи инвентаря.
 * При чтении допустимы положительные ID до 1009, 1059 и 1649 соответственно,
   количество от 1 до 999. Новое значение проверяется по игровому каталогу и
   ограничено 99. Ноль в команде редактора означает удаление. Нераспознанные ID
@@ -115,6 +119,12 @@ Updates retain order, append new records and compact deletions. Only the longer
 of the old and new active prefixes may change. The 160 × 120 opaque ARGB4444
 preview, inferred millisecond timer and empirical SC/TC markers remain untouched.
 Other layouts may be rejected.
+
+In the expanded sample, 6 of 64 SC files contain a second sequence of apparent
+ID and quantity pairs at `0x23ECC`, immediately after the inventory window.
+Public slots 002 and 003 begin that block with `5C 03 01 00 08 02 01 00`.
+All four SC files from the NG+ test contain 255 pairs there. The purpose of
+this block is unknown. The editor excludes it from inventory reads and writes.
 
 For the public revision linked above, apply the listed changes to each first
 slot. Its inventory window must then match the second slot and its remaining

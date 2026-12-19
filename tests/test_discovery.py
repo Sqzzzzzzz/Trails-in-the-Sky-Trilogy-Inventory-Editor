@@ -151,3 +151,64 @@ def test_next_slot_reserves_cloud_local_and_bad_files(tmp_path, monkeypatch):
     (cloud / "Auto999.sav").touch()
     assert discovery.free_slot("sc", cloud) == local / "SVDAT012.SAV"
     assert not (local / "SVDAT012.SAV").exists()
+
+
+@pytest.fixture
+def local_only(tmp_path, monkeypatch):
+    monkeypatch.setenv("USERPROFILE", str(tmp_path))
+    monkeypatch.setenv("APPDATA", str(tmp_path / "roaming"))
+    for var in ("ProgramFiles", "ProgramFiles(x86)"):
+        monkeypatch.delenv(var, raising=False)
+    monkeypatch.setattr(discovery, "_registry_path", lambda *_: None)
+    return tmp_path / "Saved Games" / "FALCOM"
+
+
+@pytest.mark.parametrize("game,cloud,local,size,frame,clock", GAMES)
+def test_missing_source_still_reserves_its_number(local_only, game, cloud, local, size, frame, clock):
+    folder = local_only / local
+    folder.mkdir(parents=True)
+    source = folder / "SVDAT001.SAV"
+    source.write_bytes(bytes(size))
+    assert discovery.free_slot(game, source) == folder / "SVDAT002.SAV"
+    source.unlink()
+    assert discovery.free_slot(game, source) == folder / "SVDAT002.SAV"
+    assert not list(folder.iterdir())
+
+
+@pytest.mark.parametrize("game,cloud,local,size,frame,clock", GAMES)
+def test_discovery_and_copy_agree_on_four_digit_slots(
+    local_only, tmp_path, game, cloud, local, size, frame, clock
+):
+    folder = tmp_path / cloud
+    folder.mkdir()
+    slot = folder / "sVdAt0001.sAv"
+    slot.write_bytes(bytes(size))
+    (folder / "SVDAT9999.SAV").touch()
+    (folder / "Auto998.sav").touch()
+    assert [row.path for row in discovery.discover(game, folder)] == [slot]
+    assert discovery.free_slot(game, folder) == local_only / local / "SVDAT002.SAV"
+
+
+def test_copy_suggestion_keeps_scanning_parent_of_missing_custom_file(local_only, tmp_path):
+    custom = tmp_path / "custom"
+    custom.mkdir()
+    (custom / "SVDAT011.SAV").touch()
+    for name in ("restored.bak", "backup", "save.other"):
+        assert discovery.free_slot("fc", custom / name) == local_only / "ED6" / "SVDAT012.SAV"
+
+
+def test_full_slot_list_proposes_a_different_copy_name(local_only, tmp_path, monkeypatch):
+    custom = tmp_path / "custom"
+    custom.mkdir()
+    source = custom / "Inventory-Copy.sav"
+    (custom / "inventory-copy-2.SAV").touch()
+    real_iterdir = Path.iterdir
+
+    def full(folder):
+        yield from real_iterdir(folder)
+        if folder == custom:
+            for number in range(1, 1000):
+                yield custom / f"SVDAT{number:03}.SAV"
+
+    monkeypatch.setattr(Path, "iterdir", full)
+    assert discovery.free_slot("fc", source) == custom / "inventory-copy-3.sav"

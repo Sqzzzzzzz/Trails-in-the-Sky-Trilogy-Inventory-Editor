@@ -8,6 +8,8 @@
 
 ## RU
 
+При загрузке встроенного каталога редактор сверяет два значения SHA-256 в `sky_editor/catalog.py`. Первое проверяет ID и лимиты, второе — содержимое карточек, включая названия, описания и значки. Порядок полей JSON и строк каталога не влияет на результат. При повторном импорте проверьте изменения через `--out` до обновления эталонных значений. Новые данные с несовпадающей контрольной суммой не заменяют встроенный каталог.
+
 Редактор сопоставляет точные английские имена со словарём `assets/names_ru.json`. В нём 1 119 вариантов для 1 729 строк. Перевод выполнен для редактора. Он не меняет игровые таблицы и сохранения. Для описаний отдельно сверяются игра, ID и первые 16 шестнадцатеричных цифр SHA-256 исходного текста. У бальзамов «Тиар» с ID 501 и 515 в the 3rd одинаковые названия, но разное действие.
 
 Фильтр в настройках скрывает из каталога все строки с нулевым лимитом редактора. Он не отфильтровывает существующие записи из инвентаря. Позиции, помеченные как доступные только для просмотра, пропускаются при групповых правках. Причина ограничения указана в карточке. Выбор языка влияет на отображение, сортировку и CSV, а обе версии названия участвуют в поиске.
@@ -31,6 +33,8 @@ $env:SKY_STEAM_COMMON = 'D:\Steam\steamapps\common'
 Проверка 55 локальных и 235 [публичных сохранений](https://github.com/MartinF99/Falcom-saves/tree/6592c23ea8ef7de36a359517c775318845f02e8e) охватила 43 003 строки инвентаря до первого пустого слота. Все ID распознаны. Среди 33 публичных сохранений SC обнаружено количество 999 у Dumplings (982), хотя предел в таблице равен 99. В локальных образцах превышений нет. Сверка подтверждает соответствие наблюдаемых ID, но не гарантирует безопасность выдачи квестовых предметов вне их обычной главы.
 
 ## EN
+
+The editor checks two SHA-256 digests in `sky_editor/catalog.py` when loading a bundled catalog. The first covers IDs and limits. The second covers the full cards, including names, summaries and icon indices. JSON field and row order do not affect the results. Use `--out` to review changes before updating the reference digests. A reimport with a mismatched digest leaves the bundled catalogs in place.
 
 `assets/names_ru.json` maps 1,119 exact English titles to Russian names for 1,729 rows. The translation was written for this editor. An unfamiliar English name falls back to the original. Descriptions are matched separately by game, ID and the first 16 hexadecimal digits of the source SHA-256 checksum. For example, Tear Balm in the 3rd has different effects at IDs 501 and 515.
 

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import QRect, Qt
 from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import (
     QAbstractItemView,
@@ -75,6 +75,7 @@ class Dialog(QDialog):
         table = QTableWidget(count, len(headers))
         table.setHorizontalHeaderLabels(headers)
         table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
+        table.setTabKeyNavigation(False)
         table.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
         table.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
         table.setShowGrid(False)
@@ -91,11 +92,14 @@ def ask(owner, title, text, *keys):
     dialog = Dialog(owner, title)
     dialog.ensurePolished()
     metrics = dialog.fontMetrics()
-    # QLabel wraps at spaces, so even one long directory can push the close
-    # button off the screen. Keep the complete error selectable and scrollable.
-    if any(metrics.horizontalAdvance(word) > dialog.minimumWidth() - 40 for word in text.split()):
+    # Account for both unbroken names and deeply nested paths with spaces.
+    # Reserve room for the title, margins and buttons on short displays.
+    width = dialog.minimumWidth() - 40
+    bounds = metrics.boundingRect(QRect(0, 0, width, 0), Qt.TextFlag.TextWordWrap, text)
+    if bounds.width() > width or bounds.height() > owner.height() - 180:
         details = dialog.append(QPlainTextEdit())
         details.setReadOnly(True)
+        details.setAccessibleName(title)
         details.setTabChangesFocus(True)
         details.setPlainText(text)
         details.setFixedHeight(metrics.lineSpacing() * 5 + 20)

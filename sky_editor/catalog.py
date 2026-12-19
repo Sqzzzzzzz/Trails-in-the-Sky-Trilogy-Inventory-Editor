@@ -40,6 +40,26 @@ _RULES_SHA256 = {
     "3rd": "e3e742dd320284115f1d3191e8ca10015ce17aef81fa9113a7c0c5fb4747fe28",
 }
 
+# Two different items often have the same limit. Verify the reviewed offline
+# cards separately so swapped labels cannot silently target the wrong ID.
+_CARDS_SHA256 = {
+    "fc": "830a4b7b4ad47d39255f328d918e57d06049e98d1f98e186512d18b9ff5bb1cc",
+    "sc": "985addff63f5dc57160e96011229af04e9352791b750a628ba240e2f81ccede1",
+    "3rd": "e3fc168454f5047ec0c37fdb113ee029ed1c6ac15bad423bc29a87ee7a918d2e",
+}
+
+
+def verify_offline_cards(game: str, rows: list[dict]) -> None:
+    """Canonical JSON excludes formatting and ordering differences after reimport."""
+    data = json.dumps(
+        sorted(rows, key=lambda row: row["id"]),
+        sort_keys=True,
+        separators=(",", ":"),
+        ensure_ascii=False,
+    )
+    if hashlib.sha256(data.encode("utf-8")).hexdigest() != _CARDS_SHA256[game]:
+        raise ValueError(f"Invalid offline item cards for {game}")
+
 
 @dataclass(frozen=True, slots=True)
 class InstalledText:
@@ -107,4 +127,5 @@ def load_catalog(game: str) -> Mapping[int, Item]:
     rules = b"".join(struct.pack("<HB", i, catalog[i].limit) for i in sorted(catalog))
     if hashlib.sha256(rules).hexdigest() != _RULES_SHA256[game]:
         raise ValueError(f"Invalid inventory rules for {game}")
+    verify_offline_cards(game, data)
     return MappingProxyType(catalog)

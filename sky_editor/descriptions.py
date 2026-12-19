@@ -37,7 +37,14 @@ def description(game: str, row: Item, language: str) -> str:
         # Offline summaries have a separate digest of the original English game text.
         offline = not row.installed and game in GAMES and load_catalog(game).get(row.id) == row
         key = row.source_hash if offline else hashlib.sha256(original.encode()).hexdigest()[:16]
-        if isinstance(text, str) and text.strip() and checksum == key:
+        if (
+            checksum == key
+            and isinstance(text, str)
+            and 0 < len(text) <= 2048
+            and text.strip()
+            and text.replace("\n", " ").isprintable()
+            and "\ufffd" not in text
+        ):
             return text
     return original
 

@@ -273,6 +273,14 @@ TEXT = {
         "Could not verify the written data. Check the file and backup.",
     ),
     "prefs_error": ("Настройки не сохранены", "Preferences could not be saved"),
+    "prefs_unreadable": (
+        "Не удалось прочитать настройки. Автозагрузка сохранения отключена.",
+        "Could not read preferences. Automatic save opening is disabled.",
+    ),
+    "redirected_profile": (
+        "Путь в профиле редактора содержит ссылку или точку подключения. Проверьте папку профиля.",
+        "The editor profile contains a link or junction. Check the profile folder.",
+    ),
     "about_body": (
         "Неофициальный редактор инвентаря для оригинальных ПК-версий FC, SC и the 3rd.\n\nРедактор читает названия, описания и иконки из папки игры. Без игры доступны встроенные переводы и краткие описания. Поиск работает на обоих языках.\n\nCtrl+O — открыть файл    Ctrl+F — поиск\nCtrl+Z / Ctrl+Y — отменить / повторить\nCtrl+S — сохранить    Ctrl+Shift+S — сохранить копию\n\nОснова интерфейса — Cold Steel IV Inventory Editor. Структура файлов сверена со Stormwave/SaveEditor. Игры и графика принадлежат их правообладателям.",
         "Unofficial inventory editor for the original PC releases of FC, SC and the 3rd.\n\nThe editor reads names, descriptions and icons from your local game. Built-in translations and short descriptions are available offline. Search works in both languages.\n\nCtrl+O — open file    Ctrl+F — search\nCtrl+Z / Ctrl+Y — undo / redo\nCtrl+S — save    Ctrl+Shift+S — save a copy\n\nBased on Cold Steel IV Inventory Editor. File structure cross-checked against Stormwave/SaveEditor. Games and artwork belong to their respective owners.",

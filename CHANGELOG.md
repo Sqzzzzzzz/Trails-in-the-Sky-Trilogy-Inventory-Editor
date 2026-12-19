@@ -1,5 +1,27 @@
 # Trails in the Sky Trilogy Inventory Editor
 
+## [1.0.3](https://github.com/Sqzzzzzzz/Trails-in-the-Sky-Trilogy-Inventory-Editor/releases/tag/v1.0.3) · 2026-12-19
+
+### English
+
+- Holding Delete now removes the selection once. Removing a batch or the last visible match in a filter no longer targets an unrelated item for the next click.
+- The editor checks its profile, icon cache and backup folders for redirects before use. If a verified backup cannot be created, the original save stays in place. Use **Ctrl+Shift+S** to keep a separate copy.
+- Copy suggestions reserve the open slot even if the source disappears. Numbers with extra leading zeros count as the same slot. If all 999 numbers are taken, the editor suggests an unused filename.
+- Damaged preferences no longer trigger an unexpected automatic load. The editor keeps valid settings and favorites when the auto-open option is invalid.
+- Added checks for mismatched item names, invalid translations and damaged item tables. When multiple installations are detected, the icon cache follows the selected installation.
+- Resizing keeps your place in the list. Tab leaves a table without changing the selection. Keyboard focus is easier to see, long paths keep their filenames visible and lengthy error messages fit on smaller screens.
+- Returning to a game reuses its decoded banner and logo. The editor still checks the image data on each load. Clicking an item refreshes its card once.
+
+### Русский
+
+- Удержание Delete удаляет выделенные предметы один раз. После удаления группы или последнего видимого совпадения в фильтре повторный щелчок больше не затрагивает посторонний предмет.
+- Редактор проверяет папки профиля, кэша и резервных копий на перенаправление. Если создать и проверить резервную копию не удалось, исходный файл остаётся на месте. Сохраните правки отдельно через **Ctrl+Shift+S**.
+- При выборе номера для копии учитывается открытый слот, даже если файл исчез. Дополнительные нули в начале номера не создают новый слот. Когда заняты все 999 номеров, редактор предлагает свободное имя файла.
+- Повреждённые настройки больше не вызывают неожиданную автозагрузку. При ошибке в параметре автозагрузки сохраняются избранное и остальные корректные настройки.
+- Добавлены проверки соответствия названий предметам, переводов и целостности игровых таблиц. Если найдено несколько установок, кэш иконок соответствует выбранной папке.
+- При изменении размера окна сохраняется положение списка. Tab переводит фокус из таблицы без смены выделения. Фокус лучше виден, в длинных путях сохраняется имя файла, а сообщения об ошибках помещаются на небольших экранах.
+- При возвращении к игре редактор повторно использует уже загруженные баннер и логотип. Проверка данных при каждом чтении сохранена. Щелчок по строке обновляет карточку один раз.
+
 ## [1.0.2](https://github.com/Sqzzzzzzz/Trails-in-the-Sky-Trilogy-Inventory-Editor/releases/tag/v1.0.2) · 2026-12-13
 
 ### English

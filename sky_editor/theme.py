@@ -44,10 +44,13 @@ QPushButton[role="language"]:checked, QPushButton[role="flat"]:checked {backgrou
 QPushButton[role="glass"] {border:1px solid #7490af;border-radius:8px;padding:0px;background:#0d1d30;}
 QPushButton[role="glass"]:hover, QPushButton[role="glass"]:focus {background:#205587;border-color:#bbdeff;}
 QPushButton[role="square"] {padding:0px;}
+QPushButton[role="language"]:focus, QPushButton[role="flat"]:focus, QPushButton[role="changes"]:focus {border:1px solid white;}
+QPushButton[role="nav"]:checked:focus {border-top-color:white;border-bottom-color:white;}
 QLineEdit, QSpinBox, QPlainTextEdit {background:#101f33;border:1px solid #63809e;border-radius:6px;padding:3px @8px;selection-background-color:#2d68a9;selection-color:white;}
 QLineEdit:focus,QSpinBox:focus,QPlainTextEdit:focus {border:1px solid #89c9ff;}
 QLineEdit:disabled,QSpinBox:disabled {color:#91a7bf;border-color:#364c67;}
 QPlainTextEdit#description {background:#172a41;border-color:#4e6884;padding:4px;}
+QPlainTextEdit#description:focus, QTableView:focus {border-color:#a2dcff;}
 QSpinBox {font-size:@17px;padding-right:24px;}
 QSpinBox::up-button, QSpinBox::down-button {width:23px;background:#1a304a;border-left:1px solid #627e9e;subcontrol-origin:border;}
 QSpinBox::up-button {subcontrol-position:top right;border-top-right-radius:6px;border-bottom:1px solid #56718c;}
@@ -75,6 +78,7 @@ QScrollBar::add-page, QScrollBar::sub-page {background:transparent;}
 QCheckBox {spacing:8px;}
 QCheckBox::indicator {width:16px;height:16px;background:#182841;border:1px solid #607c9f;border-radius:3px;}
 QCheckBox::indicator:checked {background:#91cef5;image:url(@ASSET/hud_check.svg);}
+QCheckBox::indicator:focus {border-color:white;}
 QMenu {background:#14273f;border:1px solid #6784a4;border-radius:6px;padding:5px;}
 QMenu::item {padding:7px 25px 7px 14px;border-radius:3px;}
 QMenu::item:disabled {color:#8197ad;}

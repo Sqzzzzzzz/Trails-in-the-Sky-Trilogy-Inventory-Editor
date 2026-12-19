@@ -13,7 +13,7 @@ from .catalog import Item, load_catalog
 from .game_archives import decode_icons, read_member, unpack
 from .hud import BLUE, GOLD, GREEN, WHITE, icon
 from .installations import has_game_files, installation_folders
-from .storage import publish, read_limited
+from .storage import check_profile_path, publish, read_limited
 
 _MAGIC = b"SkyIcons\x01"
 _TILE = 32
@@ -42,6 +42,7 @@ def _sheet(game: str, folder: Path, profile: Path, *, refresh: bool = False) -> 
     rgba = None
     if not refresh:
         try:
+            check_profile_path(profile, path)
             cache = read_limited(path, total)
             if len(cache) == total and cache.startswith(header):
                 payload = cache[len(header) + 32 :]
@@ -53,6 +54,7 @@ def _sheet(game: str, folder: Path, profile: Path, *, refresh: bool = False) -> 
     if rgba is None:
         width, height, rgba = decode_icons(unpack(packed), used)
         try:
+            check_profile_path(profile, path)
             publish(path, header + hashlib.sha256(rgba).digest() + rgba, preferences=True)
         except (OSError, ValueError):
             # A read-only profile must still be able to display original graphics.

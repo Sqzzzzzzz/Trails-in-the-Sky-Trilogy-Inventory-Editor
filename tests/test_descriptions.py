@@ -64,3 +64,10 @@ def test_empty_or_broken_translation_file_keeps_english(tmp_path, monkeypatch):
             assert description("sc", item, "ru") == item.description
         finally:
             descriptions._russian.cache_clear()
+
+
+@pytest.mark.parametrize("text", ["\ud800", "A\x00B", "A\ufffd", "A" * 2049])
+def test_invalid_translated_card_falls_back_to_original_text(text, monkeypatch):
+    row = load_catalog("fc")[501]
+    monkeypatch.setattr(descriptions, "_russian", lambda: {"fc": {"501": [row.source_hash, text]}})
+    assert description("fc", row, "ru") == row.description

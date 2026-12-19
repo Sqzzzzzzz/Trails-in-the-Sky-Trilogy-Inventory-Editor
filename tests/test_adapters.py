@@ -161,6 +161,73 @@ def test_invalid_batch_is_atomic(adapter):
     assert adapter.read(data) == {501: 3, 502: 2}
 
 
+def _check_append_and_remove(adapter, data, count, item, limits):
+    pos = LAYOUT[adapter.game][1] + 4 * count
+    appended = adapter.patch(data, {item: 1}, limits)
+    assert appended == data[:pos] + struct.pack("<HH", item, 1) + data[pos + 4 :]
+    assert adapter.patch(appended, {item: 0}, limits) == data
+
+
+def _check_copy(adapter, data, limits):
+    start = LAYOUT[adapter.game][1]
+    original = adapter.read(data)
+    assert adapter.patch(data, {}, limits) == data
+    assert adapter.patch(data, original, limits) == data
+
+    missing = next((i for i, n in limits.items() if n and i not in original), None)
+    if missing is not None and len(original) == adapter.capacity:
+        with pytest.raises(SaveError, match="save_capacity"):
+            adapter.patch(data, {missing: 1}, limits)
+    elif missing is not None:
+        _check_append_and_remove(adapter, data, len(original), missing, limits)
+
+    item = next((i for i in original if limits.get(i, 0) > 0), None)
+    if item is None:
+        for locked in original:
+            with pytest.raises(SaveError, match="save_item"):
+                adapter.patch(data, {locked: 0}, limits)
+        return
+    pos = start + 4 * list(original).index(item)
+    removed = adapter.patch(data, {item: 0}, limits)
+    last = start + 4 * len(original)
+    assert removed == data[:pos] + data[pos + 4 : last] + bytes(4) + data[last:]
+    if missing is None or len(original) == adapter.capacity:
+        # A complete catalog or a full window needs a deletion before an append.
+        _check_append_and_remove(adapter, removed, len(original) - 1, item, limits)
+
+    editable = next((i for i in original if limits.get(i, 0) > 1), None)
+    if editable is not None:
+        quantity = 1 if original[editable] != 1 else 2
+        pos = start + 4 * list(original).index(editable) + 2
+        edited = adapter.patch(data, {editable: quantity}, limits)
+        assert edited == data[:pos] + struct.pack("<H", quantity) + data[pos + 2 :]
+
+
+def test_copy_check_with_complete_catalog(adapter):
+    limits = limits_for(adapter.game)
+    complete = {i: n for i, n in limits.items() if n}
+    _check_copy(adapter, sample(adapter, complete), limits)
+
+
+def test_copy_check_with_only_read_only_entries(adapter):
+    limits = limits_for(adapter.game)
+    unknown = next(i for i in range(1, adapter.last_id + 1) if i not in limits)
+    locked = {i: 1 for i, n in limits.items() if not n}
+    _check_copy(adapter, sample(adapter, {unknown: 1, **locked}), limits)
+
+
+@pytest.mark.parametrize("game", ["sc", "3rd"])
+def test_copy_check_with_full_window_and_missing_item(game):
+    adapter = ADAPTERS[game]
+    full = {i: 1 for i in range(1, 1025) if i != 501}
+    data = sample(adapter, full)
+    if game == "sc":
+        # Public SC slots 002 and 003 contain a second sequence after the window.
+        following = bytes.fromhex("5C 03 01 00 08 02 01 00").ljust(4096, b"\0")
+        data = data[:0x23ECC] + following + data[0x24ECC:]
+    _check_copy(adapter, data, limits_for(game))
+
+
 def test_copied_game_saves(adapter):
     """SKY_TEST_SAVES can point at a folder of FC, SC and TC save copies."""
     folder = FOLDERS[adapter.game]
@@ -173,30 +240,8 @@ def test_copied_game_saves(adapter):
     if not paths:
         pytest.skip(f"No {folder} save copies in SKY_TEST_SAVES")
     limits = limits_for(adapter.game)
-    start = LAYOUT[adapter.game][1]
     for path in paths:
-        data = path.read_bytes()
-        original = adapter.read(data)
-        assert adapter.patch(data, {}, limits) == data
-        assert adapter.patch(data, original, limits) == data
-        missing = next(i for i, n in limits.items() if n and i not in original)
-        pos = start + 4 * len(original)
-        appended = adapter.patch(data, {missing: 1}, limits)
-        assert appended == data[:pos] + struct.pack("<HH", missing, 1) + data[pos + 4 :]
-        assert adapter.patch(appended, {missing: 0}, limits) == data
-        if not original:
-            continue
-        item = next(i for i in original if limits.get(i, 0) > 0)
-        pos = start + 4 * list(original).index(item)
-        removed = adapter.patch(data, {item: 0}, limits)
-        last = start + 4 * len(original)
-        assert removed == data[:pos] + data[pos + 4 : last] + bytes(4) + data[last:]
-        editable = next((i for i in original if limits.get(i, 0) > 1), None)
-        if editable is not None:
-            quantity = 1 if original[editable] != 1 else 2
-            pos = start + 4 * list(original).index(editable) + 2
-            edited = adapter.patch(data, {editable: quantity}, limits)
-            assert edited == data[:pos] + struct.pack("<H", quantity) + data[pos + 2 :]
+        _check_copy(adapter, path.read_bytes(), limits)
 
 
 @pytest.mark.parametrize(

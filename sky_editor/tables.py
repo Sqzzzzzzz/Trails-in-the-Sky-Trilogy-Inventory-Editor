@@ -9,8 +9,10 @@ from PySide6.QtCore import (
     QItemSelection,
     QItemSelectionModel,
     QModelIndex,
+    QPersistentModelIndex,
     QSize,
     Qt,
+    QTimer,
     Signal,
 )
 from PySide6.QtGui import QColor
@@ -122,7 +124,8 @@ class ItemTable(QTableView):
         head.setSortIndicator(self.column, self.order)
         head.sortIndicatorChanged.connect(self._sort)
         self.selectionModel().selectionChanged.connect(self._selected)
-        self.clicked.connect(lambda _: self.activated_rows.emit())
+        self._selection_activated = False
+        self.clicked.connect(self._clicked)
         self.hint = label("", "muted", CENTER)
         self.hint.setParent(self.viewport())
         self.hint.setWordWrap(True)
@@ -132,6 +135,18 @@ class ItemTable(QTableView):
 
     def resizeEvent(self, event):
         super().resizeEvent(event)
+        # A shrinking viewport can hide a selection that used to be visible.
+        # Do not jump back to it if the user had already scrolled away.
+        current = self.currentIndex()
+        row = current.row()
+        height = event.size().height()
+        if row >= 0 and height < event.oldSize().height() and self.selectionModel().isSelected(current):
+            top = self.rowViewportPosition(row)
+            if 0 <= top < event.oldSize().height() and top + self.rowHeight(row) > height:
+                # Qt can briefly collapse the viewport to zero during relayout.
+                # Wait for the final size. A model reset invalidates this index.
+                target = QPersistentModelIndex(current)
+                QTimer.singleShot(0, self, lambda: self._keep_visible(target))
         self.hint.setGeometry(self.viewport().rect().adjusted(12, 3, -12, -3))
         available = self.width()
         if self.inventory:
@@ -140,13 +155,37 @@ class ItemTable(QTableView):
             self.setColumnWidth(0, max(51, min(76, round(available * 0.15))))
             self.setColumnWidth(2, max(92, min(153, round(available * 0.315))))
 
+    def _keep_visible(self, target):
+        current = self.currentIndex()
+        if not target.isValid() or target != current or not self.selectionModel().isSelected(current):
+            return
+        row = current.row()
+        height = self.viewport().height()
+        top = self.rowViewportPosition(row)
+        if height > 0 and top >= 0 and top + self.rowHeight(row) > height:
+            bar = self.verticalScrollBar()
+            bar.setValue(bar.value() + top - max(0, height - self.rowHeight(row)))
+
     def _selected(self, *_):
         if not self.locked:
+            self._selection_activated = True
+            self.activated_rows.emit()
+
+    def mousePressEvent(self, event):
+        self._selection_activated = False
+        super().mousePressEvent(event)
+
+    def _clicked(self, _):
+        # A click on a synchronized row can switch tables without changing
+        # selection. A click that changed selection already activated the card.
+        if not self._selection_activated:
             self.activated_rows.emit()
 
     def keyPressEvent(self, event):
         if event.key() == Qt.Key.Key_Delete and self.inventory:
-            self.remove_requested.emit()
+            # Deleting a batch can automatically select a different stack.
+            if not event.isAutoRepeat():
+                self.remove_requested.emit()
             return
         if event.key() in (Qt.Key.Key_Return, Qt.Key.Key_Enter):
             self.activated_rows.emit()

@@ -51,6 +51,20 @@ def test_bad_translation_leaves_the_original_name_available(monkeypatch, tmp_pat
         names._russian_names.cache_clear()
 
 
+@pytest.mark.parametrize("title", ["9" * 4301, "<b>Тиар</b>", "Тиа\ufffd"])
+def test_corrupt_name_cannot_break_sorting_or_tooltips(tmp_path, monkeypatch, title):
+    monkeypatch.setattr(names, "ASSETS", tmp_path)
+    data = {"Tear Balm": title, "Teara Balm": "Бальзам «Тиара»"}
+    (tmp_path / "names_ru.json").write_text(json.dumps(data), encoding="utf-8")
+    names._russian_names.cache_clear()
+    try:
+        rows = load_catalog("fc")
+        assert sort_key(item_name(rows[501], "ru")) == sort_key("Tear Balm")
+        assert item_name(rows[502], "ru") == data["Teara Balm"]
+    finally:
+        names._russian_names.cache_clear()
+
+
 def test_search_ignores_russian_quotes_dashes_and_diacritics():
     assert normalize("  Бальзам  «ТИАР» ") == "бальзам тиар"
     assert normalize("Берёзовый посох") == normalize("березовый посох")

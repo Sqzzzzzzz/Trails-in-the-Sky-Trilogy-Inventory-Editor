@@ -32,10 +32,16 @@ class GameResources:
         )
 
 
-def _from_folder(game: str, profile: Path, folder: Path, refresh: bool) -> GameResources | None:
+def _from_folder(
+    game: str, profile: Path, folder: Path, refresh: bool, *, require_complete: bool = False
+) -> GameResources | None:
     try:
         text = read_game_text(game, folder, refresh=refresh)
     except (OSError, ValueError):
+        # A second partial installation cannot replace the first. Decoding its
+        # icons would evict the chosen folder's cache without using its images.
+        if require_complete:
+            return None
         text = None
     try:
         icons = GameIcons.load(game, profile, folder, refresh=refresh, strict=True)
@@ -65,7 +71,7 @@ def load_resources(
     for folder in candidate_folders(game):
         if folder == manual:
             continue
-        selected = _from_folder(game, profile, folder, refresh)
+        selected = _from_folder(game, profile, folder, refresh, require_complete=partial is not None)
         if selected and selected.text and selected.icons.folder:
             return selected
         partial = partial or selected

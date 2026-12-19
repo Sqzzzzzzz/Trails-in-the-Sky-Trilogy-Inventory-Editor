@@ -14,6 +14,7 @@ from PIL import Image
 from scripts import catalog_import
 from scripts.catalog_fallback import offline_catalog
 from scripts.catalog_import import GAMES, extract
+from sky_editor import catalog
 from sky_editor.game_archives import decode_icons, get_member, parse_index, read_member, unpack
 
 CATALOG = Path(__file__).resolve().parents[1] / "assets" / "catalog"
@@ -66,6 +67,63 @@ def test_version_and_name_collisions_and_invalid_entries():
     assert third[850]["limit"] == 1
     assert fc[1000]["limit"] == sc[1000]["limit"] == 99
     assert all(third[i]["limit"] == 0 for i in (520, 526, 680, 690, 990, 997, 1000, 1317, 1466))
+
+
+@pytest.mark.parametrize("game", GAMES)
+def test_offline_cards_cannot_swap_items_with_identical_limits(game, tmp_path, monkeypatch):
+    rows = load_catalog(game)
+    catalog.verify_offline_cards(game, rows[::-1])
+    a, b = (next(row for row in rows if row["id"] == i) for i in (501, 502))
+    assert a["limit"] == b["limit"]
+    a["id"], b["id"] = b["id"], a["id"]
+    folder = tmp_path / "catalog"
+    folder.mkdir()
+    (folder / f"{game}.json").write_text(json.dumps(rows), encoding="utf-8")
+    monkeypatch.setattr(catalog, "ASSETS", tmp_path)
+    catalog.load_catalog.cache_clear()
+    try:
+        with pytest.raises(ValueError, match="Invalid offline item cards"):
+            catalog.load_catalog(game)
+    finally:
+        catalog.load_catalog.cache_clear()
+
+
+@pytest.mark.parametrize("data", [b"", b"\0", b"\4\0\1\0x", b"\2\0" + bytes(35)])
+def test_import_rejects_truncated_or_overlapping_fixed_records(data):
+    with pytest.raises(ValueError):
+        catalog_import._offsets(data, 36)
+
+
+def test_import_rejects_a_pointer_into_a_different_text_record(monkeypatch, tmp_path):
+    from tests.test_game_text import _tables
+
+    tables = _tables("fc", (b"Tear Balm", b"Heals 200 HP"))
+    tables["T_QUARTZ"] = b"\2\0" + bytes(32)
+    strings = tables["T_ITEM2"]
+    first, second = struct.unpack_from("<HH", strings)
+    strings[first : first + 4] = strings[second : second + 4]
+    monkeypatch.setattr(catalog_import, "get_member", lambda _, __, name: tables[name.split(".")[0]])
+    with pytest.raises(ValueError, match="Invalid text record offsets"):
+        extract("fc", tmp_path)
+
+
+@pytest.mark.skipif(not os.getenv("SKY_STEAM_COMMON"), reason="Local XSEED PC installation required")
+def test_default_import_rejects_displaced_cards_before_writing(tmp_path, monkeypatch):
+    def read(folder, archive, name):
+        data = bytearray(get_member(folder, archive, name))
+        if name == "T_ITEM2._DT":
+            # The pointers are still valid, but labels are bound to different IDs.
+            a, b = struct.unpack_from("<HH", data, 502 * 2)
+            struct.pack_into("<HH", data, 502 * 2, b, a)
+        return data
+
+    script = tmp_path / "scripts" / "catalog_import.py"
+    monkeypatch.setattr(catalog_import, "__file__", str(script))
+    monkeypatch.setattr(catalog_import, "get_member", read)
+    monkeypatch.setattr(sys, "argv", [str(script), os.environ["SKY_STEAM_COMMON"], "--game", "fc"])
+    with pytest.raises(ValueError, match="Invalid offline item cards"):
+        catalog_import.main()
+    assert not (tmp_path / "assets").exists()
 
 
 def test_fc_compares_item_kinds_with_original_hd_tiles():

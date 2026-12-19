@@ -15,6 +15,7 @@ from .catalog import Item, load_catalog
 from .names import item_name
 from .storage import (
     StorageError,
+    check_profile_path,
     ensure_original,
     local_dir,
     publish,
@@ -57,7 +58,8 @@ class EditorCore:
         self.catalog = load_catalog(game)
         self.limits = {i: row.limit for i, row in self.catalog.items()}
         self.editable_ids = frozenset(i for i, limit in self.limits.items() if limit)
-        self.backup_dir = (root or local_dir()) / "Backups" / game
+        self.profile = root or local_dir()
+        self.backup_dir = self.profile / "Backups" / game
         self.source: Path | None = None
         self._source_stat: os.stat_result | None = None
         self.original = b""
@@ -162,6 +164,7 @@ class EditorCore:
         source = self._loaded()
         stamp = datetime.now().strftime("%Y%m%d-%H%M%S-%f")
         path = self.backup_dir / f"{source.stem[:80]}.{stamp}.bak"
+        check_profile_path(self.profile, path)
         publish(path, self.original)
         return path
 

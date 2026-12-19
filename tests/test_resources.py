@@ -237,3 +237,68 @@ def test_auto_prefers_complete_library_but_manual_stays_in_chosen_folder(
     assert bool(explicit.icons.folder) == (first_missing == "text")
     candidates.pop()
     assert load_resources("fc", tmp_path).folder == partial
+
+
+@pytest.fixture
+def inventory_window(tmp_path, monkeypatch):
+    from PySide6.QtCore import QEvent
+    from PySide6.QtWidgets import QApplication
+
+    from sky_editor.storage import Preferences
+    from sky_editor.window import MainWindow
+
+    monkeypatch.setenv("QT_QPA_PLATFORM", "offscreen")
+    monkeypatch.setenv("SKY_STEAM_COMMON", str(tmp_path / "empty"))
+    app = QApplication.instance() or QApplication(["inventory-input-tests"])
+    app.setStyle("Fusion")
+    window = MainWindow(Preferences(tmp_path / "profile"), autoload=False)
+    window.show()
+    path = tmp_path / "SVDAT001.SAV"
+    path.write_bytes(sample(window.core.adapter, dict.fromkeys(range(501, 506), 2)))
+    assert window.open_path(path)
+    app.processEvents()
+    yield window
+    window.hide()
+    window.deleteLater()
+    app.sendPostedEvents(None, QEvent.Type.DeferredDelete)
+
+
+def test_delete_key_repeat_never_removes_the_next_stack(inventory_window):
+    from PySide6.QtCore import QEvent, Qt
+    from PySide6.QtGui import QKeyEvent
+    from PySide6.QtTest import QSignalSpy
+    from PySide6.QtWidgets import QApplication
+
+    window = inventory_window
+    table = window.inventory
+    removals = QSignalSpy(table.remove_requested)
+    table.select_ids([501, 502])
+    table.setFocus()
+    for repeated in (False, True, True):
+        key = QKeyEvent(
+            QEvent.Type.KeyPress, Qt.Key.Key_Delete, Qt.KeyboardModifier.NoModifier, "", repeated
+        )
+        QApplication.sendEvent(table, key)
+        assert removals.count() == 1
+        assert window.core.items == {503: 2, 504: 2, 505: 2}
+    assert len(window.core.undo_stack) == 1
+    window.undo_edit()
+    assert window.core.items == window.core.before
+
+
+def test_each_mouse_click_activates_one_card_even_when_already_selected(inventory_window):
+    from PySide6.QtCore import Qt
+    from PySide6.QtTest import QSignalSpy, QTest
+
+    window = inventory_window
+    for table in (window.catalog, window.inventory):
+        calls = QSignalSpy(table.activated_rows)
+        # A synchronized selection in the inactive table still needs activation.
+        for count, item_id in enumerate((501, 502, 502, 501), 1):
+            index = table.rows.index(table.rows.ids.index(item_id), 0)
+            table.scrollTo(index)
+            point = table.visualRect(index).center()
+            QTest.mouseClick(table.viewport(), Qt.MouseButton.LeftButton, pos=point)
+            assert calls.count() == count
+            assert window.active is table
+            assert window.card_ids == {item_id}

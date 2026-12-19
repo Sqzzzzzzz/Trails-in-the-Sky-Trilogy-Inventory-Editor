@@ -98,6 +98,31 @@ def test_fresh_load_survives_readonly_cache_and_skips_broken_game(tmp_path, grap
     assert not result.sheet.isNull() and profile.read_bytes().startswith(b"cannot")
 
 
+def test_redirected_icon_cache_cannot_read_or_overwrite_other_files(tmp_path, graphics):
+    profile = tmp_path / "profile"
+    profile.mkdir()
+    foreign = tmp_path / "unrelated"
+    foreign.mkdir()
+    target = foreign / "fc.bin"
+    cache = profile / "IconCache"
+    if os.name == "nt":
+        import _winapi
+
+        _winapi.CreateJunction(str(foreign), str(cache))
+    else:
+        cache.symlink_to(foreign, target_is_directory=True)
+    target.write_bytes(b"Unrelated data")
+    for refresh in (False, True):
+        result = GameIcons.load("fc", profile, refresh=refresh)
+        assert result.folder == graphics.parent and not result.cached
+        assert target.read_bytes() == b"Unrelated data"
+    # Even a valid external cache should not be read through the redirect.
+    good = tmp_path / "local"
+    GameIcons.load("fc", good)
+    target.write_bytes((good / "IconCache" / "fc.bin").read_bytes())
+    assert not GameIcons.load("fc", profile).cached
+
+
 def test_preview_preserves_transparency_edges_native_pixels_and_scale(app, tmp_path, graphics):
     tile = QImage(32, 32, QImage.Format.Format_RGBA8888)
     tile.fill(QColor(255, 0, 0, 0))

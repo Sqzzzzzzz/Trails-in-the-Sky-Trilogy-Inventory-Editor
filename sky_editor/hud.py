@@ -115,6 +115,34 @@ def label(text="", name="", align=LEFT, shrink=False):
     return w
 
 
+class PathLabel(QLabel):
+    """Keep the original slot or status text available even in a narrow panel."""
+
+    def __init__(self, align=LEFT, *, filename=False):
+        super().__init__()
+        self.filename = filename
+        self.setTextFormat(Qt.TextFormat.PlainText)
+        self.setSizePolicy(IGNORE, QSizePolicy.Policy.Preferred)
+        self.setAlignment(align)
+
+    def display_text(self):
+        text = self.text()
+        metrics = self.fontMetrics()
+        width = self.contentsRect().width()
+        if self.filename and text.lower().endswith(".bak"):
+            # Automatic backups start with the source slot, followed by the
+            # timestamp. Eliding in the middle can hide its last digit.
+            stem, suffix = text[:-4], text[-4:]
+            available = width - metrics.horizontalAdvance(suffix)
+            return metrics.elidedText(stem, Qt.TextElideMode.ElideRight, max(0, available)) + suffix
+        return metrics.elidedText(text, Qt.TextElideMode.ElideMiddle, width)
+
+    def paintEvent(self, event):
+        with QPainter(self) as painter:
+            painter.setPen(self.palette().windowText().color())
+            painter.drawText(self.contentsRect(), self.alignment(), self.display_text())
+
+
 class CardLabel(QLabel):
     """Keep the original text for tooltips and accessibility at every window size."""
 
@@ -346,3 +374,5 @@ class CategoryButton(QPushButton):
             if show_text:
                 p.setPen(QColor("#ffffff"))
                 p.drawText(0, h - 2, self.width(), size + 5, CENTER, self.text())
+            if self.hasFocus():
+                rounded(p, r.adjusted(1, 1, -1, -1), 5, Qt.BrushStyle.NoBrush, "white")

@@ -6,8 +6,10 @@ import argparse
 import os
 import sys
 import tempfile
+from contextlib import contextmanager
 from pathlib import Path
 
+from PySide6.QtCore import QCoreApplication, QEvent
 from PySide6.QtGui import QImageReader
 from PySide6.QtWidgets import QApplication, QMessageBox
 
@@ -18,11 +20,27 @@ from sky_editor.descriptions import description
 from sky_editor.documents import validate_documents
 from sky_editor.game_icons import GameIcons
 from sky_editor.hud import concept
-from sky_editor.installations import installation_folders
 from sky_editor.names import item_name
 from sky_editor.steam_art import load_artwork
 from sky_editor.storage import Preferences
 from sky_editor.window import MainWindow
+
+
+@contextmanager
+def _test_window():
+    with tempfile.TemporaryDirectory(prefix="sky-check-") as directory:
+        root = Path(directory)
+        prefs = Preferences(root)
+        prefs.autoload = False
+        window = MainWindow(prefs, autoload=False)
+        try:
+            yield root, window
+        finally:
+            # A failed check can leave a dirty slot. Never open a confirmation
+            # dialog or leave a hidden window in a shared QApplication.
+            window.hide()
+            window.deleteLater()
+            QCoreApplication.sendPostedEvents(window, QEvent.Type.DeferredDelete)
 
 
 def self_test(app: QApplication):
@@ -34,11 +52,7 @@ def self_test(app: QApplication):
             load_artwork(game)
     except (OSError, ValueError):
         return 1
-    with tempfile.TemporaryDirectory(prefix="sky-check-") as directory:
-        root = Path(directory)
-        prefs = Preferences(root)
-        prefs.autoload = False
-        window = MainWindow(prefs, autoload=False)
+    with _test_window() as (root, window):
         window.show()
         app.processEvents()
         if concept().isNull() or window.windowIcon().isNull() or not validate_documents():
@@ -59,8 +73,6 @@ def self_test(app: QApplication):
             adapter = core.adapter
             images = window.game_icons
             if len(core.catalog) < 300 or images.game != game:
-                return 1
-            if bool(installation_folders(game)) != bool(images.folder):
                 return 1
             expected = os.environ.get("SKY_EXPECT_GAME_ICONS")
             texts = window.resources.text
@@ -83,9 +95,16 @@ def self_test(app: QApplication):
             if any(images.icon(row).isNull() for row in core.catalog.values()):
                 return 1
             if images.folder:
-                cached = GameIcons.load(game, root)
+                # The UI prefers a complete installation over earlier icon-only copies.
+                try:
+                    cached = GameIcons.load(game, root, images.folder, strict=True)
+                except (OSError, ValueError):
+                    return 1
                 if not cached.cached or cached.sheet != images.sheet:
                     return 1
+            elif texts is None and GameIcons.load(game, root).folder:
+                # An index alone cannot prove its compressed icon data is readable.
+                return 1
             if any(item_name(row, "ru") == row.name for row in load_catalog(game).values()):
                 return 1
             if set(window.catalog.rows.ids) != core.editable_ids:
@@ -119,8 +138,6 @@ def self_test(app: QApplication):
                     return 1
                 if window.description.toPlainText() != description(game, row, language):
                     return 1
-        window.close()
-        app.processEvents()
     return 0
 
 

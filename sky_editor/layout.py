@@ -25,6 +25,7 @@ from .hud import (
     CategoryButton,
     GameButton,
     Panel,
+    PathLabel,
     box,
     button,
     icon,
@@ -124,7 +125,7 @@ class MainLayout:
         status = box(self.status, margins=(16, 1, 16, 1), spacing=12)
         self.status_icon = label()
         self.status_icon.setPixmap(icon("ok", GREEN).pixmap(21, 21))
-        self.status_text = label("", shrink=True)
+        self.status_text = PathLabel()
         self.status_context = label("", "mini", RIGHT)
         status.addWidget(self.status_icon)
         status.addWidget(self.status_text, 1)
@@ -168,7 +169,7 @@ class MainLayout:
         names = box(vertical=True)
         row.addLayout(names, 1)
         self.date = label("", "muted", RIGHT, shrink=True)
-        self.filename = label("", "", RIGHT, shrink=True)
+        self.filename = PathLabel(RIGHT, filename=True)
         names.addWidget(self.date)
         names.addWidget(self.filename)
         self.slot_tick = label()
@@ -196,6 +197,7 @@ class MainLayout:
         for w in (self.add, self.edit, self.remove):
             toolbar.addWidget(w)
         self.inventory = ItemTable(self, True)
+        self.inventory.setTabKeyNavigation(False)
         self.inventory.activated_rows.connect(lambda: self.activate_table(self.inventory))
         self.inventory.doubleClicked.connect(self.edit_selection)
         self.inventory.remove_requested.connect(self.remove_inventory)
@@ -222,6 +224,7 @@ class MainLayout:
             self.categories[key] = w
             buttons.addWidget(w, 12 if key in ("consumable", "accessory") else 10)
         self.catalog = ItemTable(self, False)
+        self.catalog.setTabKeyNavigation(False)
         self.catalog.activated_rows.connect(lambda: self.activate_table(self.catalog))
         self.catalog.doubleClicked.connect(self.focus_quantity)
         self.cat_col.addWidget(self.catalog, 1)
@@ -243,6 +246,7 @@ class MainLayout:
         row.addWidget(self.star, 0, Qt.AlignmentFlag.AlignTop)
         self.description = QPlainTextEdit()
         self.description.setReadOnly(True)
+        self.description.setTabChangesFocus(True)
         self.description.setObjectName("description")
         self.description.setSizePolicy(IGNORE, IGNORE)
         self.detail_col.addWidget(self.description, 6)
@@ -366,9 +370,15 @@ class MainLayout:
         self.redo.setFixedWidth(round(45 * scale))
         self.save.setMinimumWidth(round(175 * scale))
         for table in (self.inventory, self.catalog):
+            # ScrollPerPixel uses a uniform row height. Preserve the viewport
+            # even if the selected item has been scrolled out of view.
+            bar = table.verticalScrollBar()
+            old_height = table.verticalHeader().defaultSectionSize()
+            position = bar.value()
             table.set_scale(scale)
-            if table.currentIndex().isValid():
-                table.scrollTo(table.currentIndex(), table.ScrollHint.PositionAtTop)
+            height = table.verticalHeader().defaultSectionSize()
+            if old_height > 0 and old_height != height:
+                bar.setValue(round(position * height / old_height))
         self.retranslate()
         self.refresh_slot()
         self.refresh_card(preserve=True)

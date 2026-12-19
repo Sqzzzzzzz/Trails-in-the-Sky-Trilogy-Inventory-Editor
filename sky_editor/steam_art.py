@@ -19,6 +19,8 @@ _SHA256 = {
     "3rd-logo.png": "8e8ccfc949ce7d7efeed052a6a5f586796f6754b116f57b3eb241e6662f40887",
 }
 _LOGO_SIZE = {"fc": (626, 360), "sc": (552, 298), "3rd": (562, 360)}
+# Only the six verified digests above can populate this cache.
+_DECODED: dict[str, QImage] = {}
 
 
 def _read_image(name: str, dimensions: tuple[int, int]) -> QImage:
@@ -26,12 +28,17 @@ def _read_image(name: str, dimensions: tuple[int, int]) -> QImage:
         data = read_limited(ASSETS / "banners" / name, 1 << 20)
     except OSError as exc:
         raise ValueError(f"Missing banner image: {name}") from exc
-    if hashlib.sha256(data).hexdigest() != _SHA256[name]:
+    digest = hashlib.sha256(data).hexdigest()
+    if digest != _SHA256[name]:
         raise ValueError(f"Invalid banner image: {name}")
-    image = QImage.fromData(data)
-    if image.size().toTuple() != dimensions:
-        raise ValueError(f"Cannot decode banner image: {name}")
-    return image
+    image = _DECODED.get(digest)
+    if image is None:
+        image = QImage.fromData(data)
+        if image.size().toTuple() != dimensions:
+            raise ValueError(f"Cannot decode banner image: {name}")
+        _DECODED[digest] = image
+    # QImage shares the decoded pixels until a caller modifies its copy.
+    return QImage(image)
 
 
 def load_artwork(game: str) -> tuple[QImage, QImage]:

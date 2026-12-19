@@ -20,7 +20,12 @@ def _russian_names() -> dict[str, str]:
     return {
         name: text
         for name, text in table.items()
-        if isinstance(text, str) and text.strip() and text.isprintable()
+        if isinstance(text, str)
+        and 0 < len(text) <= 192
+        and text.strip()
+        and text.isprintable()
+        and "<" not in text
+        and "\ufffd" not in text
     }
 
 

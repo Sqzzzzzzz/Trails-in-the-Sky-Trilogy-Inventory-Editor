@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 import re
+import stat
 import tempfile
 from contextlib import contextmanager
 from pathlib import Path
@@ -24,6 +25,30 @@ def local_dir() -> Path:
     if override := os.environ.get("SKY_EDITOR_HOME"):
         return Path(override)
     return Path(os.environ.get("LOCALAPPDATA") or Path.home() / "AppData" / "Local") / TITLE
+
+
+class RedirectedProfileError(OSError):
+    code = "redirected_profile"
+
+
+def check_profile_path(root: Path, path: Path) -> None:
+    """Reject links and directory junctions inside the application's own profile."""
+    relative = path.relative_to(root)
+    if ".." in relative.parts:
+        raise RedirectedProfileError(str(path))
+    current = root
+    for part in ("", *relative.parts):
+        current = current / part
+        try:
+            info = current.lstat()
+        except FileNotFoundError:
+            return
+        if stat.S_ISLNK(info.st_mode) or (
+            os.name == "nt"
+            and getattr(info, "st_reparse_tag", 0)
+            in (stat.IO_REPARSE_TAG_MOUNT_POINT, stat.IO_REPARSE_TAG_SYMLINK)
+        ):
+            raise RedirectedProfileError(str(current))
 
 
 def read_limited(path: Path, size: int) -> bytes:
@@ -125,11 +150,18 @@ class Preferences:
         self.path = self.root / "settings.json"
         self.warning = ""
         self._read_error = False
+        self._has_settings = False
         data = {}
         try:
+            check_profile_path(self.root, self.path)
             raw = json.loads(read_limited(self.path, 1024 * 1024))
             if isinstance(raw, dict):
                 data = raw
+                self._has_settings = True
+                if type(data.get("autoload", True)) is not bool:
+                    self.warning = "Invalid autoload setting"
+            else:
+                self.warning = "Invalid settings format"
         except FileNotFoundError:
             pass
         except (OSError, ValueError, RecursionError) as exc:
@@ -137,7 +169,8 @@ class Preferences:
             self.warning = str(exc)
         self.language = "en" if data.get("language") == "en" else "ru"
         self.game = next((game for game in GAMES if game == data.get("game")), "fc")
-        self.autoload = data.get("autoload") is not False
+        # If the startup preference is unavailable, do not open an arbitrary slot.
+        self.autoload = not self.warning and data.get("autoload", True) is True
         self.show_readonly = data.get("show_readonly") is True
         self.folders: dict[str, str] = {}
         self.game_folders: dict[str, str] = {}
@@ -182,7 +215,7 @@ class Preferences:
         # Leave the last good settings and our pending changes intact for retry.
         if latest._read_error:
             raise OSError(latest.warning)
-        if latest.warning or not self.path.is_file():
+        if not latest._has_settings:
             return current
         merged = latest._previous
         for key in ("language", "game", "autoload", "show_readonly"):
@@ -201,9 +234,11 @@ class Preferences:
     def save(self) -> None:
         try:
             current = self._snapshot()
+            check_profile_path(self.root, self.path)
             self.root.mkdir(parents=True, exist_ok=True)
             with transaction_lock(self.path):
                 data = self._merge(current)
+                check_profile_path(self.root, self.path)
                 publish(
                     self.path, json.dumps(data, ensure_ascii=False, indent=2).encode(), preferences=True
                 )

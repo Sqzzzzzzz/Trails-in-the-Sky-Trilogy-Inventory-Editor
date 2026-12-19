@@ -21,7 +21,7 @@ from .i18n import TEXT, Text
 from .layout import MainLayout
 from .names import item_name, name_tip, normalize, search_label, searchable_names
 from .resources import load_resources
-from .storage import Preferences
+from .storage import Preferences, check_profile_path
 
 
 class MainWindow(QMainWindow, MainLayout):
@@ -66,6 +66,10 @@ class MainWindow(QMainWindow, MainLayout):
         self.fit_window()
         self._building = False
         self._init_game(autoload)
+        # Arrow keys and Enter should address the item shown in the card on startup.
+        self.active.setFocus()
+        if self.prefs.warning:
+            self.status_message(self.t("prefs_unreadable") + "  ·  " + self.prefs.warning, GOLD)
         QTimer.singleShot(0, self, self._show_first_selection)
 
     def _show_first_selection(self):
@@ -292,6 +296,7 @@ class MainWindow(QMainWindow, MainLayout):
         self.filename.setVisible(bool(path))
         self.thumbnail.setVisible(bool(path))
         self.slot_tick.setVisible(bool(path))
+        self.slot_row.setStretch(2, 100 - self.slot_row.stretch(1) if path else 0)
         if not path:
             self.slot_title.setText(t("empty"))
             self.playtime.setText(t("hint_open"))
@@ -679,7 +684,9 @@ class MainWindow(QMainWindow, MainLayout):
             self.catalog.locked = True
             self.catalog.select_ids(self.card_order, reveal=True)
             self.catalog.locked = False
-        self.reload_tables()
+        # A deleted batch or a filtered-out item has no natural successor.
+        # A second click must never act on an unrelated stack.
+        self.reload_tables(allow_fallback=False)
         self.sync_selection()
         self.refresh_card()
         self.status_default()
@@ -822,7 +829,7 @@ class MainWindow(QMainWindow, MainLayout):
     def save_copy(self):
         if not self.core.source or not self.confirm_quantity():
             return
-        suggested = discovery.free_slot(self.core.game, self.core.source.parent)
+        suggested = discovery.free_slot(self.core.game, self.core.source)
         try:
             suggested.parent.mkdir(parents=True, exist_ok=True)
         except OSError:
@@ -936,10 +943,11 @@ class MainWindow(QMainWindow, MainLayout):
         self.preferences_changed()
         if result == 5:
             try:
+                check_profile_path(self.prefs.root, self.core.backup_dir)
                 self.core.backup_dir.mkdir(parents=True, exist_ok=True)
                 if not QDesktopServices.openUrl(QUrl.fromLocalFile(str(self.core.backup_dir))):
                     raise OSError(str(self.core.backup_dir))
-            except OSError as exc:
+            except (OSError, ValueError) as exc:
                 self.show_error(exc)
         elif result in (2, 3, 4):
             (self.save_copy, self.compare, self.export)[result - 2]()
