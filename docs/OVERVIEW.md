@@ -1,6 +1,6 @@
 # Trails in the Sky Trilogy Inventory Editor
 
-**Windows x64 · 1.1.0 · English / Русский**
+**Windows x64 · 1.0.4 · English / Русский**
 
 Список документов вверху окна открывает руководства, историю версий и лицензии.  
 Use the document selector at the top to open the manuals, changelog and licenses.

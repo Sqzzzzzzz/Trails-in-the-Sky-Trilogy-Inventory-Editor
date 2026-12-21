@@ -171,7 +171,7 @@ class Preferences:
         self.game = next((game for game in GAMES if game == data.get("game")), "fc")
         # If the startup preference is unavailable, do not open an arbitrary slot.
         self.autoload = not self.warning and data.get("autoload", True) is True
-        # 1.0.x rewrites settings.json without unknown fields. Keep an opt-out
+        # Versions through 1.0.3 rewrite settings.json without unknown fields. Keep an opt-out
         # valid even if an older portable copy still shares this profile.
         self.update_path = self.root / "updates.json"
         self.auto_updates = self._read_updates() and not self.warning
