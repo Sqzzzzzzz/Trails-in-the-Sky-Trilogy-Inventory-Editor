@@ -1,6 +1,6 @@
 # Trails in the Sky Trilogy Inventory Editor
 
-**Windows x64 · 1.0.3 · English / Русский**
+**Windows x64 · 1.1.0 · English / Русский**
 
 Список документов вверху окна открывает руководства, историю версий и лицензии.  
 Use the document selector at the top to open the manuals, changelog and licenses.
@@ -8,6 +8,8 @@ Use the document selector at the top to open the manuals, changelog and licenses
 ## English
 
 Open a save from one of the original PC games. Find an item by English name, Russian name or ID, then set its final quantity. Press **Ctrl+Shift+S** to try a new slot. Before writing, close the game and let Steam finish syncing. Replacing the opened save creates a verified backup.
+
+In **Settings → Updates**, check for a new release or turn off the startup check. Read the notes, save your work and choose **Update** when ready. The editor will download, verify and restart automatically.
 
 All three banners are built into the EXE. The illustration and logo follow the selected game even when Steam is unavailable.
 
@@ -22,6 +24,8 @@ Use **Settings → Item text and icons** to check which game files were found. T
 ## Русский
 
 Откройте сохранение оригинальной ПК-версии. Найдите предмет по русскому или английскому названию либо по ID и задайте итоговое количество. Для первой проверки запишите новый слот через **Ctrl+Shift+S**. Перед записью закройте игру и дождитесь завершения синхронизации Steam. При замене исходника редактор создаст и проверит резервную копию.
+
+В разделе **Настройки → Обновления** можно проверить версию или отключить проверку при запуске. Прочитайте список изменений, сохраните правки и нажмите **Обновить**. Редактор сам скачает и проверит файл и перезапустится.
 
 Все три баннера встроены в EXE. При выборе игры меняются иллюстрация и логотип, даже если Steam не установлен.
 

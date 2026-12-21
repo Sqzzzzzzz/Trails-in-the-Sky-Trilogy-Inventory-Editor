@@ -1,33 +1,29 @@
-### Windows x64 · 1.0.3
+### Windows x64 · 1.1.0
 
-**[Download the EXE · Скачать EXE](https://github.com/Sqzzzzzzz/Trails-in-the-Sky-Trilogy-Inventory-Editor/releases/download/v1.0.3/Trails-in-the-Sky-Trilogy-Inventory-Editor-v1.0.3-x64.exe)**
+**[Download the EXE · Скачать EXE](https://github.com/Sqzzzzzzz/Trails-in-the-Sky-Trilogy-Inventory-Editor/releases/download/v1.1.0/Trails-in-the-Sky-Trilogy-Inventory-Editor-v1.1.0-x64.exe)**
 
 ### English
 
-- **Safer removal.** Holding Delete removes only the selected items. A second click after a batch removal no longer deletes the next stack.
-- **Backups and copies.** The editor checks its profile and backup folders for redirects. If it cannot create a verified backup, it leaves the original intact. Press **Ctrl+Shift+S** to keep a separate copy. The suggested filename now accounts for missing slots and numbers with extra leading zeros.
-- **Item data and settings.** Fixed incorrect icon caching when several installations are detected. Added checks for damaged catalogs, translations and auto-open settings.
-- **Navigation.** Resizing keeps your place in the list. Tab leaves a table without changing the selection. Long file paths and error messages are easier to read. Switching back to a game is faster because the editor reuses its banner and logo.
+- **Update from the editor.** The app checks GitHub for stable releases at startup. Review the changes and download size, then choose **Update** or **Later**. The download starts only when you choose Update.
+- **Stay in control.** Open **Settings → Updates** to check manually or turn off startup checks. You can cancel a download. Save or undo pending edits before installing.
+- **Verified releases.** The editor checks the release signature and the EXE’s SHA-256, tests the new build and restarts automatically. It keeps a recovery copy until the new window opens.
+- **Faster switching.** Changing games or languages reuses the banner background. Fixed repeated requests after a quick cancel and kept the update buttons visible near the bottom of the screen.
 
-**420 tests passed.** We checked 300 save copies across FC, SC and the 3rd, including 10 NG+ files. Bytes outside the expected inventory edits stayed unchanged.
+**Upgrading from 1.0.x?** Download this EXE once. Future updates are available from the editor. Your settings, favorites and backups carry over.
 
-To update, close the editor and run the new standalone EXE. Your settings, favorites and backups carry over.
-
-[English guide](https://github.com/Sqzzzzzzz/Trails-in-the-Sky-Trilogy-Inventory-Editor/blob/v1.0.3/README_EN.md) · [Screenshots](https://github.com/Sqzzzzzzz/Trails-in-the-Sky-Trilogy-Inventory-Editor/tree/v1.0.3/docs/screenshots)
+[English guide](https://github.com/Sqzzzzzzz/Trails-in-the-Sky-Trilogy-Inventory-Editor/blob/v1.1.0/README_EN.md)
 
 ### Русский
 
-- **Удаление предметов.** Если удерживать Delete, удалятся только выделенные предметы. После массового удаления повторный щелчок больше не удалит следующую стопку.
-- **Резервные копии и слоты.** Редактор проверяет папки профиля и резервных копий на перенаправление. Если создать и проверить резервную копию не удалось, исходный файл останется целым. Нажмите **Ctrl+Shift+S**, чтобы сохранить правки отдельно. При подборе имени копии учитываются исчезнувший слот и номера с дополнительными нулями.
-- **Предметы и настройки.** Исправлена работа кэша иконок при нескольких установках игры. Добавлены проверки повреждённых каталогов, переводов и настроек автозагрузки.
-- **Навигация.** При изменении размера окна сохраняется положение списка. Tab выводит фокус из таблицы без смены выделения. Длинные пути и сообщения об ошибках легче читать. Возврат к открытой ранее игре стал быстрее благодаря кэшированию баннера и логотипа.
+- **Обновление из редактора.** При запуске программа проверяет стабильные выпуски на GitHub. Посмотрите список изменений и размер файла, затем нажмите **Обновить** или **Позже**. Скачивание начнётся только после нажатия «Обновить».
+- **Настройки и отмена.** В разделе **Настройки → Обновления** можно проверить версию вручную или отключить проверку при запуске. Загрузку можно отменить. Перед установкой сохраните или отмените правки инвентаря.
+- **Проверка выпуска.** Редактор проверяет подпись выпуска и SHA-256 файла, тестирует новую сборку и перезапускается. Копия прежнего EXE сохраняется до открытия нового окна.
+- **Быстрее переключаются игры и языки.** Редактор повторно использует фон баннера. Исправлены повторные запросы при быстрой отмене и выход кнопок обновления за нижнюю границу экрана.
 
-**Пройдены все 420 тестов.** Проверены 300 копий сохранений FC, SC и the 3rd, включая 10 файлов NG+. Все байты за пределами ожидаемых правок инвентаря остались прежними.
+**Переходите с 1.0.x?** Один раз скачайте этот EXE. Дальше обновляться можно из редактора. Настройки, избранное и резервные копии сохранятся.
 
-Для обновления закройте редактор и запустите новый EXE. Настройки, избранное и резервные копии сохранятся.
-
-[Русское руководство](https://github.com/Sqzzzzzzz/Trails-in-the-Sky-Trilogy-Inventory-Editor/blob/v1.0.3/README_RU.md) · [Скриншоты](https://github.com/Sqzzzzzzz/Trails-in-the-Sky-Trilogy-Inventory-Editor/tree/v1.0.3/docs/screenshots)
+[Русское руководство](https://github.com/Sqzzzzzzz/Trails-in-the-Sky-Trilogy-Inventory-Editor/blob/v1.1.0/README_RU.md)
 
 ---
 
-[All changes / Все изменения](https://github.com/Sqzzzzzzz/Trails-in-the-Sky-Trilogy-Inventory-Editor/compare/v1.0.2...v1.0.3) · [Verification / Проверки](https://github.com/Sqzzzzzzz/Trails-in-the-Sky-Trilogy-Inventory-Editor/blob/v1.0.3/docs/VALIDATION.md)
+[All changes / Все изменения](https://github.com/Sqzzzzzzz/Trails-in-the-Sky-Trilogy-Inventory-Editor/compare/v1.0.3...v1.1.0) · [Verification / Проверки](https://github.com/Sqzzzzzzz/Trails-in-the-Sky-Trilogy-Inventory-Editor/blob/v1.1.0/docs/VALIDATION.md)

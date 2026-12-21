@@ -1,11 +1,17 @@
 """The game's banner is part of the editor, independent of any Steam installation."""
 
+import os
+
 import pytest
+from PySide6.QtCore import QSize
 from PySide6.QtGui import QImage
 
-from sky_editor import installations, steam_art
+from sky_editor import banner, installations, steam_art
 from sky_editor.catalog import ASSETS
 from sky_editor.steam_art import load_artwork
+from tests import test_ui
+
+app = test_ui.app
 
 
 @pytest.mark.parametrize("game,logo_size", [("fc", (626, 360)), ("sc", (552, 298)), ("3rd", (562, 360))])
@@ -75,3 +81,45 @@ def test_decoded_banner_cache_rechecks_files_and_isolates_edits(monkeypatch, tmp
     (folder / "fc.jpg").write_bytes((ASSETS / "banners" / "sc.jpg").read_bytes())
     with pytest.raises(ValueError, match="fc.jpg"):
         load_artwork("fc")
+
+
+def test_skyline_reuses_only_the_background_for_the_same_size_and_dpi(app, monkeypatch):
+    draws = []
+    original = banner._landscape
+
+    def count(*args):
+        draws.append(1)
+        original(*args)
+
+    monkeypatch.setattr(banner, "_landscape", count)
+    size = QSize(1367, 107)
+    fc = load_artwork("fc")
+    first = banner.render_banner(size, 1.0, "fc", *fc, "Inventory")
+    expected = first.toImage()
+    first.fill(0)
+    sc = banner.render_banner(size, 1.0, "sc", *load_artwork("sc"), "Инвентарь")
+    assert sc.toImage() != expected
+    assert banner.render_banner(size, 1.0, "fc", *fc, "Inventory").toImage() == expected
+    assert len(draws) == 1
+    for dimensions, ratio in ((size, 1.25), (QSize(1500, 107), 1.25), (QSize(1500, 128), 1.25)):
+        frame = banner.render_banner(dimensions, ratio, "fc", *fc, "Inventory")
+        assert frame.size() == dimensions * ratio and frame.devicePixelRatioF() == ratio
+    assert len(draws) == 4
+
+
+def test_skyline_reloads_changed_or_missing_svg_even_with_matching_metadata(app, tmp_path, monkeypatch):
+    monkeypatch.setattr(banner, "ASSETS", tmp_path)
+    svg = tmp_path / "skyline.svg"
+    data = (ASSETS / svg.name).read_bytes()
+    svg.write_bytes(data)
+    info = svg.stat()
+    args = (QSize(1440, 114), 1.0, "fc", *load_artwork("fc"), "Inventory")
+    first = banner.render_banner(*args).toImage()
+    svg.write_bytes(data.replace(b"#21528a", b"#ff0000"))
+    os.utime(svg, ns=(info.st_atime_ns, info.st_mtime_ns))
+    changed = banner.render_banner(*args).toImage()
+    assert changed != first
+    svg.unlink()
+    assert banner.render_banner(*args).toImage() not in (first, changed)
+    svg.write_bytes(data)
+    assert banner.render_banner(*args).toImage() == first

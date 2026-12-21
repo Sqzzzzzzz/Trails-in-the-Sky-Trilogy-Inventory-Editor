@@ -22,12 +22,14 @@ from .layout import MainLayout
 from .names import item_name, name_tip, normalize, search_label, searchable_names
 from .resources import load_resources
 from .storage import Preferences, check_profile_path
+from .updates import UpdateController
 
 
 class MainWindow(QMainWindow, MainLayout):
     def __init__(self, prefs: Preferences | None = None, *, autoload=True):
         super().__init__()
         self.prefs = prefs or Preferences()
+        self.updates = UpdateController(self)
         self.t = Text(self.prefs.language)
         self.core = EditorCore(self.prefs.game, self.prefs.root)
         self._detect_resources()
@@ -928,6 +930,11 @@ class MainWindow(QMainWindow, MainLayout):
         destination = dlg.message("", "muted")
         destination.setObjectName("backupPath")
         self._show_directory(destination, self.core.backup_dir, 510)
+        updates = button(
+            "updates", lambda: dlg.done(7), role="primary", text=f"{self.t('updates')}   ·   {VERSION}"
+        )
+        updates.setMinimumHeight(36)
+        dlg.actions.insertWidget(0, updates)
         dlg.action("close")
         result = dlg.exec()
         self.prefs.autoload = auto.isChecked()
@@ -953,6 +960,8 @@ class MainWindow(QMainWindow, MainLayout):
             (self.save_copy, self.compare, self.export)[result - 2]()
         elif result == 6:
             self.icon_settings()
+        elif result == 7:
+            self.updates.check()
 
     def icon_settings(self):
         t, game = self.t, self.core.game
@@ -1089,7 +1098,7 @@ class MainWindow(QMainWindow, MainLayout):
         self._accept_slot_drop(event, opening=True)
 
     def closeEvent(self, event):
-        if self.confirm_discard():
+        if self.confirm_discard() and self.updates.allow_close():
             event.accept()
         else:
             event.ignore()

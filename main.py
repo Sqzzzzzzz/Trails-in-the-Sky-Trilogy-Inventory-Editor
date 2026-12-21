@@ -23,6 +23,7 @@ from sky_editor.hud import concept
 from sky_editor.names import item_name
 from sky_editor.steam_art import load_artwork
 from sky_editor.storage import Preferences
+from sky_editor.update_install import acknowledge_startup, handle_update_args
 from sky_editor.window import MainWindow
 
 
@@ -142,6 +143,9 @@ def self_test(app: QApplication):
 
 
 def main():
+    installer_result = handle_update_args()
+    if installer_result is not None:
+        return installer_result
     parser = argparse.ArgumentParser(description=TITLE)
     parser.add_argument("--self-test", action="store_true")
     parser.add_argument("--game", choices=GAMES)
@@ -166,6 +170,8 @@ def main():
         )
         return 1
     window.show()
+    acknowledge_startup()
+    window.updates.schedule()
     if sys.platform == "win32":
         try:
             import ctypes

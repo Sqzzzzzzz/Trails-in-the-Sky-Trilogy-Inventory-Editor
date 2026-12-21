@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from functools import lru_cache
 
-from PySide6.QtCore import QPointF, QRectF, QSize, Qt
+from PySide6.QtCore import QByteArray, QPointF, QRectF, QSize, Qt
 from PySide6.QtGui import (
     QColor,
     QFont,
@@ -18,6 +18,7 @@ from PySide6.QtGui import (
 from PySide6.QtSvg import QSvgRenderer
 
 from .catalog import ASSETS
+from .storage import read_limited
 
 # Visible scanlines in the 1920 x 620 library illustrations. The faces are at
 # different heights, particularly in the 3rd. Keep these bands on short windows.
@@ -26,16 +27,25 @@ _CENTER = Qt.AlignmentFlag.AlignCenter
 
 
 @lru_cache(maxsize=1)
+def _renderer(data: bytes) -> QSvgRenderer:
+    return QSvgRenderer(QByteArray(data)) if data else QSvgRenderer()
+
+
 def skyline() -> QSvgRenderer:
-    return QSvgRenderer(str(ASSETS / "skyline.svg"))
+    # Key the renderer by the actual SVG, including replacements of the same size.
+    try:
+        data = read_limited(ASSETS / "skyline.svg", 65536)
+    except OSError:
+        data = b""
+    return _renderer(data if len(data) <= 65536 else b"")
 
 
-def _landscape(p: QPainter, w: int, h: int):
+def _landscape(p: QPainter, w: int, h: int, svg: QSvgRenderer):
     # Keep the central landscape in proportion even on very wide, shallow windows.
     span = h * 10
     left = (w - span) / 2
     if left < 1:
-        skyline().render(p, QRectF(0, 0, w, h))
+        svg.render(p, QRectF(0, 0, w, h))
         return
     # Scale the outer scenery separately, leaving the central third intact.
     middle = span / 3
@@ -47,7 +57,7 @@ def _landscape(p: QPainter, w: int, h: int):
     ):
         p.save()
         p.setClipRect(QRectF(pos, 0, width, h))
-        skyline().render(p, QRectF(origin, 0, width * 3, h))
+        svg.render(p, QRectF(origin, 0, width * 3, h))
         p.restore()
 
 
@@ -131,12 +141,24 @@ def _title(p: QPainter, x: float, h: int, game: str, logo: QImage, caption: str)
         p.restore()
 
 
+@lru_cache(maxsize=1)
+def _background(w: int, h: int, dpr: float, svg: QSvgRenderer) -> QImage:
+    # Only the most recent window size is useful across game and language changes.
+    canvas = QImage(QSize(w, h) * dpr, QImage.Format.Format_RGB32)
+    canvas.setDevicePixelRatio(dpr)
+    canvas.fill(QColor("#0f233c"))
+    if svg.isValid():
+        with QPainter(canvas) as p:
+            p.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
+            p.setRenderHint(QPainter.RenderHint.Antialiasing)
+            _landscape(p, w, h, svg)
+    return canvas
+
+
 def render_banner(
     size: QSize, dpr: float, game: str, hero: QImage, logo: QImage, caption: str
 ) -> QPixmap:
-    canvas = QPixmap(size * dpr)
-    canvas.setDevicePixelRatio(dpr)
-    canvas.fill(QColor("#0f233c"))
+    canvas = QPixmap.fromImage(_background(size.width(), size.height(), dpr, skyline()))
     with QPainter(canvas) as p:
         _paint(p, size, game, hero, logo, caption)
     return canvas
@@ -146,7 +168,6 @@ def _paint(p: QPainter, size: QSize, game: str, hero: QImage, logo: QImage, capt
     w, h = size.width(), size.height()
     p.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
     p.setRenderHint(QPainter.RenderHint.Antialiasing)
-    _landscape(p, w, h)
     p.fillRect(0, 0, w, h, QColor(5, 23, 52, 94))
     _panorama(p, w, h, game, hero)
     _dial(p, 0, h / 2, h * 0.62)

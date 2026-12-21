@@ -4,12 +4,23 @@
 
 ## Start here
 
-1. Download the Windows x64 `.exe` under **Assets** in [Releases](https://github.com/Sqzzzzzzz/Trails-in-the-Sky-Trilogy-Inventory-Editor/releases/tag/v1.0.3). Run the file directly. Python and Qt are included. No account is needed to use the editor. Press **F1 → Help and licenses** for the embedded manuals and notices.
+1. Download the Windows x64 `.exe` under **Assets** in [Releases](https://github.com/Sqzzzzzzz/Trails-in-the-Sky-Trilogy-Inventory-Editor/releases/tag/v1.1.0). Run the file directly. Python and Qt are included. No account is needed to use the editor. Press **F1 → Help and licenses** for the embedded manuals and notices.
 2. Select **FC**, **SC** or **the 3rd**. The most recent compatible file is opened in memory. Confirm its name, date and play time in the top panel. Hover over the panel to see the full path. A clock replaces a blank saved screenshot.
 3. For a different slot, click **Find saves** or **Open save**. You can also drop one `.SAV` or `.bak` file onto the window. Select the corresponding game first. Use the gear to turn off automatic opening on startup and game switch.
 4. Before writing, close the game and let Steam finish syncing. For your first try, press **Ctrl+Shift+S** and use a new numbered slot.
 
 The EXE includes the original illustration and logo for each game. Switching between FC, SC and the 3rd changes the banner immediately, even without Steam, a game installation or an internet connection.
+
+## Updates
+
+The standalone EXE checks the latest stable GitHub release once per launch. It does this in the background. If GitHub is unavailable, you can still edit saves. To see the current version, retry a failed check or disable startup checks, open **Settings → Updates**.
+
+1. Read the changes and check the version and download size. **Later** closes the offer without downloading. **Update** downloads the EXE and shows progress. You can cancel the transfer.
+2. Finish any pending quantity edits and save or undo inventory changes first. Close other copies of the editor. Keep the EXE in a folder where your account can write.
+3. Leave the editor to finish verification. It closes, tests the new build and starts it under the original filename. **The filename may still include the old number.** Check the installed version in Settings. You can rename the closed EXE before the first update.
+4. If installation fails, follow the message and retry. If Windows blocks recovery, keep the indicated recovery copy. Settings, favorites and save backups live separately from the executable.
+
+The updater contacts GitHub over HTTPS. No inventory, paths or save files are sent. It checks the signed version, size, SHA-256 and release notes against a built-in public key, then checks the downloaded EXE. The release signature is separate from Windows Authenticode. Manual checks from Python are supported, but automatic installation is limited to the packaged Windows EXE.
 
 ## Original item names, descriptions and icons
 

@@ -171,6 +171,11 @@ class Preferences:
         self.game = next((game for game in GAMES if game == data.get("game")), "fc")
         # If the startup preference is unavailable, do not open an arbitrary slot.
         self.autoload = not self.warning and data.get("autoload", True) is True
+        # 1.0.x rewrites settings.json without unknown fields. Keep an opt-out
+        # valid even if an older portable copy still shares this profile.
+        self.update_path = self.root / "updates.json"
+        self.auto_updates = self._read_updates() and not self.warning
+        self._previous_updates = self.auto_updates
         self.show_readonly = data.get("show_readonly") is True
         self.folders: dict[str, str] = {}
         self.game_folders: dict[str, str] = {}
@@ -192,6 +197,15 @@ class Preferences:
             if _valid_folder(install):
                 self.game_folders[game] = install
         self._previous = self._snapshot()
+
+    def _read_updates(self) -> bool:
+        try:
+            check_profile_path(self.root, self.update_path)
+            return read_limited(self.update_path, 16) == b"true"
+        except FileNotFoundError:
+            return True
+        except OSError:
+            return False
 
     def _snapshot(self) -> dict:
         data = {
@@ -237,6 +251,12 @@ class Preferences:
             check_profile_path(self.root, self.path)
             self.root.mkdir(parents=True, exist_ok=True)
             with transaction_lock(self.path):
+                if self.auto_updates != self._previous_updates:
+                    check_profile_path(self.root, self.update_path)
+                    publish(
+                        self.update_path, b"true" if self.auto_updates else b"false", preferences=True
+                    )
+                    self._previous_updates = self.auto_updates
                 data = self._merge(current)
                 check_profile_path(self.root, self.path)
                 publish(

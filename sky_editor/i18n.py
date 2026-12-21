@@ -1,6 +1,52 @@
 """UI text. The installed games supply item names and descriptions separately."""
 
 TEXT = {
+    "updates": ("Обновления", "Updates"),
+    "up_title": ("Обновление редактора", "Editor update"),
+    "up_check": ("Проверяем обновления на GitHub…", "Checking GitHub for updates…"),
+    "up_auto": ("Проверять обновления при запуске", "Check for updates at startup"),
+    "up_current": ("У вас последняя версия", "You’re up to date"),
+    "up_available": ("Доступна версия {v}", "Version {v} is available"),
+    "up_details": ("Установлена {v}   ·   Windows x64", "Installed version {v}   ·   Windows x64"),
+    "up_size": ("{n} МБ", "{n} MB"),
+    "up_later": ("Позже", "Later"),
+    "up_install": ("Обновить", "Update"),
+    "up_notes": ("Что изменилось", "What’s new"),
+    "up_hint": (
+        "После установки редактор перезапустится автоматически.",
+        "The editor will restart automatically after installation.",
+    ),
+    "up_unsaved": (
+        "Сохраните или отмените правки, затем откройте «Настройки → Обновления».",
+        "Save or undo your edits, then open Settings → Updates.",
+    ),
+    "up_source": (
+        "Автоустановка доступна в однофайловой версии для Windows.",
+        "Automatic installation is available in the standalone Windows EXE.",
+    ),
+    "up_privacy": (
+        "Редактор запрашивает список изменений с GitHub. Данные сохранений остаются на компьютере.",
+        "The editor checks GitHub for release notes. Your save data stays on this PC.",
+    ),
+    "up_download": ("Скачиваем версию {v}…", "Downloading version {v}…"),
+    "up_installing": (
+        "Проверяем файл и готовим перезапуск…",
+        "Verifying the file and preparing to restart…",
+    ),
+    "up_stopping": ("Отменяем загрузку…", "Cancelling the download…"),
+    "up_network": ("Не удалось подключиться к GitHub.", "Could not reach GitHub."),
+    "up_invalid": ("Данные выпуска не прошли проверку.", "The release information is invalid."),
+    "up_integrity": ("Не удалось подтвердить подлинность обновления.", "Could not verify the update."),
+    "up_write": ("Не удалось подготовить обновление.", "Could not prepare the update."),
+    "up_write_hint": (
+        "Закройте другие окна редактора. Проверьте свободное место и доступ к папке программы.",
+        "Close other editor windows. Check the free space and write access to the editor folder.",
+    ),
+    "up_retry": ("Повторить", "Retry"),
+    "up_unchanged": (
+        "Текущая версия не изменена. Можно продолжать работу.",
+        "Your current version is unchanged. You can keep editing.",
+    ),
     "save_busy": ("Этот слот уже сохраняется в другом окне.", "Another editor is saving this slot."),
     "draft_prompt": (
         "Применить количество {n} к прежнему выбору ({name})?",

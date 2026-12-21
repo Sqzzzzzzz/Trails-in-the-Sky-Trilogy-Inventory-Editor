@@ -1,5 +1,21 @@
 # Trails in the Sky Trilogy Inventory Editor
 
+## [1.1.0](https://github.com/Sqzzzzzzz/Trails-in-the-Sky-Trilogy-Inventory-Editor/releases/tag/v1.1.0) · 2026-12-21
+
+### English
+
+- Added optional startup checks and a manual **Settings → Updates** action. The editor shows localized changes and download size before you decide. You can defer an update or cancel a download.
+- The standalone Windows EXE verifies the signed release notes, version, file size and SHA-256. After download it tests the candidate and replaces the EXE in place, keeping a recovery copy until the new window opens. Pending edits block installation.
+- Fixed overlapping checks after repeated cancellation, buttons outside the screen, and cleanup after a failed or interrupted update. The startup preference survives settings changes made in 1.0.x.
+- Reused the rendered skyline when switching games and languages. The editor checks the original SVG and display scale before reuse.
+
+### Русский
+
+- Добавлены отключаемая проверка при запуске и ручная проверка в разделе **Настройки → Обновления**. Перед скачиванием редактор показывает список изменений на выбранном языке и размер файла. Установку можно отложить, а скачивание отменить.
+- Однофайловый EXE проверяет подпись описания выпуска, версии, размера и SHA-256. После загрузки редактор тестирует новую сборку, заменяет EXE и хранит копию до открытия нового окна. Несохранённые правки блокируют установку.
+- Исправлены одновременные запросы при быстрой отмене, выход кнопок за границы экрана и ошибки очистки после сбоя установки. Настройка проверки сохраняется при записи параметров из 1.0.x.
+- При смене игры или языка редактор повторно использует отрисованный силуэт города, проверяя исходный SVG и масштаб экрана.
+
 ## [1.0.3](https://github.com/Sqzzzzzzz/Trails-in-the-Sky-Trilogy-Inventory-Editor/releases/tag/v1.0.3) · 2026-12-19
 
 ### English

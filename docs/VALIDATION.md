@@ -2,6 +2,20 @@
 
 **Windows 11 x64 · Python 3.12.10 · PySide6 6.12.1**
 
+## 1.1.0 · 21 December 2026
+
+**542 automated tests passed.** The save adapters and formats are unchanged. All 300 copies (159 FC, 64 SC, 77 the 3rd) matched byte for byte without edits. Targeted edits across 44,063 inventory entries preserved every byte outside the expected changes. The sample included ten NG+ files. [In-game tests](#new-game) were performed for 1.0.0. This release was tested on existing save copies.
+
+- Checked the English and Russian update dialogs, startup and manual checks, cancellation, offline behavior, retries, invalid metadata, incorrect signatures and hashes, locked files, rollback and opt-out across versions. The update test uses a local earlier build with the updater enabled. Published versions 1.0.x cannot initiate an update.
+- The migration test reopened 13 saves and 52 backups from versions 1.0.0–1.0.3. We also exercised 48 Qt editing scenarios with and without game archives.
+- On one Windows 11 PC, the median time to switch games in a warmed-up Qt window fell from 54.11 to 44.16 ms over 60 switches per variant. Switching languages took 36.61 ms instead of 45.57 ms. The banner matched in all 96 pixel comparisons. Private memory after the run grew by about 2 MiB. Measurements were taken from source.
+
+**Пройдены 542 автоматических теста.** Адаптеры и форматы сохранений не менялись. Без правок все 300 копий (159 FC, 64 SC, 77 the 3rd) совпали с оригиналами побайтно. При точечных правках 44 063 записей инвентаря сохранились все байты за пределами ожидаемых изменений. Выборка включала десять файлов NG+. [Проверки в самих играх](#new-game) проводились для 1.0.0. В этом выпуске использовали существующие копии сохранений.
+
+- Проверены русское и английское окна обновления, проверка при запуске и вручную, отмена, работа без сети, повторные запросы, неверные данные выпуска, подписи и хеши, блокировка файлов, откат и сохранение отказа от автопроверки при смене версий. Для проверки перехода использована локальная сборка с меньшим номером и встроенным обновлением. В опубликованных 1.0.x этой функции нет.
+- При переходе между версиями открыты 13 сохранений и 52 резервные копии из 1.0.0–1.0.3. Дополнительно проверены 48 сценариев редактирования в Qt с игровыми архивами и без них.
+- На одном компьютере с Windows 11 при повторном переключении игр медианное время сократилось с 54,11 до 44,16 мс за 60 переходов на вариант. При смене языка время сократилось с 45,57 до 36,61 мс. Все 96 пар изображений баннера совпали попиксельно. Расход памяти после прогона вырос примерно на 2 МиБ. Измерения выполнены при запуске из исходников.
+
 ## 1.0.3 · 19 December 2026
 
 **420 automated tests passed**, including 74 additional cases since 1.0.2. The save formats are unchanged.

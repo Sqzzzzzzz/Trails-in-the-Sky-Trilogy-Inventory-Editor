@@ -79,6 +79,8 @@ QCheckBox {spacing:8px;}
 QCheckBox::indicator {width:16px;height:16px;background:#182841;border:1px solid #607c9f;border-radius:3px;}
 QCheckBox::indicator:checked {background:#91cef5;image:url(@ASSET/hud_check.svg);}
 QCheckBox::indicator:focus {border-color:white;}
+QProgressBar {background:#0d1e35;border:1px solid #59799b;border-radius:4px;text-align:center;min-height:20px;}
+QProgressBar::chunk {background:#245d91;border-radius:3px;}
 QMenu {background:#14273f;border:1px solid #6784a4;border-radius:6px;padding:5px;}
 QMenu::item {padding:7px 25px 7px 14px;border-radius:3px;}
 QMenu::item:disabled {color:#8197ad;}
